@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOSFET Channel, Pinch-Off &amp; Saturation Interactive Lab &amp; Socratic AI Tutor | Electronic Circuits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" onload="window.__eceKatexReady && window.__eceKatexReady()"></script>
+  <link rel="stylesheet" href="../assets/css/electronic_circuits_lab.css" />
+  <script src="../assets/js/electronic_circuits_eval.js"></script>
+  <script src="../assets/js/electronic_circuits_lab_shell.js"></script>
+<style id="electronic_circuits-mobile-header-fix">@media (max-width:600px){.app-header .brand,.app-header .student-meta-bar,.app-header .nav-tabs{flex-wrap:wrap;min-width:0;max-width:100%}.app-header .student-meta-input{min-width:0;flex:1 1 120px}.app-header{position:static}}</style>
+<link rel="stylesheet" href="../assets/course-links.css">
+</head>
+<body><nav class="ec-links" aria-label="Course"><a href="../index.html#labs">← All labs</a><a href="module4.html">Module 4</a><a href="../homework/hw4.html">Homework 4 →</a></nav>
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">MOS</div>
+        <div>
+          <div class="brand-title">MOSFET Channel, Pinch-Off &amp; Saturation Lab</div>
+          <div class="brand-sub">Module 4 Companion · Sedra &amp; Smith Ch. 5 · Electronic Circuits</div>
+        </div>
+        <div class="student-meta-bar">
+          <input id="input-student-name" class="student-meta-input" type="text" placeholder="Student Name" />
+          <input id="input-student-id" class="student-meta-input id-field" type="text" placeholder="Student ID" />
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="MOSFET Lab Modules">
+        <button id="tab-btn-channel" class="tab-btn active" type="button">⚡ Channel &amp; Pinch-Off</button>
+        <button id="tab-btn-transfer" class="tab-btn" type="button">📈 Transfer &amp; g<sub>m</sub></button>
+        <button id="tab-btn-loadline" class="tab-btn" type="button">⚖️ Load Line &amp; Bias</button>
+      </nav>
+
+      <div class="header-actions">
+        
+        <button id="btn-theme-toggle" class="btn" type="button" title="Toggle Light/Dark Mode" aria-label="Toggle Light or Dark Mode">◐</button>
+        <button id="btn-toggle-coach" class="btn btn-rose" type="button">
+          <span>🧭 Lab Guide</span>
+          <span id="badge-coach-progress" class="badge" style="background:rgba(255,255,255,.22);color:#fff;">0/6</span>
+        </button>
+        <button id="btn-open-eval" class="btn btn-cyan" type="button">
+          <span>📊 Evaluation</span>
+          <span id="header-score-pill" class="badge" style="background:rgba(255,255,255,.22);color:#fff;">0/100</span>
+        </button>
+        <button id="btn-open-instructor" class="btn" type="button">👩‍🏫 Instructor</button>
+        <button id="btn-open-api" class="btn" type="button">
+          <span id="header-api-dot" class="status-dot disconnected"></span>
+          <span>🔑 API</span>
+        </button>
+        <button id="btn-export-json" class="btn" type="button" title="Save progress or signed submission (.json)">💾 Save JSON</button>
+        <button id="btn-load-json" class="btn" type="button" title="Load / resume saved .json from another computer">📂 Load JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- COLLAPSIBLE LAB GUIDE, ROADMAP, SELF-AUDIT & TRANSFER QUIZ -->
+  <section id="coach-drawer" class="coach-wrap hidden" aria-label="Student Lab Guide">
+    <div class="coach-card">
+      <div class="coach-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-family:var(--font-display);font-size:14px;color:var(--rose);">🧭 MOSFET Lab Roadmap, Self-Audit &amp; Closed-Book Transfer Check</strong>
+          <span id="coach-milestone-text" class="badge badge-teal">0 of 6 Milestones Completed</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="coach-subtabs">
+            <button id="subtab-roadmap" class="coach-subtab active" type="button">📋 35-Min Roadmap &amp; Audit</button>
+            <button id="subtab-quiz" class="coach-subtab" type="button">🎓 Transfer Quiz (25 pts)</button>
+          </div>
+          <button id="btn-close-coach" class="btn btn-xs" type="button">Hide ▴</button>
+        </div>
+      </div>
+
+      <div id="view-coach-roadmap" class="roadmap-grid">
+        <div>
+          <div class="phase-box">
+            <div class="phase-top"><strong style="font-family:var(--font-display);font-size:12.5px;">Phase 1 — Cold Prediction Before Slider Manipulation</strong></div>
+            <div class="chk-row"><label><input type="checkbox" class="roadmap-chk" data-idx="0" /><span>Commit a ≥12-word prediction in Guided POE before unlocking controls.</span></label></div>
+          </div>
+          <div class="phase-box">
+            <div class="phase-top"><strong style="font-family:var(--font-display);font-size:12.5px;">Phase 2 — Physical Regimes Across All 3 Tabs</strong></div>
+            <div class="chk-row">
+              <label><input type="checkbox" class="roadmap-chk" data-idx="1" /><span><strong>Channel Tab:</strong> Sweep <em>v</em><sub>DS</sub> past <em>v</em><sub>OV</sub> = <em>v</em><sub>GS</sub> − <em>V</em><sub>t</sub> and observe pinch-off while <em>i</em><sub>D</sub> remains nonzero.</span></label>
+              <button class="btn btn-xs jump-tab" data-tab="channel" type="button">Open</button>
+            </div>
+            <div class="chk-row">
+              <label><input type="checkbox" class="roadmap-chk" data-idx="2" /><span><strong>Channel Tab:</strong> Increase <em>λ</em> to observe Δ<em>L</em> channel shortening and finite <em>r</em><sub>o</sub> = 1/(<em>λI</em><sub>D</sub>).</span></label>
+              <button class="btn btn-xs jump-tab" data-tab="channel" type="button">Open</button>
+            </div>
+            <div class="chk-row">
+              <label><input type="checkbox" class="roadmap-chk" data-idx="3" /><span><strong>Transfer Tab:</strong> Compare small-signal linearity vs. clipping when <em>v</em><sub>GS</sub> approaches <em>V</em><sub>t</sub> or <em>v̂</em><sub>gs</sub> grows too large.</span></label>
+              <button class="btn btn-xs jump-tab" data-tab="transfer" type="button">Open</button>
+            </div>
+            <div class="chk-row">
+              <label><input type="checkbox" class="roadmap-chk" data-idx="4" /><span><strong>Load Line Tab:</strong> Manually bias <em>V</em><sub>GS</sub> and <em>R</em><sub>D</sub> so Q sits near mid-swing Saturation before clicking Auto-Center.</span></label>
+              <button class="btn btn-xs jump-tab" data-tab="loadline" type="button">Open</button>
+            </div>
+          </div>
+          <div class="phase-box">
+            <div class="phase-top"><strong style="font-family:var(--font-display);font-size:12.5px;">Phase 3 — Self-Audit &amp; Signed Submission</strong></div>
+            <div class="chk-row"><label><input type="checkbox" class="roadmap-chk" data-idx="5" /><span>Complete the 3-Sentence Self-Audit on the right and submit it to the Socratic AI Tutor.</span></label></div>
+          </div>
+        </div>
+
+        <div class="audit-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-family:var(--font-display);font-size:13px;color:var(--rose);">✍️ 3-Sentence Self-Audit Reflection (30-pt Rubric)</strong>
+            <span id="audit-status-badge" class="badge badge-slate">Draft</span>
+          </div>
+          <div>
+            <label style="font-family:var(--font-display);font-size:11.5px;font-weight:700;">1. Physical Mechanism (Inversion, Pinch-Off &amp; Saturation)</label>
+            <textarea id="audit-s1" class="audit-textarea" placeholder="Explain physically why drain current saturates instead of dropping to zero when the channel pinches off..."></textarea>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+              <label style="font-family:var(--font-display);font-size:11.5px;font-weight:700;">2. Quantitative Telemetry Observed</label>
+              <button id="btn-insert-telemetry" class="btn btn-xs" type="button">📎 Insert Live Telemetry</button>
+            </div>
+            <textarea id="audit-s2" class="audit-textarea" placeholder="Cite concrete values (vGS, vDS, vOV, iD, gm, ro) from your experiments..."></textarea>
+          </div>
+          <div>
+            <label style="font-family:var(--font-display);font-size:11.5px;font-weight:700;">3. Conceptual Shift / Misconception Corrected</label>
+            <textarea id="audit-s3" class="audit-textarea" placeholder="Before testing I assumed..., but the simulator showed..."></textarea>
+          </div>
+          <button id="btn-save-audit" class="btn btn-primary" type="button">Save Audit &amp; Send to Socratic AI Tutor</button>
+        </div>
+      </div>
+
+      <div id="view-coach-quiz" class="quiz-grid hidden"></div>
+    </div>
+  </section>
+
+  <!-- MAIN 2-COLUMN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT COLUMN: 3-TAB MOSFET SIMULATOR -->
+    <section class="col-stack">
+
+      <!-- ================= TAB 1: CHANNEL INVERSION & PINCH-OFF ================= -->
+      <div id="panel-channel" class="col-stack">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">1. Live 2D MOSFET Cross-Section (Inversion Channel, Pinch-Off &amp; ΔL)</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="badge badge-blue">● Channel Carriers</span>
+              <span class="badge badge-rose">░░ Depletion Region</span>
+              <span id="mos-region-badge" class="badge badge-teal">Saturation</span>
+            </div>
+          </div>
+          <div class="canvas-box">
+            <canvas id="canvas-mos-device"></canvas>
+          </div>
+          <div class="toggle-bar">
+            <div style="display:flex;gap:14px;flex-wrap:wrap;">
+              <label class="chk-inline"><input id="chk-mos-carriers" type="checkbox" checked /> Animate Carriers</label>
+              <label class="chk-inline"><input id="chk-mos-depletion" type="checkbox" checked /> Show Depletion &amp; ΔL</label>
+              <label class="chk-inline"><input id="chk-mos-labels" type="checkbox" checked /> Show Pinch-Off Callouts</label>
+            </div>
+            <span id="mos-pinch-note" class="badge badge-slate">Pinch-off ≠ I<sub>D</sub> = 0</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">2. MOSFET Bias &amp; Device Parameters</span>
+            <span class="badge panel-lock-badge badge-amber">🔒 Submit Prediction in POE to Unlock</span>
+          </div>
+          <div class="card-body">
+            <div class="lock-overlay-banner">Predict–Observe–Explain Lock: Commit a ≥12-word prediction on the right to unlock controls, or switch to Free Sandbox.</div>
+            <div class="fidelity-bar">
+              <span style="font-family:var(--font-display);font-size:12px;font-weight:700;">Physics Model Fidelity:</span>
+              <div class="seg-group" style="max-width:430px;">
+                <button class="seg-btn mos-fidelity-btn active" data-fidelity="full" type="button">Full Square-Law + CLM (λ &gt; 0)</button>
+                <button class="seg-btn mos-fidelity-btn" data-fidelity="ideal" type="button">Sedra &amp; Smith Ideal (λ = 0)</button>
+              </div>
+            </div>
+
+            <div class="controls-grid">
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Device Polarity</span><span id="val-mos-pol" class="ctrl-val">NMOS (e⁻ channel)</span></div>
+                <div class="seg-group">
+                  <button class="seg-btn lockable-ctrl mos-pol-btn active" data-pol="nmos" type="button">NMOS (v<sub>GS</sub>, v<sub>DS</sub> &gt; 0)</button>
+                  <button class="seg-btn lockable-ctrl mos-pol-btn" data-pol="pmos" type="button">PMOS (|v<sub>GS</sub>|, |v<sub>DS</sub>|)</button>
+                </div>
+                <div class="preset-row">
+                  <button class="btn btn-xs lockable-ctrl mos-preset" data-vgs="0.5" data-vds="3.0" type="button">Cutoff</button>
+                  <button class="btn btn-xs lockable-ctrl mos-preset" data-vgs="3.0" data-vds="0.4" type="button">Deep Triode</button>
+                  <button class="btn btn-xs lockable-ctrl mos-preset" data-vgs="3.0" data-vds="2.0" type="button">Boundary (v<sub>DS</sub>=v<sub>OV</sub>)</button>
+                  <button class="btn btn-xs lockable-ctrl mos-preset" data-vgs="3.0" data-vds="6.0" type="button">Saturation</button>
+                </div>
+              </div>
+
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Gate-Source Voltage (|v<sub>GS</sub>|)</span><span id="val-mos-vgs" class="ctrl-val">3.00 V</span></div>
+                <input id="slider-mos-vgs" type="range" min="0" max="5" step="0.05" value="3.0" />
+                <div class="ticks"><span>0 V</span><span>2.5 V</span><span>5.0 V</span></div>
+              </div>
+
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Drain-Source Voltage (|v<sub>DS</sub>|)</span><span id="val-mos-vds" class="ctrl-val">4.50 V</span></div>
+                <input id="slider-mos-vds" type="range" min="0" max="10" step="0.1" value="4.5" />
+                <div class="ticks"><span>0 V</span><span>5 V</span><span>10 V</span></div>
+              </div>
+
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Threshold Voltage (|V<sub>t</sub>|)</span><span id="val-mos-vt" class="ctrl-val">1.00 V</span></div>
+                <input id="slider-mos-vt" type="range" min="0.4" max="2.0" step="0.05" value="1.0" />
+                <div class="ticks"><span>0.4 V</span><span>1.0 V</span><span>2.0 V</span></div>
+              </div>
+
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Transconductance Param k = k'(W/L)</span><span id="val-mos-kn" class="ctrl-val">2.00 mA/V²</span></div>
+                <input id="slider-mos-kn" type="range" min="0.5" max="4.0" step="0.1" value="2.0" />
+                <div class="ticks"><span>0.5</span><span>2.0</span><span>4.0 mA/V²</span></div>
+              </div>
+
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Channel-Length Mod. (λ = 1/V<sub>A</sub>)</span><span id="val-mos-lam" class="ctrl-val">0.030 V⁻¹ (V<sub>A</sub> = 33 V)</span></div>
+                <input id="slider-mos-lam" type="range" min="0" max="0.08" step="0.005" value="0.03" />
+                <div class="ticks"><span>0 (Ideal)</span><span>0.04</span><span>0.08 V⁻¹</span></div>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-tile"><div class="metric-lbl">Overdrive Voltage (v<sub>OV</sub>)</div><div id="out-mos-vov" class="metric-num teal">2.00 V</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Drain Current (i<sub>D</sub>)</div><div id="out-mos-id" class="metric-num blue">4.54 mA</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Operating Region</div><div id="out-mos-reg" class="metric-num">Saturation</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Transconductance (g<sub>m</sub>)</div><div id="out-mos-gm" class="metric-num teal">4.54 mA/V</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Output Resistance (r<sub>o</sub>)</div><div id="out-mos-ro" class="metric-num rose">8.33 kΩ</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Intrinsic Gain (A<sub>0</sub> = g<sub>m</sub>r<sub>o</sub>)</div><div id="out-mos-a0" class="metric-num">37.8 V/V</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">3. Output Family Curves: i<sub>D</sub> vs. v<sub>DS</sub> with Parabolic Pinch-Off Boundary</span>
+            <span class="badge badge-teal">Dashed curve: i<sub>D</sub> = ½k·v<sub>DS</sub>²</span>
+          </div>
+          <div class="canvas-box plot"><canvas id="canvas-mos-iv"></canvas></div>
+          <div id="mos-eq-strip" class="live-eq-strip"></div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 2: TRANSFER CURVE & TRANSCONDUCTANCE ================= -->
+      <div id="panel-transfer" class="col-stack hidden">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">1. Small-Signal Gate-to-Drain Amplification &amp; Linearity Monitor</span>
+            <span id="xfer-lin-badge" class="badge badge-teal">Linear Small-Signal Regime</span>
+          </div>
+          <div class="canvas-box"><canvas id="canvas-mos-wave"></canvas></div>
+          <div class="toggle-bar">
+            <span style="font-family:var(--font-display);font-size:12px;">Small-signal condition: keep <strong>v̂<sub>gs</sub> ≪ 2·v<sub>OV</sub></strong> to avoid square-law distortion &amp; cutoff clipping.</span>
+            <span id="xfer-thd-badge" class="badge badge-slate">2nd-Harmonic Ratio: 2.5%</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">2. Transfer Bias &amp; Small-Signal Input Parameters</span>
+            <span class="badge panel-lock-badge badge-amber">🔒 Submit Prediction in POE to Unlock</span>
+          </div>
+          <div class="card-body">
+            <div class="lock-overlay-banner">Predict–Observe–Explain Lock: Commit a ≥12-word prediction on the right to unlock controls, or switch to Free Sandbox.</div>
+            <div class="controls-grid">
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>DC Gate Bias (V<sub>GS</sub>)</span><span id="val-xf-vgs" class="ctrl-val">2.40 V</span></div>
+                <input id="slider-xf-vgs" type="range" min="0.5" max="4.5" step="0.05" value="2.4" />
+                <div class="ticks"><span>0.5 V</span><span>2.5 V</span><span>4.5 V</span></div>
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>AC Signal Amplitude (v̂<sub>gs</sub>)</span><span id="val-xf-amp" class="ctrl-val">0.15 V</span></div>
+                <input id="slider-xf-amp" type="range" min="0.02" max="1.2" step="0.02" value="0.15" />
+                <div class="ticks"><span>20 mV</span><span>0.6 V</span><span>1.2 V</span></div>
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Drain Voltage (V<sub>DS</sub>)</span><span id="val-xf-vds" class="ctrl-val">5.00 V</span></div>
+                <input id="slider-xf-vds" type="range" min="0.5" max="10" step="0.1" value="5.0" />
+                <div class="ticks"><span>0.5 V</span><span>5 V</span><span>10 V</span></div>
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Device k = k'(W/L)</span><span id="val-xf-kn" class="ctrl-val">2.00 mA/V²</span></div>
+                <input id="slider-xf-kn" type="range" min="0.5" max="4.0" step="0.1" value="2.0" />
+                <div class="ticks"><span>0.5</span><span>2.0</span><span>4.0 mA/V²</span></div>
+              </div>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-tile"><div class="metric-lbl">DC Quiescent I<sub>D</sub></div><div id="out-xf-id" class="metric-num blue">2.25 mA</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Slope g<sub>m</sub> = ∂i<sub>D</sub>/∂v<sub>GS</sub></div><div id="out-xf-gm" class="metric-num teal">3.22 mA/V</div></div>
+              <div class="metric-tile"><div class="metric-lbl">v̂<sub>gs</sub> / (2·v<sub>OV</sub>) Ratio</div><div id="out-xf-ratio" class="metric-num rose">5.4%</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">3. Square-Law Transfer Curve i<sub>D</sub>(v<sub>GS</sub>) &amp; Tangent Slope g<sub>m</sub></span>
+            <span class="badge badge-rose">Rose tangent = local g<sub>m</sub></span>
+          </div>
+          <div class="canvas-box plot"><canvas id="canvas-mos-xfer"></canvas></div>
+          <div id="xfer-eq-strip" class="live-eq-strip"></div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 3: LOAD LINE & BIAS ================= -->
+      <div id="panel-loadline" class="col-stack hidden">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">1. Common-Source DC Load Line: i<sub>D</sub> = (V<sub>DD</sub> − v<sub>DS</sub>)/R<sub>D</sub></span>
+            <span id="ll-region-badge" class="badge badge-teal">Q-Point in Saturation</span>
+          </div>
+          <div class="canvas-box"><canvas id="canvas-mos-loadline"></canvas></div>
+          <div class="toggle-bar">
+            <span id="ll-swing-note" style="font-family:var(--font-display);font-size:12px;">Max symmetric peak output swing: —</span>
+            <button id="btn-mos-autocenter" class="btn btn-xs btn-primary lockable-ctrl" type="button">Auto-Center Q-Point (Demo)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">2. Common-Source Circuit Bias Controls</span>
+            <span class="badge panel-lock-badge badge-amber">🔒 Submit Prediction in POE to Unlock</span>
+          </div>
+          <div class="card-body">
+            <div class="lock-overlay-banner">Predict–Observe–Explain Lock: Commit a ≥12-word prediction on the right to unlock controls, or switch to Free Sandbox.</div>
+            <div class="controls-grid">
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Supply Voltage (V<sub>DD</sub>)</span><span id="val-ll-vdd" class="ctrl-val">10.0 V</span></div>
+                <input id="slider-ll-vdd" type="range" min="4" max="15" step="0.5" value="10" />
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Drain Resistor (R<sub>D</sub>)</span><span id="val-ll-rd" class="ctrl-val">1.50 kΩ</span></div>
+                <input id="slider-ll-rd" type="range" min="0.2" max="5.0" step="0.1" value="1.5" />
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Gate Bias (V<sub>GS</sub>)</span><span id="val-ll-vgs" class="ctrl-val">2.60 V</span></div>
+                <input id="slider-ll-vgs" type="range" min="0.6" max="4.5" step="0.05" value="2.6" />
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Small-Signal Gain |A<sub>v</sub>| = g<sub>m</sub>(R<sub>D</sub>∥r<sub>o</sub>)</span><span id="val-ll-av" class="ctrl-val">—</span></div>
+                <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">Tune V<sub>GS</sub> and R<sub>D</sub> manually so V<sub>DSQ</sub> lands midway between v<sub>OV</sub> and V<sub>DD</sub>!</div>
+              </div>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-tile"><div class="metric-lbl">Q-Point V<sub>DSQ</sub></div><div id="out-ll-vdsq" class="metric-num teal">—</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Q-Point I<sub>DQ</sub></div><div id="out-ll-idq" class="metric-num blue">—</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Margin Above Triode (V<sub>DSQ</sub>−v<sub>OV</sub>)</div><div id="out-ll-margin" class="metric-num rose">—</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">3. Critical Electronic Circuits Naming Trap: MOSFET Saturation ≠ BJT Saturation</span>
+            <span class="badge badge-rose">Exam Favorite</span>
+          </div>
+          <div class="card-body">
+            <table class="trap-table">
+              <thead><tr><th>Property</th><th>MOSFET Saturation (This Lab)</th><th>BJT Saturation (Module 6 Lab)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Circuit Role</strong></td><td>Constant-current source / <strong>Linear Amplifier</strong></td><td>Closed switch (low voltage drop)</td></tr>
+                <tr><td><strong>Terminal Condition</strong></td><td>v<sub>DS</sub> ≥ v<sub>GS</sub> − V<sub>t</sub> (pinched-off channel)</td><td>Both EBJ &amp; CBJ forward-biased (v<sub>CE</sub> ≈ 0.2 V)</td></tr>
+                <tr><td><strong>Current Behavior</strong></td><td>Controlled by v<sub>GS</sub>: i<sub>D</sub> ≈ ½k<sub>n</sub>v<sub>OV</sub>²(1+λv<sub>DS</sub>)</td><td>Limited by external R<sub>C</sub>: i<sub>C</sub> &lt; β·i<sub>B</sub></td></tr>
+                <tr><td><strong>Equivalent Region</strong></td><td>Matches <strong>BJT Forward-Active</strong></td><td>Matches <strong>MOSFET Deep Triode</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: GUIDED POE + SOCRATIC AI TUTOR -->
+    <aside class="col-stack">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Predict–Observe–Explain (POE) Lab</span>
+          <div class="seg-group" style="max-width:210px;">
+            <button id="btn-mode-poe" class="seg-btn active" type="button">Guided POE</button>
+            <button id="btn-mode-sandbox" class="seg-btn" type="button">Free Sandbox</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="scenario-pills" class="scenario-pills"></div>
+          <div id="poe-prompt" class="poe-prompt"></div>
+
+          <div class="poe-box">
+            <label for="input-predict">Step 1 — Predict (commit ≥ 12 words before unlocking sliders):</label>
+            <textarea id="input-predict" class="poe-textarea" placeholder="Predict WHAT will happen and WHY physically..."></textarea>
+            <div id="predict-word-count" class="word-count-bar warn">0 / 12 words minimum to unlock controls</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
+              <span id="poe-lock-status" class="badge badge-amber">🔒 Sliders Locked</span>
+              <button id="btn-submit-predict" class="btn btn-xs btn-primary" type="button">Submit Prediction &amp; Unlock</button>
+            </div>
+          </div>
+
+          <div class="poe-box" style="margin-bottom:0;">
+            <label for="input-explain">Step 2 &amp; 3 — Observe &amp; Explain (reconcile telemetry):</label>
+            <textarea id="input-explain" class="poe-textarea" placeholder="Compare the simulated curves/telemetry with your prediction..."></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap;">
+              <button id="btn-poe-insert-tel" class="btn btn-xs" type="button">📎 Insert Live Telemetry</button>
+              <button id="btn-check-explain" class="btn btn-xs btn-cyan" type="button">Check Explanation with AI Tutor</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOCRATIC AI TUTOR -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Socratic AI Electronics Tutor</div>
+            <div id="tutor-subtitle" style="font-size:11px;color:var(--text-muted);">API Key Optional • Offline Socratic Hints Ready</div>
+          </div>
+          <span id="tutor-model-badge" class="badge badge-purple">gemini-3-flash-preview</span>
+        </div>
+        <div id="api-onboarding-banner" class="api-banner">
+          <span>🔑 Connect a free <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700;">Google AI Studio Key</a> (shared with Module 4) or use Offline Hints.</span>
+          <button id="btn-banner-api" class="btn btn-xs btn-primary" type="button">Set API Key</button>
+        </div>
+        <div id="chatMessages" class="chat-feed"></div>
+        <div class="protocol-strip">
+          <span style="font-family:var(--font-display);font-size:10px;font-weight:700;color:var(--text-secondary);">4-TURN PROTOCOL:</span>
+          <div class="turn-pills">
+            <span id="turn-1" class="turn-pill active">1. Claim + Mechanism</span>
+            <span id="turn-2" class="turn-pill">2. Cite Telemetry</span>
+            <span id="turn-3" class="turn-pill">3. Boundary Test</span>
+            <span id="turn-4" class="turn-pill">4. Feynman Teach-Back</span>
+          </div>
+        </div>
+        <div class="probes-wrap">
+          <div id="coach-chips" class="probe-row"></div>
+          <div id="tab-chips" class="probe-row"></div>
+        </div>
+        <div id="nudge-banner" class="nudge-bar hidden">
+          <span>💡 <strong>Prompt Coach:</strong> State your <em>claim + physical mechanism</em> first so the tutor can audit your reasoning!</span>
+          <button id="btn-use-claim-tpl" class="btn btn-xs btn-primary" type="button">Insert Claim Template</button>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" class="chat-input" type="text" placeholder="State your claim + physical mechanism..." autocomplete="off" />
+          <button id="btn-chat-send" class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <!-- EVALUATION MODAL -->
+  <div id="evalModal" class="modal-backdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="100-Point Lab Evaluation">
+      <div class="modal-head"><span>📊 MOSFET Lab — 100-Point 4-Layer Evaluation</span><button id="btn-close-eval" class="btn btn-xs" type="button">✕</button></div>
+      <div class="modal-body">
+        <div id="eval-stats-grid" class="eval-grid"></div>
+        <div><strong style="font-family:var(--font-display);font-size:13px;">Physical Regime Exploration Checkpoints (20 pts)</strong><ul id="eval-cp-list" class="cp-list" style="margin-top:6px;"></ul></div>
+        <div id="eval-rubric-box" style="padding:11px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);font-size:13px;"></div>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-run-rubric" class="btn btn-rose" type="button">✨ Grade Self-Audit (AI / Offline)</button>
+        <button id="btn-print-report" class="btn" type="button">🖨 Print / Save PDF</button>
+        <button id="btn-eval-export-json" class="btn btn-primary" type="button">⬇ Download Signed JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTRUCTOR BATCH GRADEBOOK MODAL -->
+  <div id="instructorModal" class="modal-backdrop">
+    <div class="modal-card" style="width:min(980px,96vw);" role="dialog" aria-modal="true" aria-label="Instructor Batch Gradebook">
+      <div class="modal-head"><span>👩‍🏫 Instructor Batch Gradebook (Verified JSON + Sanitized CSV)</span><button id="btn-close-instructor" class="btn btn-xs" type="button">✕</button></div>
+      <div class="modal-body"><div id="instructor-gradebook-mount"></div></div>
+    </div>
+  </div>
+
+  <!-- API SETTINGS MODAL -->
+  <div id="apiModal" class="modal-backdrop">
+    <div class="modal-card" style="width:min(540px,94vw);" role="dialog" aria-modal="true" aria-label="Gemini API Settings">
+      <div class="modal-head"><span>🔑 Gemini 3 / 3.1 API Settings (Shared Across Electronic Circuits)</span><button id="btn-close-api" class="btn btn-xs" type="button">✕</button></div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">By default your key stays in <code>sessionStorage</code> (safe on shared university lab computers) and syncs automatically with Modules 2, 4, and 6.</p>
+        <div>
+          <label for="input-api-key" style="font-family:var(--font-display);font-size:12px;font-weight:700;">Google AI Studio API Key</label>
+          <div style="display:flex;gap:6px;margin-top:4px;">
+            <input id="input-api-key" class="field-input" style="margin-top:0;" type="password" placeholder="AIzaSy..." />
+            <button id="btn-toggle-key" class="btn btn-xs" type="button">Show</button>
+            <button id="btn-clear-key" class="btn btn-xs btn-danger-soft" type="button">Clear</button>
+          </div>
+          <label class="chk-inline" style="margin-top:6px;font-size:11.5px;color:var(--text-secondary);"><input id="chk-remember-key" type="checkbox" /> Remember key on this device</label>
+        </div>
+        <div>
+          <label for="select-gemini-model" style="font-family:var(--font-display);font-size:12px;font-weight:700;">Gemini Model</label>
+          <select id="select-gemini-model" class="field-input"></select>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+            <button id="btn-discover-models" class="btn btn-xs" type="button">🔄 Refresh Live Models</button>
+            <span id="api-status-msg" style="font-size:11.5px;color:var(--text-muted);"></span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot"><button id="btn-save-api" class="btn btn-primary" type="button">Save Settings</button></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const $ = id => document.getElementById(id);
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+
+      // =====================================================================
+      // 1. MOSFET PHYSICS MODEL (Sedra & Smith Ch. 5)
+      // =====================================================================
+      const sim = {
+        pol: 'nmos',
+        fidelity: 'full', // 'full' (CLM lambda) or 'ideal' (lambda = 0)
+        vgs: 3.0,
+        vds: 4.5,
+        vt: 1.0,
+        kn: 2.0, // mA/V^2
+        lam: 0.03, // V^-1
+        showCarriers: true,
+        showDepletion: true,
+        showLabels: true,
+        // Transfer tab
+        xfVgs: 2.4,
+        xfAmp: 0.15,
+        xfVds: 5.0,
+        xfKn: 2.0,
+        // Load-line tab
+        llVdd: 10.0,
+        llRd: 1.5, // kOhm
+        llVgs: 2.6,
+        usedAutoCenter: false
+      };
+
+      function mosfetSolve(vgs, vds, vt, kn, lam) {
+        const effLam = sim.fidelity === 'ideal' ? 0 : lam;
+        const vov = Math.max(0, vgs - vt);
+        let region = 'Cutoff';
+        let id = 0; // mA
+        let gm = 0; // mA/V
+        let ro = Infinity; // kOhm
+        let rds = Infinity; // kOhm
+
+        if (vgs <= vt) {
+          region = 'Cutoff';
+        } else if (vds < vov) {
+          region = vds < 0.25 * vov ? 'Deep Triode' : 'Triode';
+          id = kn * (vov * vds - 0.5 * vds * vds) * (1 + effLam * vds);
+          gm = kn * vds * (1 + effLam * vds);
+          const gds = Math.max(1e-6, kn * (vov - vds));
+          rds = 1 / gds; // kOhm (since kn in mA/V^2)
+          ro = rds;
+        } else {
+          region = Math.abs(vds - vov) < 0.12 ? 'Boundary (Pinch-Off)' : 'Saturation';
+          const id0 = 0.5 * kn * vov * vov;
+          id = id0 * (1 + effLam * vds);
+          gm = kn * vov * (1 + effLam * vds);
+          ro = effLam > 0 && id0 > 1e-6 ? 1 / (effLam * id0) : Infinity; // kOhm
+          rds = ro;
+        }
+        const a0 = isFinite(ro) ? gm * ro : Infinity; // (mA/V)*kOhm = V/V
+        return { vov, region, id, gm, ro, rds, a0, effLam };
+      }
+
+      // Solve exact Q-point intersection of MOSFET iD(vDS) and load line iD = (Vdd - vDS)/Rd
+      function solveLoadLineQ(vdd, rd, vgs, vt, kn, lam) {
+        let lo = 0, hi = vdd;
+        for (let i = 0; i < 40; i++) {
+          const mid = 0.5 * (lo + hi);
+          const idMos = mosfetSolve(vgs, mid, vt, kn, lam).id;
+          const idLoad = (vdd - mid) / rd;
+          if (idMos < idLoad) lo = mid; else hi = mid;
+        }
+        const vdsq = 0.5 * (lo + hi);
+        const mos = mosfetSolve(vgs, vdsq, vt, kn, lam);
+        const idq = mos.id;
+        const margin = vdsq - mos.vov;
+        const maxSwing = mos.region === 'Saturation' || mos.region === 'Boundary (Pinch-Off)'
+          ? Math.max(0, Math.min(vdd - vdsq, margin))
+          : 0;
+        const rOut = isFinite(mos.ro) ? (rd * mos.ro) / (rd + mos.ro) : rd;
+        const av = mos.gm * rOut;
+        return { vdsq, idq, mos, margin, maxSwing, av };
+      }
+
+      // =====================================================================
+      // 2. CANVAS ANIMATIONS & PLOTS
+      // =====================================================================
+      const carriers = Array.from({ length: 44 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        phase: i * 0.37
+      }));
+
+      function sizeCanvas(canvas) {
+        if (!canvas) return null;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(220, Math.floor(rect.width));
+        const h = Math.max(150, Math.floor(rect.height));
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function renderDeviceCanvas(dt) {
+        const sized = sizeCanvas($('canvas-mos-device'));
+        if (!sized) return;
+        const { ctx, w, h } = sized;
+        const dark = isDark();
+        const m = mosfetSolve(sim.vgs, sim.vds, sim.vt, sim.kn, sim.lam);
+        const isN = sim.pol === 'nmos';
+        const dtScale = Math.min(2.4, Math.max(0.25, (dt || 16.7) / 16.7)) * (prefersReducedMotion ? 0.2 : 1);
+
+        ctx.fillStyle = dark ? '#101c1b' : '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        const bodyX = w * 0.1, bodyW = w * 0.8, bodyY = h * 0.32, bodyH = h * 0.6;
+        const srcW = bodyW * 0.22, drnW = bodyW * 0.22;
+        const chX = bodyX + srcW, chW = bodyW - srcW - drnW;
+        const oxH = h * 0.08, gateH = h * 0.1;
+
+        // Substrate body
+        ctx.fillStyle = dark ? '#1c2b2a' : '#eef3f1';
+        ctx.strokeStyle = dark ? '#38524f' : '#b7c7c0';
+        ctx.lineWidth = 1.4;
+        ctx.fillRect(bodyX, bodyY, bodyW, bodyH);
+        ctx.strokeRect(bodyX, bodyY, bodyW, bodyH);
+
+        // Source & Drain doped wells
+        const wellH = bodyH * 0.44;
+        ctx.fillStyle = isN ? (dark ? '#17384d' : '#dbeafe') : (dark ? '#3c1b2e' : '#fce7f3');
+        ctx.strokeStyle = isN ? '#1d6fb8' : '#a31d64';
+        ctx.fillRect(bodyX, bodyY, srcW, wellH);
+        ctx.strokeRect(bodyX, bodyY, srcW, wellH);
+        ctx.fillRect(bodyX + bodyW - drnW, bodyY, drnW, wellH);
+        ctx.strokeRect(bodyX + bodyW - drnW, bodyY, drnW, wellH);
+
+        // Gate oxide & Gate metal
+        ctx.fillStyle = dark ? '#2a3c3a' : '#fef9c3';
+        ctx.fillRect(chX - 6, bodyY - oxH, chW + 12, oxH);
+        ctx.strokeStyle = dark ? '#4b6461' : '#cbd5e1';
+        ctx.strokeRect(chX - 6, bodyY - oxH, chW + 12, oxH);
+
+        ctx.fillStyle = dark ? '#0e6a5e' : '#172524';
+        ctx.fillRect(chX + 4, bodyY - oxH - gateH, chW - 8, gateH);
+
+        // Depletion region around drain + pinch-off ΔL shift
+        const isSat = sim.vgs > sim.vt && sim.vds >= m.vov;
+        const deltaLFrac = isSat && m.effLam > 0 ? Math.min(0.28, m.effLam * (sim.vds - m.vov) * 0.65) : 0;
+        const pinchX = chX + chW * (1 - deltaLFrac);
+
+        if (sim.showDepletion) {
+          const depExtra = Math.min(36, 8 + sim.vds * 2.8);
+          ctx.save();
+          ctx.fillStyle = dark ? 'rgba(244, 114, 182, 0.14)' : 'rgba(163, 29, 100, 0.10)';
+          ctx.strokeStyle = dark ? 'rgba(244, 114, 182, 0.55)' : 'rgba(163, 29, 100, 0.45)';
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(bodyX, bodyY + wellH + 10);
+          ctx.quadraticCurveTo(chX + chW * 0.45, bodyY + wellH + 12 + sim.vgs * 2.5, pinchX - 8, bodyY + wellH + 14 + depExtra * 0.7);
+          ctx.lineTo(bodyX + bodyW, bodyY + wellH + 14 + depExtra * 0.7);
+          ctx.lineTo(bodyX + bodyW, bodyY);
+          ctx.lineTo(bodyX, bodyY);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Tapered Inversion Channel
+        const maxChDepth = wellH * 0.58;
+        const dSrc = m.vov > 0 ? Math.min(maxChDepth, 5 + (m.vov / 4.0) * (maxChDepth - 5)) : 0;
+        const dDrn = m.vov > 0 ? (isSat ? 1.5 : Math.max(2, dSrc * (1 - sim.vds / m.vov))) : 0;
+
+        if (m.vov > 0) {
+          ctx.fillStyle = isN ? (dark ? 'rgba(56, 189, 248, 0.45)' : 'rgba(29, 111, 184, 0.34)') : (dark ? 'rgba(244, 114, 182, 0.45)' : 'rgba(163, 29, 100, 0.32)');
+          ctx.beginPath();
+          ctx.moveTo(chX, bodyY + 1);
+          ctx.lineTo(pinchX, bodyY + 1);
+          ctx.lineTo(pinchX, bodyY + dDrn);
+          ctx.lineTo(chX, bodyY + dSrc);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = isN ? '#1d6fb8' : '#a31d64';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
+        // Animated Carriers flowing Source -> Drain (even through pinch-off ΔL!)
+        if (sim.showCarriers && m.id > 0.01) {
+          const speed = Math.min(0.022, 0.003 + Math.sqrt(m.id) * 0.0045);
+          const activeCount = Math.min(carriers.length, Math.max(8, Math.round(8 + m.id * 3.5)));
+          for (let i = 0; i < activeCount; i++) {
+            const c = carriers[i];
+            const inPinch = c.x > (1 - deltaLFrac);
+            // Carriers accelerate rapidly across the high-field ΔL depletion gap!
+            c.x += speed * (inPinch ? 2.4 : 1.0) * dtScale;
+            if (c.x > 1) { c.x -= 1; c.y = Math.random(); }
+            const px = chX + c.x * chW;
+            const localDepth = c.x < (1 - deltaLFrac)
+              ? dSrc + (dDrn - dSrc) * (c.x / Math.max(0.05, 1 - deltaLFrac))
+              : 4;
+            const py = bodyY + 3 + c.y * Math.max(3, localDepth - 5);
+            ctx.beginPath();
+            ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+            if (isN) {
+              ctx.fillStyle = dark ? '#38bdf8' : '#1d6fb8';
+              ctx.fill();
+            } else {
+              ctx.fillStyle = dark ? '#101c1b' : '#ffffff';
+              ctx.fill();
+              ctx.strokeStyle = dark ? '#f472b6' : '#a31d64';
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Labels & Pinch-off ΔL callout
+        ctx.font = '600 11.5px "Space Grotesk", sans-serif';
+        ctx.fillStyle = dark ? '#e8f1ee' : '#172524';
+        ctx.textAlign = 'center';
+        ctx.fillText('GATE (G)', chX + chW * 0.5, bodyY - oxH - gateH - 6);
+        ctx.fillText(isN ? 'Source (n+)' : 'Source (p+)', bodyX + srcW * 0.5, bodyY + wellH * 0.55);
+        ctx.fillText(isN ? 'Drain (n+)' : 'Drain (p+)', bodyX + bodyW - drnW * 0.5, bodyY + wellH * 0.55);
+        ctx.fillStyle = dark ? '#8ea7a0' : '#5d706d';
+        ctx.fillText(isN ? 'p-type Silicon Substrate' : 'n-well Silicon Substrate', bodyX + bodyW * 0.5, bodyY + bodyH - 14);
+
+        if (sim.showLabels) {
+          if (m.vov <= 0) {
+            ctx.fillStyle = dark ? '#f5b963' : '#9a5b08';
+            ctx.fillText('CUTOFF: |vGS| ≤ |Vt| → No Inversion Channel (iD = 0)', chX + chW * 0.5, bodyY + wellH + 26);
+          } else if (isSat) {
+            ctx.fillStyle = dark ? '#4fd1bd' : '#0e6a5e';
+            ctx.beginPath();
+            ctx.arc(pinchX, bodyY + 3, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillText(deltaLFrac > 0.01 ? 'Pinch-Off + ΔL shortening (L_eff = L − ΔL)' : 'Pinch-Off Point (carriers sweep into Drain → iD > 0)', chX + chW * 0.5, bodyY + wellH + 26);
+          } else {
+            ctx.fillStyle = dark ? '#38bdf8' : '#1d6fb8';
+            ctx.fillText('TRIODE: Continuous tapered channel behaves like a gate-controlled resistor', chX + chW * 0.5, bodyY + wellH + 26);
+          }
+        }
+        ctx.textAlign = 'left';
+      }
+
+      function renderIvPlot() {
+        const sized = sizeCanvas($('canvas-mos-iv'));
+        if (!sized) return;
+        const { ctx, w, h } = sized;
+        const dark = isDark();
+        ctx.fillStyle = dark ? '#101c1b' : '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 18, padT = 18, padB = 28;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const maxV = 10, maxI = Math.max(8, mosfetSolve(5.0, 10, sim.vt, sim.kn, sim.lam).id * 1.05);
+
+        // Axes
+        ctx.strokeStyle = dark ? '#334155' : '#cbd5e1';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph);
+        ctx.stroke();
+
+        // Parabolic Triode/Sat boundary iD = 0.5 * kn * vDS^2
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = dark ? '#4fd1bd' : '#0e6a5e';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let i = 0; i <= 80; i++) {
+          const v = (i / 80) * maxV;
+          const idB = 0.5 * sim.kn * v * v;
+          if (idB > maxI) break;
+          const x = padL + (v / maxV) * pw, y = padT + ph * (1 - idB / maxI);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Background family curves
+        [1.5, 2.5, 3.5, 4.5].forEach(vg => {
+          if (vg <= sim.vt) return;
+          ctx.strokeStyle = dark ? 'rgba(148,163,184,0.3)' : 'rgba(100,116,139,0.28)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          for (let i = 0; i <= 80; i++) {
+            const v = (i / 80) * maxV;
+            const id = mosfetSolve(vg, v, sim.vt, sim.kn, sim.lam).id;
+            const x = padL + (v / maxV) * pw, y = padT + ph * (1 - Math.min(maxI, id) / maxI);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        });
+
+        // Active vGS curve
+        ctx.strokeStyle = dark ? '#38bdf8' : '#1d6fb8';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const v = (i / 100) * maxV;
+          const id = mosfetSolve(sim.vgs, v, sim.vt, sim.kn, sim.lam).id;
+          const x = padL + (v / maxV) * pw, y = padT + ph * (1 - Math.min(maxI, id) / maxI);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Operating point dot
+        const cur = mosfetSolve(sim.vgs, sim.vds, sim.vt, sim.kn, sim.lam);
+        const opX = padL + (sim.vds / maxV) * pw;
+        const opY = padT + ph * (1 - Math.min(maxI, cur.id) / maxI);
+        ctx.fillStyle = dark ? '#f472b6' : '#a31d64';
+        ctx.beginPath();
+        ctx.arc(opX, opY, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = dark ? '#101c1b' : '#fff';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.fillStyle = dark ? '#cbd5e1' : '#475569';
+        ctx.font = '10.5px "Space Grotesk", sans-serif';
+        ctx.fillText('0 V', padL - 4, padT + ph + 15);
+        ctx.fillText('5 V', padL + pw * 0.48, padT + ph + 15);
+        ctx.fillText('10 V (vDS)', padL + pw - 48, padT + ph + 15);
+        ctx.fillText(maxI.toFixed(0) + ' mA', 6, padT + 8);
+        ctx.fillStyle = dark ? '#4fd1bd' : '#0e6a5e';
+        ctx.fillText('Triode ← | → Saturation', padL + 10, padT + 12);
+      }
+
+      let wavePhase = 0;
+      function renderTransferWave(dt) {
+        const sized = sizeCanvas($('canvas-mos-wave'));
+        if (!sized) return;
+        const { ctx, w, h } = sized;
+        const dark = isDark();
+        wavePhase += (prefersReducedMotion ? 0.008 : 0.035) * Math.min(2, (dt || 16.7) / 16.7);
+
+        ctx.fillStyle = dark ? '#101c1b' : '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        const mid1 = h * 0.28, mid2 = h * 0.72;
+        const padL = 56, padR = 16, pw = w - padL - padR;
+
+        // Dividers
+        ctx.strokeStyle = dark ? '#2a3f3d' : '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(padL, h * 0.5); ctx.lineTo(w - padR, h * 0.5); ctx.stroke();
+
+        // Top: input vGS(t)
+        ctx.strokeStyle = dark ? '#38bdf8' : '#1d6fb8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const t = (i / 120) * Math.PI * 4;
+          const v = sim.xfVgs + sim.xfAmp * Math.sin(t - wavePhase);
+          const x = padL + (i / 120) * pw;
+          const y = mid1 - ((v - sim.xfVgs) / 1.4) * (h * 0.18);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Bottom: actual nonlinear iD(t) vs ideal linear iD + gm*vgs(t)
+        const q = mosfetSolve(sim.xfVgs, sim.xfVds, sim.vt, sim.xfKn, sim.lam);
+        const spanI = Math.max(1.0, q.gm * sim.xfAmp * 1.8);
+
+        // Ideal dashed linear sine
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = dark ? '#64748b' : '#94a3b8';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const t = (i / 120) * Math.PI * 4;
+          const dv = sim.xfAmp * Math.sin(t - wavePhase);
+          const iLin = q.id + q.gm * dv;
+          const x = padL + (i / 120) * pw;
+          const y = mid2 - ((iLin - q.id) / spanI) * (h * 0.18);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Actual iD(t)
+        ctx.strokeStyle = dark ? '#f472b6' : '#a31d64';
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const t = (i / 120) * Math.PI * 4;
+          const vInst = sim.xfVgs + sim.xfAmp * Math.sin(t - wavePhase);
+          const iInst = mosfetSolve(vInst, sim.xfVds, sim.vt, sim.xfKn, sim.lam).id;
+          const x = padL + (i / 120) * pw;
+          const y = mid2 - ((iInst - q.id) / spanI) * (h * 0.18);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.font = '600 11px "Space Grotesk", sans-serif';
+        ctx.fillStyle = dark ? '#38bdf8' : '#1d6fb8';
+        ctx.fillText('vGS(t)', 10, mid1 + 4);
+        ctx.fillStyle = dark ? '#f472b6' : '#a31d64';
+        ctx.fillText('iD(t)', 10, mid2 + 4);
+        ctx.fillStyle = dark ? '#94a3b8' : '#64748b';
+        ctx.fillText('Dashed = ideal linear gm·vgs(t)  |  Rose = actual MOSFET iD(t)', padL + 6, h * 0.5 + 14);
+      }
+
+      function renderTransferPlot() {
+        const sized = sizeCanvas($('canvas-mos-xfer'));
+        if (!sized) return;
+        const { ctx, w, h } = sized;
+        const dark = isDark();
+        ctx.fillStyle = dark ? '#101c1b' : '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 18, padT = 18, padB = 28;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const maxV = 5, maxI = Math.max(6, mosfetSolve(4.5, sim.xfVds, sim.vt, sim.xfKn, sim.lam).id * 1.1);
+
+        ctx.strokeStyle = dark ? '#334155' : '#cbd5e1';
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+        // Transfer curve iD(vGS)
+        ctx.strokeStyle = dark ? '#38bdf8' : '#1d6fb8';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const vg = (i / 100) * maxV;
+          const id = mosfetSolve(vg, sim.xfVds, sim.vt, sim.xfKn, sim.lam).id;
+          const x = padL + (vg / maxV) * pw, y = padT + ph * (1 - Math.min(maxI, id) / maxI);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Tangent line of slope gm at Q-point
+        const q = mosfetSolve(sim.xfVgs, sim.xfVds, sim.vt, sim.xfKn, sim.lam);
+        const v1 = Math.max(0, sim.xfVgs - 0.8), v2 = Math.min(maxV, sim.xfVgs + 0.8);
+        const i1 = q.id + q.gm * (v1 - sim.xfVgs), i2 = q.id + q.gm * (v2 - sim.xfVgs);
+        ctx.strokeStyle = dark ? '#f472b6' : '#a31d64';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padL + (v1 / maxV) * pw, padT + ph * (1 - Math.max(0, Math.min(maxI, i1)) / maxI));
+        ctx.lineTo(padL + (v2 / maxV) * pw, padT + ph * (1 - Math.max(0, Math.min(maxI, i2)) / maxI));
+        ctx.stroke();
+
+        const qx = padL + (sim.xfVgs / maxV) * pw, qy = padT + ph * (1 - Math.min(maxI, q.id) / maxI);
+        ctx.fillStyle = dark ? '#4fd1bd' : '#0e6a5e';
+        ctx.beginPath(); ctx.arc(qx, qy, 5.5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = dark ? '#cbd5e1' : '#475569';
+        ctx.font = '10.5px "Space Grotesk", sans-serif';
+        ctx.fillText('0 V', padL - 4, padT + ph + 15);
+        ctx.fillText('Vt=' + sim.vt.toFixed(1) + 'V', padL + (sim.vt / maxV) * pw - 14, padT + ph + 15);
+        ctx.fillText('5 V (vGS)', padL + pw - 46, padT + ph + 15);
+        ctx.fillText(maxI.toFixed(0) + ' mA', 6, padT + 8);
+      }
+
+      function renderLoadLineCanvas() {
+        const sized = sizeCanvas($('canvas-mos-loadline'));
+        if (!sized) return;
+        const { ctx, w, h } = sized;
+        const dark = isDark();
+        ctx.fillStyle = dark ? '#101c1b' : '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 50, padR = 20, padT = 20, padB = 30;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const maxV = sim.llVdd;
+        const iShort = sim.llVdd / sim.llRd;
+        const maxI = Math.max(iShort * 1.18, mosfetSolve(sim.llVgs, maxV, sim.vt, sim.kn, sim.lam).id * 1.15, 4);
+
+        ctx.strokeStyle = dark ? '#334155' : '#cbd5e1';
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+        // Parabolic Triode/Sat boundary
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = dark ? '#4fd1bd' : '#0e6a5e';
+        ctx.beginPath();
+        for (let i = 0; i <= 80; i++) {
+          const v = (i / 80) * maxV;
+          const idB = 0.5 * sim.kn * v * v;
+          if (idB > maxI) break;
+          const x = padL + (v / maxV) * pw, y = padT + ph * (1 - idB / maxI);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // MOSFET active curve
+        ctx.strokeStyle = dark ? '#38bdf8' : '#1d6fb8';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const v = (i / 100) * maxV;
+          const id = mosfetSolve(sim.llVgs, v, sim.vt, sim.kn, sim.lam).id;
+          const x = padL + (v / maxV) * pw, y = padT + ph * (1 - Math.min(maxI, id) / maxI);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // DC Load Line
+        ctx.strokeStyle = dark ? '#f472b6' : '#a31d64';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT + ph * (1 - iShort / maxI));
+        ctx.lineTo(padL + pw, padT + ph);
+        ctx.stroke();
+
+        // Q-Point
+        const q = solveLoadLineQ(sim.llVdd, sim.llRd, sim.llVgs, sim.vt, sim.kn, sim.lam);
+        const qx = padL + (q.vdsq / maxV) * pw;
+        const qy = padT + ph * (1 - Math.min(maxI, q.idq) / maxI);
+        ctx.fillStyle = dark ? '#4fd1bd' : '#0e6a5e';
+        ctx.beginPath(); ctx.arc(qx, qy, 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = dark ? '#101c1b' : '#ffffff';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        ctx.fillStyle = dark ? '#e8f1ee' : '#172524';
+        ctx.font = '700 11px "Space Grotesk", sans-serif';
+        ctx.fillText(`Q (${q.vdsq.toFixed(2)} V, ${q.idq.toFixed(2)} mA)`, Math.min(padL + pw - 135, qx + 10), Math.max(padT + 14, qy - 8));
+        ctx.fillStyle = dark ? '#cbd5e1' : '#475569';
+        ctx.font = '10.5px "Space Grotesk", sans-serif';
+        ctx.fillText('0 V', padL - 4, padT + ph + 15);
+        ctx.fillText('VDD = ' + sim.llVdd.toFixed(1) + ' V', padL + pw - 62, padT + ph + 15);
+        ctx.fillText('VDD/RD = ' + iShort.toFixed(1) + ' mA', padL + 6, padT + 12);
+      }
+
+      // =====================================================================
+      // 3. UI READOUTS & LAB SHELL INITIALIZATION
+      // =====================================================================
+      let shell = null;
+
+      function updateReadouts() {
+        const m = mosfetSolve(sim.vgs, sim.vds, sim.vt, sim.kn, sim.lam);
+        $('val-mos-pol').textContent = sim.pol === 'nmos' ? 'NMOS (e⁻ channel)' : 'PMOS (h⁺ channel)';
+        $('val-mos-vgs').textContent = sim.vgs.toFixed(2) + ' V';
+        $('val-mos-vds').textContent = sim.vds.toFixed(2) + ' V';
+        $('val-mos-vt').textContent = sim.vt.toFixed(2) + ' V';
+        $('val-mos-kn').textContent = sim.kn.toFixed(2) + ' mA/V²';
+        const vaStr = m.effLam > 0 ? 'V_A = ' + (1 / m.effLam).toFixed(0) + ' V' : 'V_A = ∞';
+        $('val-mos-lam').textContent = m.effLam.toFixed(3) + ' V⁻¹ (' + vaStr + ')';
+
+        $('out-mos-vov').textContent = m.vov.toFixed(2) + ' V';
+        $('out-mos-id').textContent = m.id.toFixed(2) + ' mA';
+        $('out-mos-reg').textContent = m.region;
+        $('out-mos-gm').textContent = m.gm.toFixed(2) + ' mA/V';
+        $('out-mos-ro').textContent = isFinite(m.ro) ? m.ro.toFixed(2) + ' kΩ' : '∞ (Ideal)';
+        $('out-mos-a0').textContent = isFinite(m.a0) ? m.a0.toFixed(1) + ' V/V' : '∞';
+
+        const regB = $('mos-region-badge');
+        regB.textContent = m.region;
+        regB.className = 'badge ' + (m.region === 'Cutoff' ? 'badge-amber' : (m.region.includes('Triode') ? 'badge-blue' : 'badge-teal'));
+
+        const R = window.ElectronicCircuitsLabShell.renderMathSegment;
+        $('mos-eq-strip').innerHTML =
+          '<span><strong>Live Equations:</strong></span> ' +
+          '<span>' + R('v_{OV} = ' + m.vov.toFixed(2) + '\\,\\text{V}', false) + '</span> ' +
+          '<span>' + R('i_D = ' + m.id.toFixed(2) + '\\,\\text{mA}', false) + '</span> ' +
+          '<span>' + R('g_m = ' + m.gm.toFixed(2) + '\\,\\text{mA/V}', false) + '</span> ' +
+          '<span>' + R('r_o = ' + (isFinite(m.ro) ? m.ro.toFixed(2) + '\\,\\text{k}\\Omega' : '\\infty'), false) + '</span>';
+
+        // Transfer tab readouts
+        const xf = mosfetSolve(sim.xfVgs, sim.xfVds, sim.vt, sim.xfKn, sim.lam);
+        const ratioPct = xf.vov > 0.05 ? (sim.xfAmp / (2 * xf.vov)) * 100 : 100;
+        $('val-xf-vgs').textContent = sim.xfVgs.toFixed(2) + ' V';
+        $('val-xf-amp').textContent = sim.xfAmp.toFixed(2) + ' V';
+        $('val-xf-vds').textContent = sim.xfVds.toFixed(2) + ' V';
+        $('val-xf-kn').textContent = sim.xfKn.toFixed(2) + ' mA/V²';
+        $('out-xf-id').textContent = xf.id.toFixed(2) + ' mA';
+        $('out-xf-gm').textContent = xf.gm.toFixed(2) + ' mA/V';
+        $('out-xf-ratio').textContent = Math.min(999, ratioPct).toFixed(1) + '%';
+        $('xfer-thd-badge').textContent = '2nd-Harmonic Ratio ≈ ' + Math.min(99, ratioPct * 0.5).toFixed(1) + '%';
+
+        const linB = $('xfer-lin-badge');
+        if (sim.xfVgs - sim.xfAmp <= sim.vt) {
+          linB.className = 'badge badge-rose'; linB.textContent = 'Cutoff Clipping!';
+        } else if (xf.region.includes('Triode')) {
+          linB.className = 'badge badge-amber'; linB.textContent = 'Triode Compression!';
+        } else if (ratioPct > 15) {
+          linB.className = 'badge badge-amber'; linB.textContent = 'Nonlinear Square-Law Distortion';
+        } else {
+          linB.className = 'badge badge-teal'; linB.textContent = 'Linear Small-Signal Regime';
+        }
+
+        $('xfer-eq-strip').innerHTML =
+          '<span><strong>Transconductance:</strong></span> ' +
+          '<span>' + R('g_m = k_n v_{OV} = \\sqrt{2 k_n I_D} = ' + xf.gm.toFixed(2) + '\\,\\text{mA/V}', false) + '</span> ' +
+          '<span>' + R('i_d \\approx g_m v_{gs}', false) + '</span>';
+
+        // Load line tab readouts
+        const q = solveLoadLineQ(sim.llVdd, sim.llRd, sim.llVgs, sim.vt, sim.kn, sim.lam);
+        $('val-ll-vdd').textContent = sim.llVdd.toFixed(1) + ' V';
+        $('val-ll-rd').textContent = sim.llRd.toFixed(2) + ' kΩ';
+        $('val-ll-vgs').textContent = sim.llVgs.toFixed(2) + ' V';
+        $('val-ll-av').textContent = q.av.toFixed(2) + ' V/V';
+        $('out-ll-vdsq').textContent = q.vdsq.toFixed(2) + ' V';
+        $('out-ll-idq').textContent = q.idq.toFixed(2) + ' mA';
+        $('out-ll-margin').textContent = (q.margin >= 0 ? '+' : '') + q.margin.toFixed(2) + ' V';
+        $('ll-swing-note').textContent = 'Max symmetric peak swing: ±' + q.maxSwing.toFixed(2) + ' V';
+        const llB = $('ll-region-badge');
+        llB.textContent = 'Q-Point in ' + q.mos.region;
+        llB.className = 'badge ' + (q.mos.region === 'Saturation' ? 'badge-teal' : (q.mos.region === 'Cutoff' ? 'badge-amber' : 'badge-rose'));
+
+        if (shell) shell.evaluateCheckpoints();
+      }
+
+      shell = window.ElectronicCircuitsLabShell.initLabShell({
+        labKey: 'lab_mosfet_operation',
+        labTitle: 'Module 4 Lab: MOSFET Channel, Pinch-Off & Saturation',
+        tabs: [
+          { key: 'channel', label: 'Channel & Pinch-Off' },
+          { key: 'transfer', label: 'Transfer & gm' },
+          { key: 'loadline', label: 'Load Line & Bias' }
+        ],
+        conceptTerms: ['mosfet', 'inversion', 'channel', 'threshold', 'overdrive', 'triode', 'saturation', 'pinch', 'depletion', 'lambda', 'modulation', 'early', 'transconductance', 'load line', 'clipping', 'swing', 'nmos', 'pmos'],
+        welcomeMessage: 'Welcome to the **MOSFET Channel, Pinch-Off & Saturation Interactive Lab**! Enter your Name/ID, commit a ≥12-word cold prediction in **Step 1** to unlock the bias sliders, and watch how the 2D silicon channel responds.',
+        scenarios: {
+          channel: [
+            { short: 'Cutoff vs Inversion', title: 'MOS 1: Threshold & Channel Formation', prompt: 'Starting at $v_{GS} = 0.5\\,\\text{V}$ ($V_t = 1.0\\,\\text{V}$), what happens to the inversion channel and $i_D$ as $v_{GS}$ increases from $0.5\\,\\text{V}$ to $3.0\\,\\text{V}$ at $v_{DS} = 4.5\\,\\text{V}$?' },
+            { short: 'Triode Resistor', title: 'MOS 2: Deep Triode Behavior', prompt: 'Set $v_{GS} = 3.0\\,\\text{V}$ ($v_{OV} = 2.0\\,\\text{V}$) and keep $v_{DS} \\ll v_{OV}$ (e.g., $0.4\\,\\text{V}$). How does the channel shape look, and why does the MOSFET act like a voltage-controlled resistor?' },
+            { short: 'Pinch-Off Myth', title: 'MOS 3: Why Pinch-Off ≠ Zero Current', prompt: 'Increase $v_{DS}$ from $1.0\\,\\text{V}$ past $v_{OV} = 2.0\\,\\text{V}$ to $6.0\\,\\text{V}$. Many beginners expect $i_D$ to drop to zero when the drain end pinches off. Predict what really happens and why.' },
+            { short: 'CLM & r_o', title: 'MOS 4: Channel-Length Modulation (λ)', prompt: 'In Saturation ($v_{DS} = 6\\,\\text{V}$), switch between Ideal ($\\lambda = 0$) and Full CLM ($\\lambda = 0.06\\,\\text{V}^{-1}$). How does $\\Delta L$ affect the $i_D$–$v_{DS}$ slope and $r_o$?' }
+          ],
+          transfer: [
+            { short: 'Square-Law g_m', title: 'XFER 1: How Bias Controls g_m', prompt: 'Since $i_D = \\frac{1}{2}k_n(v_{GS}-V_t)^2$, predict how doubling $v_{OV}$ changes both $I_D$ and the tangent slope $g_m$.' },
+            { short: 'Small-Signal Limit', title: 'XFER 2: Linear vs. Distorted Waveforms', prompt: 'Keep $V_{GS} = 2.4\\,\\text{V}$ and increase AC amplitude $\\hat{v}_{gs}$ from $0.10\\,\\text{V}$ to $1.0\\,\\text{V}$. Predict what happens to the positive vs. negative peaks of $i_D(t)$.' },
+            { short: 'Triode Collapse', title: 'XFER 3: Dropping V_DS Into Triode', prompt: 'At $V_{GS} = 3.0\\,\\text{V}$, lower $V_{DS}$ from $5.0\\,\\text{V}$ down to $0.8\\,\\text{V}$. Predict what happens to $g_m$ and amplifier gain.' }
+          ],
+          loadline: [
+            { short: 'Q-Point Swing', title: 'BIAS 1: Centering Q in Saturation', prompt: 'With $V_{DD} = 10\\,\\text{V}$ and $R_D = 1.5\\,\\text{k}\\Omega$, predict what happens to $V_{DSQ}$ and swing headroom if you increase $V_{GS}$ too high.' },
+            { short: 'MOS vs BJT Sat', title: 'BIAS 2: Saturation Naming Trap', prompt: 'Why is **MOSFET Saturation** the desired region for a linear amplifier, whereas **BJT Saturation** clips the amplifier into a closed switch?' }
+          ]
+        },
+        checkpoints: [
+          { key: 'pinchoff', label: 'Channel Tab: Verified Pinch-Off Saturation (vDS ≥ vOV with iD > 0)' },
+          { key: 'triode', label: 'Channel Tab: Explored Deep Triode resistor regime (0 < vDS < 0.3·vOV)' },
+          { key: 'clm', label: 'Channel Tab: Tested Channel-Length Modulation (λ ≥ 0.04 V⁻¹ in Saturation)' },
+          { key: 'distortion', label: 'Transfer Tab: Triggered large-signal distortion or cutoff clipping' },
+          { key: 'centeredQ', label: 'Load Line Tab: Manually biased Q in Saturation with ≥ 2.0 V swing headroom' }
+        ],
+        checkCheckpoints(tab, unlocked) {
+          if (!unlocked) return {};
+          const m = mosfetSolve(sim.vgs, sim.vds, sim.vt, sim.kn, sim.lam);
+          const xf = mosfetSolve(sim.xfVgs, sim.xfVds, sim.vt, sim.xfKn, sim.lam);
+          const q = solveLoadLineQ(sim.llVdd, sim.llRd, sim.llVgs, sim.vt, sim.kn, sim.lam);
+          return {
+            pinchoff: tab === 'channel' && m.region === 'Saturation' && m.id > 0.5,
+            triode: tab === 'channel' && m.region === 'Deep Triode' && m.id > 0.1,
+            clm: tab === 'channel' && m.region === 'Saturation' && m.effLam >= 0.04,
+            distortion: tab === 'transfer' && (sim.xfVgs - sim.xfAmp <= sim.vt || (xf.vov > 0.05 && sim.xfAmp / (2 * xf.vov) > 0.25)),
+            centeredQ: tab === 'loadline' && !sim.usedAutoCenter && q.mos.region === 'Saturation' && q.maxSwing >= 2.0
+          };
+        },
+        quiz: [
+          {
+            question: 'When an NMOS channel pinches off at the drain ($v_{DS} = v_{GS} - V_t$), why does $i_D$ NOT fall to zero?',
+            options: [
+              'A. Electrons still travel down the inverted channel and are swept across the high-field drain depletion region into the drain.',
+              'B. Gate oxide breaks down and supplies drain current directly.',
+              'C. Holes from the drain diffuse backward to replace electrons.',
+              'D. Pinch-off actually stops current; the plot only shows leakage.'
+            ],
+            correct: 0,
+            explain: 'The voltage across the intact channel stays pinned at $v_{OV}$, so carriers continuously reach the pinch-off edge and are swept across the depletion region into the drain.'
+          },
+          {
+            question: 'In Saturation with $\\lambda = 0$, if you double the overdrive voltage $v_{OV} = v_{GS} - V_t$, what happens to $I_D$ and $g_m$?',
+            options: [
+              'A. $I_D$ doubles and $g_m$ stays constant.',
+              'B. $I_D$ quadruples ($4\\times$) and $g_m$ doubles ($2\\times$).',
+              'C. Both $I_D$ and $g_m$ quadruple ($4\\times$).',
+              'D. $I_D$ doubles and $g_m$ halves.'
+            ],
+            correct: 1,
+            explain: 'Because $I_D = \\frac{1}{2}k_n v_{OV}^2$ and $g_m = k_n v_{OV}$, doubling $v_{OV}$ yields $4I_D$ and $2g_m$.'
+          },
+          {
+            question: 'Which statement correctly contrasts MOSFET and BJT operating regions for linear amplification?',
+            options: [
+              'A. Both MOSFETs and BJTs amplify linearly in Saturation.',
+              'B. MOSFETs amplify in Triode; BJTs amplify in Saturation.',
+              'C. MOSFETs amplify in Saturation ($v_{DS} \\ge v_{OV}$); BJTs amplify in Forward-Active ($v_{CE} > V_{CE,\\text{sat}}$).',
+              'D. Both devices act as closed switches in Saturation.'
+            ],
+            correct: 2,
+            explain: 'MOSFET Saturation is a pinched-off constant-current source (equivalent to BJT Forward-Active), whereas BJT Saturation is a closed switch (equivalent to MOSFET Deep Triode).'
+          }
+        ],
+        tabProbes: {
+          channel: ['Why is i_D still flowing at pinch-off?', 'How does λ create finite r_o?', 'What changes when switching NMOS to PMOS?'],
+          transfer: ['Why does g_m grow with √I_D?', 'When does small-signal linearity fail?', 'Why does triode kill amplifier gain?'],
+          loadline: ['How do I maximize symmetric output swing?', 'Why is MOSFET Saturation ≠ BJT Saturation?', 'What happens if R_D is made too large?']
+        },
+        getTelemetry(tab) {
+          if (tab === 'channel') {
+            const m = mosfetSolve(sim.vgs, sim.vds, sim.vt, sim.kn, sim.lam);
+            return `[Channel Tab] ${sim.pol.toUpperCase()} (${sim.fidelity}), vGS=${sim.vgs.toFixed(2)} V, vDS=${sim.vds.toFixed(2)} V, Vt=${sim.vt.toFixed(2)} V, vOV=${m.vov.toFixed(2)} V, region=${m.region}, iD=${m.id.toFixed(2)} mA, gm=${m.gm.toFixed(2)} mA/V, ro=${isFinite(m.ro) ? m.ro.toFixed(1) + ' kOhm' : 'Inf'}`;
+          }
+          if (tab === 'transfer') {
+            const xf = mosfetSolve(sim.xfVgs, sim.xfVds, sim.vt, sim.xfKn, sim.lam);
+            return `[Transfer Tab] VGS=${sim.xfVgs.toFixed(2)} V, vgs_hat=${sim.xfAmp.toFixed(2)} V, VDS=${sim.xfVds.toFixed(2)} V, ID=${xf.id.toFixed(2)} mA, gm=${xf.gm.toFixed(2)} mA/V, region=${xf.region}`;
+          }
+          const q = solveLoadLineQ(sim.llVdd, sim.llRd, sim.llVgs, sim.vt, sim.kn, sim.lam);
+          return `[Load Line Tab] VDD=${sim.llVdd.toFixed(1)} V, RD=${sim.llRd.toFixed(2)} kOhm, VGS=${sim.llVgs.toFixed(2)} V, VDSQ=${q.vdsq.toFixed(2)} V, IDQ=${q.idq.toFixed(2)} mA, region=${q.mos.region}, maxSwing=±${q.maxSwing.toFixed(2)} V`;
+        },
+        getOfflineHint(tab) {
+          if (tab === 'channel') return '**Socratic Hint (Channel & Pinch-Off):** Compare the channel depth at the Source (controlled by $v_{OV} = v_{GS} - V_t$) vs. at the Drain (controlled by $v_{OV} - v_{DS}$). Once $v_{DS} \\ge v_{OV}$, what fixes the voltage drop across the intact channel?';
+          if (tab === 'transfer') return '**Socratic Hint (Transfer & $g_m$):** Look at the curvature of $i_D = \\frac{1}{2}k_n(v_{GS} - V_t)^2$. When $\\hat{v}_{gs}$ is small compared to $2v_{OV}$, the parabola looks nearly straight. What happens to the upper vs. lower half-cycle when $\\hat{v}_{gs}$ grows?';
+          return '**Socratic Hint (Load Line):** To allow large symmetric AC swings without hitting Cutoff ($v_{DS} = V_{DD}$) or Triode ($v_{DS} = v_{OV}$), where along the $v_{DS}$ axis should $V_{DSQ}$ sit?';
+        },
+        onTabChange() { updateReadouts(); },
+        onKatexReady() { updateReadouts(); }
+      });
+
+      // Bind simulator controls
+      document.querySelectorAll('.mos-fidelity-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sim.fidelity = btn.dataset.fidelity;
+          document.querySelectorAll('.mos-fidelity-btn').forEach(b => b.classList.toggle('active', b === btn));
+          updateReadouts();
+        });
+      });
+      document.querySelectorAll('.mos-pol-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sim.pol = btn.dataset.pol;
+          document.querySelectorAll('.mos-pol-btn').forEach(b => b.classList.toggle('active', b === btn));
+          updateReadouts();
+        });
+      });
+      document.querySelectorAll('.mos-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sim.vgs = Number(btn.dataset.vgs);
+          sim.vds = Number(btn.dataset.vds);
+          $('slider-mos-vgs').value = sim.vgs;
+          $('slider-mos-vds').value = sim.vds;
+          updateReadouts();
+        });
+      });
+
+      const bindRange = (id, key, after) => {
+        $(id).addEventListener('input', e => { sim[key] = Number(e.target.value); if (after) after(); updateReadouts(); });
+      };
+      bindRange('slider-mos-vgs', 'vgs');
+      bindRange('slider-mos-vds', 'vds');
+      bindRange('slider-mos-vt', 'vt');
+      bindRange('slider-mos-kn', 'kn');
+      bindRange('slider-mos-lam', 'lam');
+      $('chk-mos-carriers').addEventListener('change', e => { sim.showCarriers = e.target.checked; });
+      $('chk-mos-depletion').addEventListener('change', e => { sim.showDepletion = e.target.checked; });
+      $('chk-mos-labels').addEventListener('change', e => { sim.showLabels = e.target.checked; });
+
+      bindRange('slider-xf-vgs', 'xfVgs');
+      bindRange('slider-xf-amp', 'xfAmp');
+      bindRange('slider-xf-vds', 'xfVds');
+      bindRange('slider-xf-kn', 'xfKn');
+
+      bindRange('slider-ll-vdd', 'llVdd', () => { sim.usedAutoCenter = false; });
+      bindRange('slider-ll-rd', 'llRd', () => { sim.usedAutoCenter = false; });
+      bindRange('slider-ll-vgs', 'llVgs', () => { sim.usedAutoCenter = false; });
+      $('btn-mos-autocenter').addEventListener('click', () => {
+        // Choose Vgs so VDSQ sits near midpoint between vOV and VDD
+        sim.usedAutoCenter = true;
+        let bestVgs = 2.5, bestErr = 1e9;
+        for (let vg = sim.vt + 0.3; vg <= 4.5; vg += 0.05) {
+          const q = solveLoadLineQ(sim.llVdd, sim.llRd, vg, sim.vt, sim.kn, sim.lam);
+          const target = 0.5 * (sim.llVdd + q.mos.vov);
+          const err = Math.abs(q.vdsq - target);
+          if (err < bestErr) { bestErr = err; bestVgs = vg; }
+        }
+        sim.llVgs = Number(bestVgs.toFixed(2));
+        $('slider-ll-vgs').value = sim.llVgs;
+        updateReadouts();
+        shell.recordSnapshot('Auto-centered Q-point');
+      });
+
+      // Visibility-aware animation loop
+      let lastT = performance.now();
+      function loop(now) {
+        const dt = now - lastT;
+        lastT = now;
+        if (!document.hidden) {
+          const tab = shell.state.activeTab;
+          if (tab === 'channel') { renderDeviceCanvas(dt); renderIvPlot(); }
+          else if (tab === 'transfer') { renderTransferWave(dt); renderTransferPlot(); }
+          else if (tab === 'loadline') { renderLoadLineCanvas(); }
+        }
+        requestAnimationFrame(loop);
+      }
+
+      updateReadouts();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BJT Carrier Injection, Operating Regions &amp; Early Effect Lab &amp; Socratic AI Tutor | Electronic Circuits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" onload="window.__eceKatexReady && window.__eceKatexReady()"></script>
+  <link rel="stylesheet" href="../assets/css/electronic_circuits_lab.css" />
+  <script src="../assets/js/electronic_circuits_eval.js"></script>
+  <script src="../assets/js/electronic_circuits_lab_shell.js"></script>
+<style id="electronic_circuits-mobile-header-fix">@media (max-width:600px){.app-header .brand,.app-header .student-meta-bar,.app-header .nav-tabs{flex-wrap:wrap;min-width:0;max-width:100%}.app-header .student-meta-input{min-width:0;flex:1 1 120px}.app-header{position:static}}</style>
+<link rel="stylesheet" href="../assets/course-links.css">
+</head>
+<body><nav class="ec-links" aria-label="Course"><a href="../index.html#labs">← All labs</a><a href="module6.html">Module 6</a><a href="../homework/hw6.html">Homework 6 →</a></nav>
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">BJT</div>
+        <div>
+          <div class="brand-title">BJT Carrier Injection, Regions &amp; Early Effect Lab</div>
+          <div class="brand-sub">Module 6 Companion · Sedra &amp; Smith Ch. 6 · Electronic Circuits</div>
+        </div>
+        <div class="student-meta-bar">
+          <input id="input-student-name" class="student-meta-input" type="text" placeholder="Student Name" />
+          <input id="input-student-id" class="student-meta-input id-field" type="text" placeholder="Student ID" />
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="BJT Lab Modules">
+        <button id="tab-btn-injection" class="tab-btn active" type="button">⚡ Injection &amp; Early Effect</button>
+        <button id="tab-btn-hybridpi" class="tab-btn" type="button">📈 Exponential &amp; Hybrid-π</button>
+        <button id="tab-btn-loadline" class="tab-btn" type="button">⚖️ Load Line &amp; Forced β</button>
+      </nav>
+
+      <div class="header-actions">
+        
+        <button id="btn-theme-toggle" class="btn" type="button" title="Toggle Light/Dark Mode" aria-label="Toggle Light or Dark Mode">◐</button>
+        <button id="btn-toggle-coach" class="btn btn-rose" type="button">
+          <span>🧭 Lab Guide</span>
+          <span id="badge-coach-progress" class="badge" style="background:rgba(255,255,255,.22);color:#fff;">0/6</span>
+        </button>
+        <button id="btn-open-eval" class="btn btn-cyan" type="button">
+          <span>📊 Evaluation</span>
+          <span id="header-score-pill" class="badge" style="background:rgba(255,255,255,.22);color:#fff;">0/100</span>
+        </button>
+        <button id="btn-open-instructor" class="btn" type="button">👩‍🏫 Instructor</button>
+        <button id="btn-open-api" class="btn" type="button">
+          <span id="header-api-dot" class="status-dot disconnected"></span>
+          <span>🔑 API</span>
+        </button>
+        <button id="btn-export-json" class="btn" type="button" title="Save progress or signed submission (.json)">💾 Save JSON</button>
+        <button id="btn-load-json" class="btn" type="button" title="Load / resume saved .json from another computer">📂 Load JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- COLLAPSIBLE LAB GUIDE, ROADMAP, SELF-AUDIT & TRANSFER QUIZ -->
+  <section id="coach-drawer" class="coach-wrap hidden" aria-label="Student Lab Guide">
+    <div class="coach-card">
+      <div class="coach-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-family:var(--font-display);font-size:14px;color:var(--rose);">🧭 BJT Lab Roadmap, Self-Audit &amp; Closed-Book Transfer Check</strong>
+          <span id="coach-milestone-text" class="badge badge-teal">0 of 6 Milestones Completed</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="coach-subtabs">
+            <button id="subtab-roadmap" class="coach-subtab active" type="button">📋 35-Min Roadmap &amp; Audit</button>
+            <button id="subtab-quiz" class="coach-subtab" type="button">🎓 Transfer Quiz (25 pts)</button>
+          </div>
+          <button id="btn-close-coach" class="btn btn-xs" type="button">Hide ▴</button>
+        </div>
+      </div>
+
+      <div id="view-coach-roadmap" class="roadmap-grid">
+        <div>
+          <div class="phase-box">
+            <div class="phase-top"><strong style="font-family:var(--font-display);font-size:12.5px;">Phase 1 — Cold Prediction Before Slider Manipulation</strong></div>
+            <div class="chk-row"><label><input type="checkbox" class="roadmap-chk" data-idx="0" /><span>Commit a ≥12-word prediction in Guided POE before unlocking controls.</span></label></div>
+          </div>
+          <div class="phase-box">
+            <div class="phase-top"><strong style="font-family:var(--font-display);font-size:12.5px;">Phase 2 — Physical Regimes Across All 3 Tabs</strong></div>
+            <div class="chk-row">
+              <label><input type="checkbox" class="roadmap-chk" data-idx="1" /><span><strong>Injection Tab:</strong> Compare Forward-Active (<em>v</em><sub>CE</sub> = 5 V) vs. Deep Saturation (<em>v</em><sub>CE</sub> = 0.15 V) and watch the CBJ minority concentration lift.</span></label>
+              <button class="btn btn-xs jump-tab" data-tab="injection" type="button">Open</button>
+            </div>
+            <div class="chk-row">
+              <label><input type="checkbox" class="roadmap-chk" data-idx="2" /><span><strong>Injection Tab:</strong> Lower Early Voltage <em>V</em><sub>A</sub> to 40 V and sweep <em>v</em><sub>CE</sub> up to 10 V to see base-width narrowing Δ<em>W</em><sub>B</sub> and finite <em>r</em><sub>o</sub>.</span></label>
+              <button class="btn btn-xs jump-tab" data-tab="injection" type="button">Open</button>
+            </div>
+            <div class="chk-row">
+              <label><input type="checkbox" class="roadmap-chk" data-idx="3" /><span><strong>Hybrid-π Tab:</strong> Increase AC amplitude <em>v̂</em><sub>be</sub> past 20 mV to see why small-signal linearity requires <em>v̂</em><sub>be</sub> ≪ <em>V</em><sub>T</sub>.</span></label>
+              <button class="btn btn-xs jump-tab" data-tab="hybridpi" type="button">Open</button>
+            </div>
+            <div class="chk-row">
+              <label><input type="checkbox" class="roadmap-chk" data-idx="4" /><span><strong>Load Line Tab:</strong> Drive <em>I</em><sub>B</sub> into Deep Saturation (<em>β</em><sub>forced</sub> &lt; 0.5<em>β</em>), then manually center Q in Forward-Active before Auto-Center.</span></label>
+              <button class="btn btn-xs jump-tab" data-tab="loadline" type="button">Open</button>
+            </div>
+          </div>
+          <div class="phase-box">
+            <div class="phase-top"><strong style="font-family:var(--font-display);font-size:12.5px;">Phase 3 — Self-Audit &amp; Signed Submission</strong></div>
+            <div class="chk-row"><label><input type="checkbox" class="roadmap-chk" data-idx="5" /><span>Complete the 3-Sentence Self-Audit on the right and submit it to the Socratic AI Tutor.</span></label></div>
+          </div>
+        </div>
+
+        <div class="audit-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-family:var(--font-display);font-size:13px;color:var(--rose);">✍️ 3-Sentence Self-Audit Reflection (30-pt Rubric)</strong>
+            <span id="audit-status-badge" class="badge badge-slate">Draft</span>
+          </div>
+          <div>
+            <label style="font-family:var(--font-display);font-size:11.5px;font-weight:700;">1. Physical Mechanism (Base Diffusion, Early Effect &amp; Saturation)</label>
+            <textarea id="audit-s1" class="audit-textarea" placeholder="Explain physically why a thin base creates large β and why forward-biasing the CBJ drops β_forced below β..."></textarea>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+              <label style="font-family:var(--font-display);font-size:11.5px;font-weight:700;">2. Quantitative Telemetry Observed</label>
+              <button id="btn-insert-telemetry" class="btn btn-xs" type="button">📎 Insert Live Telemetry</button>
+            </div>
+            <textarea id="audit-s2" class="audit-textarea" placeholder="Cite concrete values (vBE, vCE, IC, IB, β_forced, gm, rπ, ro) from your experiments..."></textarea>
+          </div>
+          <div>
+            <label style="font-family:var(--font-display);font-size:11.5px;font-weight:700;">3. Conceptual Shift / Misconception Corrected</label>
+            <textarea id="audit-s3" class="audit-textarea" placeholder="Before testing I assumed..., but the simulator showed..."></textarea>
+          </div>
+          <button id="btn-save-audit" class="btn btn-primary" type="button">Save Audit &amp; Send to Socratic AI Tutor</button>
+        </div>
+      </div>
+
+      <div id="view-coach-quiz" class="quiz-grid hidden"></div>
+    </div>
+  </section>
+
+  <!-- MAIN 2-COLUMN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT COLUMN: 3-TAB BJT SIMULATOR -->
+    <section class="col-stack">
+
+      <!-- ================= TAB 1: CARRIER INJECTION & EARLY EFFECT ================= -->
+      <div id="panel-injection" class="col-stack">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">1. Live 2D BJT Cross-Section (Base Diffusion Profile, CBJ Depletion &amp; Early Effect)</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="badge badge-blue">● Injected Minority Carriers</span>
+              <span class="badge badge-rose">░░ Depletion &amp; ΔW<sub>B</sub></span>
+              <span id="bjt-region-badge" class="badge badge-teal">Forward-Active</span>
+            </div>
+          </div>
+          <div class="canvas-box"><canvas id="canvas-bjt-device"></canvas></div>
+          <div class="toggle-bar">
+            <div style="display:flex;gap:14px;flex-wrap:wrap;">
+              <label class="chk-inline"><input id="chk-bjt-carriers" type="checkbox" checked /> Animate Injection &amp; Recombination</label>
+              <label class="chk-inline"><input id="chk-bjt-profile" type="checkbox" checked /> Show Base Minority Profile n<sub>B</sub>(x)</label>
+            </div>
+            <span id="bjt-junction-state" class="badge badge-slate">EBJ: FWD · CBJ: REV</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">2. BJT Terminal Bias &amp; Device Parameters</span>
+            <span class="badge panel-lock-badge badge-amber">🔒 Submit Prediction in POE to Unlock</span>
+          </div>
+          <div class="card-body">
+            <div class="lock-overlay-banner">Predict–Observe–Explain Lock: Commit a ≥12-word prediction on the right to unlock controls, or switch to Free Sandbox.</div>
+            <div class="fidelity-bar">
+              <span style="font-family:var(--font-display);font-size:12px;font-weight:700;">Physics Model Fidelity:</span>
+              <div class="seg-group" style="max-width:440px;">
+                <button class="seg-btn bjt-fidelity-btn active" data-fidelity="full" type="button">Full Ebers–Moll + Early Effect (V<sub>A</sub>)</button>
+                <button class="seg-btn bjt-fidelity-btn" data-fidelity="ideal" type="button">Sedra &amp; Smith Ideal (V<sub>A</sub> = ∞)</button>
+              </div>
+            </div>
+
+            <div class="controls-grid">
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Device Polarity</span><span id="val-bjt-pol" class="ctrl-val">NPN (e⁻ across p-Base)</span></div>
+                <div class="seg-group">
+                  <button class="seg-btn lockable-ctrl bjt-pol-btn active" data-pol="npn" type="button">NPN (n⁺–p–n)</button>
+                  <button class="seg-btn lockable-ctrl bjt-pol-btn" data-pol="pnp" type="button">PNP (p⁺–n–p)</button>
+                </div>
+                <div class="preset-row">
+                  <button class="btn btn-xs lockable-ctrl bjt-preset" data-vbe="0.30" data-vce="5.0" type="button">Cutoff</button>
+                  <button class="btn btn-xs lockable-ctrl bjt-preset" data-vbe="0.70" data-vce="5.0" type="button">Forward-Active</button>
+                  <button class="btn btn-xs lockable-ctrl bjt-preset" data-vbe="0.70" data-vce="0.35" type="button">Edge of Sat</button>
+                  <button class="btn btn-xs lockable-ctrl bjt-preset" data-vbe="0.72" data-vce="0.12" type="button">Deep Saturation</button>
+                </div>
+              </div>
+
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Base-Emitter Voltage (|v<sub>BE</sub>|)</span><span id="val-bjt-vbe" class="ctrl-val">0.700 V</span></div>
+                <input id="slider-bjt-vbe" type="range" min="0" max="0.80" step="0.005" value="0.70" />
+                <div class="ticks"><span>0 V</span><span>0.60 V</span><span>0.80 V</span></div>
+              </div>
+
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Collector-Emitter Voltage (|v<sub>CE</sub>|)</span><span id="val-bjt-vce" class="ctrl-val">5.00 V</span></div>
+                <input id="slider-bjt-vce" type="range" min="0.05" max="10" step="0.05" value="5.0" />
+                <div class="ticks"><span>0.05 V</span><span>5 V</span><span>10 V</span></div>
+              </div>
+
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Forward Current Gain (β<sub>F</sub>)</span><span id="val-bjt-beta" class="ctrl-val">100 (α = 0.990)</span></div>
+                <input id="slider-bjt-beta" type="range" min="20" max="300" step="5" value="100" />
+                <div class="ticks"><span>20</span><span>100</span><span>300</span></div>
+              </div>
+
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Early Voltage (V<sub>A</sub>)</span><span id="val-bjt-va" class="ctrl-val">80 V</span></div>
+                <input id="slider-bjt-va" type="range" min="30" max="200" step="5" value="80" />
+                <div class="ticks"><span>30 V (Strong Early)</span><span>100 V</span><span>200 V</span></div>
+              </div>
+
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Base-Collector Bias (v<sub>BC</sub> = v<sub>BE</sub> − v<sub>CE</sub>)</span><span id="val-bjt-vbc" class="ctrl-val">−4.30 V (Reverse)</span></div>
+                <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">When v<sub>BC</sub> &gt; +0.4 V, the CBJ turns ON and injects carriers backward into the base (Saturation).</div>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-tile"><div class="metric-lbl">Collector Current (I<sub>C</sub>)</div><div id="out-bjt-ic" class="metric-num blue">2.56 mA</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Base Current (I<sub>B</sub>)</div><div id="out-bjt-ib" class="metric-num rose">25.6 μA</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Effective β<sub>forced</sub> = I<sub>C</sub>/I<sub>B</sub></div><div id="out-bjt-bf" class="metric-num teal">100.0</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Transconductance (g<sub>m</sub>)</div><div id="out-bjt-gm" class="metric-num teal">99.0 mA/V</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Input Resistance (r<sub>π</sub>)</div><div id="out-bjt-rpi" class="metric-num">1.01 kΩ</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Output Resistance (r<sub>o</sub>)</div><div id="out-bjt-ro" class="metric-num rose">31.3 kΩ</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">3. Output Family Curves: i<sub>C</sub> vs. v<sub>CE</sub> (Saturation Knee &amp; Early Effect Slope)</span>
+            <span class="badge badge-teal">Active slope = 1/r<sub>o</sub> = I<sub>C</sub>/V<sub>A</sub></span>
+          </div>
+          <div class="canvas-box plot"><canvas id="canvas-bjt-iv"></canvas></div>
+          <div id="bjt-eq-strip" class="live-eq-strip"></div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 2: EXPONENTIAL & HYBRID-PI SMALL-SIGNAL ================= -->
+      <div id="panel-hybridpi" class="col-stack hidden">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">1. Small-Signal Base Drive v<sub>be</sub>(t) vs. Exponential Collector Current i<sub>C</sub>(t)</span>
+            <span id="hp-lin-badge" class="badge badge-teal">Linear Small-Signal (v̂<sub>be</sub> ≤ 10 mV)</span>
+          </div>
+          <div class="canvas-box"><canvas id="canvas-bjt-wave"></canvas></div>
+          <div class="toggle-bar">
+            <span style="font-family:var(--font-display);font-size:12px;">BJT small-signal condition: keep <strong>v̂<sub>be</sub> ≪ V<sub>T</sub> ≈ 25.9 mV</strong> (typically ≤ 10 mV) to avoid severe exponential distortion.</span>
+            <span id="hp-vt-badge" class="badge badge-slate">V<sub>T</sub> = 25.85 mV at 300 K</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">2. Exponential Bias, AC Amplitude &amp; Temperature Controls</span>
+            <span class="badge panel-lock-badge badge-amber">🔒 Submit Prediction in POE to Unlock</span>
+          </div>
+          <div class="card-body">
+            <div class="lock-overlay-banner">Predict–Observe–Explain Lock: Commit a ≥12-word prediction on the right to unlock controls, or switch to Free Sandbox.</div>
+            <div class="controls-grid">
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>DC Quiescent V<sub>BE</sub></span><span id="val-hp-vbe" class="ctrl-val">0.700 V</span></div>
+                <input id="slider-hp-vbe" type="range" min="0.58" max="0.76" step="0.005" value="0.70" />
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>AC Base Amplitude (v̂<sub>be</sub>)</span><span id="val-hp-amp" class="ctrl-val">6.0 mV</span></div>
+                <input id="slider-hp-amp" type="range" min="1" max="45" step="1" value="6" />
+                <div class="ticks"><span>1 mV (Linear)</span><span>10 mV</span><span>45 mV (Distorted)</span></div>
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Temperature (T) — Thermal Shift</span><span id="val-hp-temp" class="ctrl-val">300 K</span></div>
+                <input id="slider-hp-temp" type="range" min="250" max="400" step="5" value="300" />
+                <div class="ticks"><span>250 K</span><span>300 K</span><span>400 K</span></div>
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Hybrid-π Intrinsic Gain (g<sub>m</sub>r<sub>o</sub> = V<sub>A</sub>/V<sub>T</sub>)</span><span id="val-hp-a0" class="ctrl-val">3094 V/V</span></div>
+                <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">Notice BJT g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub> is ~10–25× larger than MOSFET g<sub>m</sub> at the same current!</div>
+              </div>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-tile"><div class="metric-lbl">Quiescent I<sub>C</sub></div><div id="out-hp-ic" class="metric-num blue">—</div></div>
+              <div class="metric-tile"><div class="metric-lbl">g<sub>m</sub> = I<sub>C</sub> / V<sub>T</sub></div><div id="out-hp-gm" class="metric-num teal">—</div></div>
+              <div class="metric-tile"><div class="metric-lbl">r<sub>π</sub> = β / g<sub>m</sub></div><div id="out-hp-rpi" class="metric-num rose">—</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">3. Exponential Transfer Curve i<sub>C</sub>(v<sub>BE</sub>) &amp; Tangent Slope g<sub>m</sub></span>
+            <span class="badge badge-rose">Rose tangent = local g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub></span>
+          </div>
+          <div class="canvas-box plot"><canvas id="canvas-bjt-exp"></canvas></div>
+          <div id="hp-eq-strip" class="live-eq-strip"></div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 3: LOAD LINE & FORCED BETA ================= -->
+      <div id="panel-loadline" class="col-stack hidden">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">1. Common-Emitter DC Load Line: i<sub>C</sub> = (V<sub>CC</sub> − v<sub>CE</sub>)/R<sub>C</sub></span>
+            <span id="bll-region-badge" class="badge badge-teal">Q-Point in Forward-Active</span>
+          </div>
+          <div class="canvas-box"><canvas id="canvas-bjt-loadline"></canvas></div>
+          <div class="toggle-bar">
+            <span id="bll-swing-note" style="font-family:var(--font-display);font-size:12px;">Max symmetric peak swing: —</span>
+            <button id="btn-bjt-autocenter" class="btn btn-xs btn-primary lockable-ctrl" type="button">Auto-Center Q-Point (Demo)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">2. Common-Emitter Circuit &amp; Base Drive Controls</span>
+            <span class="badge panel-lock-badge badge-amber">🔒 Submit Prediction in POE to Unlock</span>
+          </div>
+          <div class="card-body">
+            <div class="lock-overlay-banner">Predict–Observe–Explain Lock: Commit a ≥12-word prediction on the right to unlock controls, or switch to Free Sandbox.</div>
+            <div class="controls-grid">
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Supply Voltage (V<sub>CC</sub>)</span><span id="val-bll-vcc" class="ctrl-val">10.0 V</span></div>
+                <input id="slider-bll-vcc" type="range" min="4" max="15" step="0.5" value="10" />
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Collector Resistor (R<sub>C</sub>)</span><span id="val-bll-rc" class="ctrl-val">2.00 kΩ</span></div>
+                <input id="slider-bll-rc" type="range" min="0.5" max="5.0" step="0.1" value="2.0" />
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Base Drive Current (I<sub>B</sub>)</span><span id="val-bll-ib" class="ctrl-val">25 μA</span></div>
+                <input id="slider-bll-ib" type="range" min="0" max="120" step="1" value="25" />
+                <div class="ticks"><span>0 μA (Cutoff)</span><span>60 μA</span><span>120 μA (Deep Sat)</span></div>
+              </div>
+              <div class="ctrl-item">
+                <div class="ctrl-top"><span>Forced Beta Check (I<sub>C</sub> / I<sub>B</sub> vs. β)</span><span id="val-bll-bcheck" class="ctrl-val">100 / 100 (Active)</span></div>
+                <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">In Saturation, I<sub>C</sub> hits the ceiling (V<sub>CC</sub>−0.2)/R<sub>C</sub> so I<sub>C</sub> = βI<sub>B</sub> FAILS!</div>
+              </div>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-tile"><div class="metric-lbl">Q-Point V<sub>CEQ</sub></div><div id="out-bll-vceq" class="metric-num teal">—</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Q-Point I<sub>CQ</sub></div><div id="out-bll-icq" class="metric-num blue">—</div></div>
+              <div class="metric-tile"><div class="metric-lbl">Forced β = I<sub>CQ</sub> / I<sub>B</sub></div><div id="out-bll-bf" class="metric-num rose">—</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">3. Critical Electronic Circuits Naming Trap: BJT Saturation ≠ MOSFET Saturation</span>
+            <span class="badge badge-rose">Exam Favorite</span>
+          </div>
+          <div class="card-body">
+            <table class="trap-table">
+              <thead><tr><th>Property</th><th>BJT Saturation (This Lab)</th><th>MOSFET Saturation (Module 4 Lab)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Circuit Role</strong></td><td>Closed switch (<em>V</em><sub>CE,sat</sub> ≈ 0.2 V)</td><td>Constant-current source / <strong>Linear Amplifier</strong></td></tr>
+                <tr><td><strong>Junction / Channel State</strong></td><td>Both EBJ &amp; CBJ forward-biased</td><td>Channel pinched off at Drain (<em>v</em><sub>DS</sub> ≥ <em>v</em><sub>OV</sub>)</td></tr>
+                <tr><td><strong>Current Equation</strong></td><td><em>I</em><sub>C,sat</sub> ≈ (<em>V</em><sub>CC</sub> − 0.2)/<em>R</em><sub>C</sub> &lt; <em>βI</em><sub>B</sub></td><td><em>i</em><sub>D</sub> ≈ ½<em>k</em><sub>n</sub><em>v</em><sub>OV</sub>²(1 + <em>λv</em><sub>DS</sub>)</td></tr>
+                <tr><td><strong>Equivalent Region</strong></td><td>Matches <strong>MOSFET Deep Triode</strong></td><td>Matches <strong>BJT Forward-Active</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: GUIDED POE + SOCRATIC AI TUTOR -->
+    <aside class="col-stack">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Predict–Observe–Explain (POE) Lab</span>
+          <div class="seg-group" style="max-width:210px;">
+            <button id="btn-mode-poe" class="seg-btn active" type="button">Guided POE</button>
+            <button id="btn-mode-sandbox" class="seg-btn" type="button">Free Sandbox</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="scenario-pills" class="scenario-pills"></div>
+          <div id="poe-prompt" class="poe-prompt"></div>
+
+          <div class="poe-box">
+            <label for="input-predict">Step 1 — Predict (commit ≥ 12 words before unlocking sliders):</label>
+            <textarea id="input-predict" class="poe-textarea" placeholder="Predict WHAT will happen and WHY physically..."></textarea>
+            <div id="predict-word-count" class="word-count-bar warn">0 / 12 words minimum to unlock controls</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
+              <span id="poe-lock-status" class="badge badge-amber">🔒 Sliders Locked</span>
+              <button id="btn-submit-predict" class="btn btn-xs btn-primary" type="button">Submit Prediction &amp; Unlock</button>
+            </div>
+          </div>
+
+          <div class="poe-box" style="margin-bottom:0;">
+            <label for="input-explain">Step 2 &amp; 3 — Observe &amp; Explain (reconcile telemetry):</label>
+            <textarea id="input-explain" class="poe-textarea" placeholder="Compare the simulated curves/telemetry with your prediction..."></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap;">
+              <button id="btn-poe-insert-tel" class="btn btn-xs" type="button">📎 Insert Live Telemetry</button>
+              <button id="btn-check-explain" class="btn btn-xs btn-cyan" type="button">Check Explanation with AI Tutor</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOCRATIC AI TUTOR -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Socratic AI Electronics Tutor</div>
+            <div id="tutor-subtitle" style="font-size:11px;color:var(--text-muted);">API Key Optional • Offline Socratic Hints Ready</div>
+          </div>
+          <span id="tutor-model-badge" class="badge badge-purple">gemini-3-flash-preview</span>
+        </div>
+        <div id="api-onboarding-banner" class="api-banner">
+          <span>🔑 Connect a free <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700;">Google AI Studio Key</a> (shared with Module 6) or use Offline Hints.</span>
+          <button id="btn-banner-api" class="btn btn-xs btn-primary" type="button">Set API Key</button>
+        </div>
+        <div id="chatMessages" class="chat-feed"></div>
+        <div class="protocol-strip">
+          <span style="font-family:var(--font-display);font-size:10px;font-weight:700;color:var(--text-secondary);">4-TURN PROTOCOL:</span>
+          <div class="turn-pills">
+            <span id="turn-1" class="turn-pill active">1. Claim + Mechanism</span>
+            <span id="turn-2" class="turn-pill">2. Cite Telemetry</span>
+            <span id="turn-3" class="turn-pill">3. Boundary Test</span>
+            <span id="turn-4" class="turn-pill">4. Feynman Teach-Back</span>
+          </div>
+        </div>
+        <div class="probes-wrap">
+          <div id="coach-chips" class="probe-row"></div>
+          <div id="tab-chips" class="probe-row"></div>
+        </div>
+        <div id="nudge-banner" class="nudge-bar hidden">
+          <span>💡 <strong>Prompt Coach:</strong> State your <em>claim + physical mechanism</em> first so the tutor can audit your reasoning!</span>
+          <button id="btn-use-claim-tpl" class="btn btn-xs btn-primary" type="button">Insert Claim Template</button>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" class="chat-input" type="text" placeholder="State your claim + physical mechanism..." autocomplete="off" />
+          <button id="btn-chat-send" class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <!-- EVALUATION MODAL -->
+  <div id="evalModal" class="modal-backdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="100-Point Lab Evaluation">
+      <div class="modal-head"><span>📊 BJT Lab — 100-Point 4-Layer Evaluation</span><button id="btn-close-eval" class="btn btn-xs" type="button">✕</button></div>
+      <div class="modal-body">
+        <div id="eval-stats-grid" class="eval-grid"></div>
+        <div><strong style="font-family:var(--font-display);font-size:13px;">Physical Regime Exploration Checkpoints (20 pts)</strong><ul id="eval-cp-list" class="cp-list" style="margin-top:6px;"></ul></div>
+        <div id="eval-rubric-box" style="padding:11px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);font-size:13px;"></div>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-run-rubric" class="btn btn-rose" type="button">✨ Grade Self-Audit (AI / Offline)</button>
+        <button id="btn-print-report" class="btn" type="button">🖨 Print / Save PDF</button>
+        <button id="btn-eval-export-json" class="btn btn-primary" type="button">⬇ Download Signed JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTRUCTOR BATCH GRADEBOOK MODAL -->
+  <div id="instructorModal" class="modal-backdrop">
+    <div class="modal-card" style="width:min(980px,96vw);" role="dialog" aria-modal="true" aria-label="Instructor Batch Gradebook">
+      <div class="modal-head"><span>👩‍🏫 Instructor Batch Gradebook (Verified JSON + Sanitized CSV)</span><button id="btn-close-instructor" class="btn btn-xs" type="button">✕</button></div>
+      <div class="modal-body"><div id="instructor-gradebook-mount"></div></div>
+    </div>
+  </div>
+
+  <!-- API SETTINGS MODAL -->
+  <div id="apiModal" class="modal-backdrop">
+    <div class="modal-card" style="width:min(540px,94vw);" role="dialog" aria-modal="true" aria-label="Gemini API Settings">
+      <div class="modal-head"><span>🔑 Gemini 3 / 3.1 API Settings (Shared Across Electronic Circuits)</span><button id="btn-close-api" class="btn btn-xs" type="button">✕</button></div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:12.5px;color:var(--text-secondary);">By default your key stays in <code>sessionStorage</code> (safe on shared university lab computers) and syncs automatically with Modules 2, 4, and 6.</p>
+        <div>
+          <label for="input-api-key" style="font-family:var(--font-display);font-size:12px;font-weight:700;">Google AI Studio API Key</label>
+          <div style="display:flex;gap:6px;margin-top:4px;">
+            <input id="input-api-key" class="field-input" style="margin-top:0;" type="password" placeholder="AIzaSy..." />
+            <button id="btn-toggle-key" class="btn btn-xs" type="button">Show</button>
+            <button id="btn-clear-key" class="btn btn-xs btn-danger-soft" type="button">Clear</button>
+          </div>
+          <label class="chk-inline" style="margin-top:6px;font-size:11.5px;color:var(--text-secondary);"><input id="chk-remember-key" type="checkbox" /> Remember key on this device</label>
+        </div>
+        <div>
+          <label for="select-gemini-model" style="font-family:var(--font-display);font-size:12px;font-weight:700;">Gemini Model</label>
+          <select id="select-gemini-model" class="field-input"></select>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+            <button id="btn-discover-models" class="btn btn-xs" type="button">🔄 Refresh Live Models</button>
+            <span id="api-status-msg" style="font-size:11.5px;color:var(--text-muted);"></span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot"><button id="btn-save-api" class="btn btn-primary" type="button">Save Settings</button></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const $ = id => document.getElementById(id);
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+      const KB_EV = 8.617333e-5; // eV/K
+      const IS_300 = 4.2e-15; // A (gives ~2.4 mA at vBE = 0.70 V, 300 K)
+
+      // =====================================================================
+      // 1. BJT PHYSICS MODEL (Ebers-Moll + Early Effect, Sedra & Smith Ch. 6)
+      // =====================================================================
+      const sim = {
+        pol: 'npn',
+        fidelity: 'full', // 'full' (Early VA) or 'ideal' (VA = Inf)
+        vbe: 0.70,
+        vce: 5.0,
+        beta: 100,
+        va: 80,
+        showCarriers: true,
+        showProfile: true,
+        // Hybrid-pi tab
+        hpVbe: 0.70,
+        hpAmpMv: 6,
+        hpTemp: 300,
+        // Load-line tab
+        llVcc: 10.0,
+        llRc: 2.0, // kOhm
+        llIbUa: 25, // uA
+        usedAutoCenter: false
+      };
+
+      function thermalVt(T) { return KB_EV * (T || 300); }
+      function isAtTemp(T) {
+        // Temperature scaling of IS (~doubles every 10 K -> ~ -2 mV/K shift in vBE)
+        const dT = (T || 300) - 300;
+        return IS_300 * Math.pow(2, dT / 10.0);
+      }
+
+      function bjtSolve(vbe, vce, beta, va, T) {
+        const temp = T || 300;
+        const vt = thermalVt(temp);
+        const isVal = isAtTemp(temp);
+        const effVa = sim.fidelity === 'ideal' ? Infinity : va;
+        const vbc = vbe - vce;
+        const betaR = 2.0; // reverse beta for Ebers-Moll saturation
+
+        const expBE = Math.exp(Math.min(35, vbe / vt)) - 1;
+        const expBC = Math.exp(Math.min(35, vbc / vt)) - 1;
+        const earlyFactor = isFinite(effVa) ? (1 + vce / effVa) : 1;
+
+        // Forward transport minus reverse collector injection
+        const icA = Math.max(0, isVal * (expBE - expBC * (1 + 1 / betaR)) * earlyFactor);
+        const ibA = Math.max(1e-12, isVal * (expBE / beta + expBC / betaR));
+        const icMa = icA * 1e3;
+        const ibUa = ibA * 1e6;
+        const betaForced = ibA > 1e-11 ? (icA / ibA) : beta;
+
+        let region = 'Forward-Active';
+        if (vbe < 0.48) region = 'Cutoff';
+        else if (vce <= 0.25 || vbc > 0.42) region = 'Deep Saturation';
+        else if (vce <= 0.45 || vbc > 0.28) region = 'Edge of Saturation';
+
+        const gm = icMa / vt; // mA/V
+        const rpi = gm > 1e-5 ? (beta / gm) : Infinity; // kOhm
+        const ro = isFinite(effVa) && icMa > 1e-4 ? (effVa / icMa) : Infinity; // kOhm
+        return { vt, vbc, icMa, ibUa, betaForced, region, gm, rpi, ro, effVa, alpha: beta / (beta + 1) };
+      }
+
+      // Common-Emitter load-line solver driven by base current IB (uA)
+      function solveCeLoadLine(vcc, rc, ibUa, beta, va) {
+        const effVa = sim.fidelity === 'ideal' ? Infinity : va;
+        const icSatMax = Math.max(0, (vcc - 0.15) / rc); // mA
+        if (ibUa <= 0.05) {
+          return { vceq: vcc, icq: 0, region: 'Cutoff', betaForced: 0, maxSwing: 0 };
+        }
+        // Solve intersection of active curve ic(vce) = beta*IB*(1+vce/VA)*tanh(vce/0.07) with (Vcc-vce)/Rc
+        let lo = 0.05, hi = vcc;
+        for (let i = 0; i < 40; i++) {
+          const mid = 0.5 * (lo + hi);
+          const knee = Math.tanh(mid / 0.09);
+          const early = isFinite(effVa) ? (1 + mid / effVa) : 1;
+          const icDev = (beta * ibUa * 1e-3) * early * knee;
+          const icLoad = (vcc - mid) / rc;
+          if (icDev < icLoad) lo = mid; else hi = mid;
+        }
+        const vceq = 0.5 * (lo + hi);
+        const icq = Math.max(0, (vcc - vceq) / rc);
+        const betaForced = ibUa > 0 ? (icq / (ibUa * 1e-3)) : 0;
+        let region = 'Forward-Active';
+        if (vceq <= 0.28 || betaForced < beta * 0.85) region = 'Deep Saturation';
+        else if (vceq <= 0.45) region = 'Edge of Saturation';
+        const maxSwing = region === 'Forward-Active' ? Math.max(0, Math.min(vcc - vceq, vceq - 0.3)) : 0;
+        return { vceq, icq, region, betaForced, maxSwing, icSatMax };
+      }
+
+      // =====================================================================
+      // 2. CANVAS ANIMATIONS & PLOTS
+      // =====================================================================
+      const carriers = Array.from({ length: 42 }, (_, i) => ({
+        x: Math.random(),
+        y: 0.16 + Math.random() * 0.68,
+        recomb: (i % 11 === 0)
+      }));
+
+      function sizeCanvas(canvas) {
+        if (!canvas) return null;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(220, Math.floor(rect.width));
+        const h = Math.max(150, Math.floor(rect.height));
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function renderBjtDevice(dt) {
+        const sized = sizeCanvas($('canvas-bjt-device'));
+        if (!sized) return;
+        const { ctx, w, h } = sized;
+        const dark = isDark();
+        const b = bjtSolve(sim.vbe, sim.vce, sim.beta, sim.va, 300);
+        const isNpn = sim.pol === 'npn';
+        const dtScale = Math.min(2.4, Math.max(0.25, (dt || 16.7) / 16.7)) * (prefersReducedMotion ? 0.2 : 1);
+
+        ctx.fillStyle = dark ? '#101c1b' : '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        const padX = w * 0.06, topY = h * 0.16, devW = w * 0.88, devH = h * 0.64;
+        const emW = devW * 0.30, baseW = devW * 0.24, colW = devW - emW - baseW;
+        const bX = padX + emW, cX = bX + baseW;
+
+        // Regions: Emitter, Base, Collector
+        ctx.fillStyle = isNpn ? (dark ? '#17384d' : '#dbeafe') : (dark ? '#3c1b2e' : '#fce7f3');
+        ctx.fillRect(padX, topY, emW, devH);
+        ctx.fillStyle = isNpn ? (dark ? '#331a29' : '#fdf2f8') : (dark ? '#15312e' : '#ecfdf5');
+        ctx.fillRect(bX, topY, baseW, devH);
+        ctx.fillStyle = isNpn ? (dark ? '#152d3c' : '#eff6ff') : (dark ? '#311a28' : '#fef2f8');
+        ctx.fillRect(cX, topY, colW, devH);
+
+        // EBJ & CBJ Depletion widths (CBJ widens with vCE -> narrows neutral base WB = Early Effect!)
+        const ebjW = Math.max(4, 14 - sim.vbe * 11);
+        const revCB = Math.max(0, sim.vce - sim.vbe);
+        const earlyScale = sim.fidelity === 'ideal' ? 0.35 : (100 / Math.max(30, sim.va));
+        const cbjBaseEncroach = Math.min(baseW * 0.42, 4 + revCB * 2.2 * earlyScale);
+        const cbjColWidth = Math.min(colW * 0.45, 6 + revCB * 4.0);
+
+        ctx.fillStyle = dark ? 'rgba(244,114,182,0.22)' : 'rgba(163,29,100,0.14)';
+        ctx.fillRect(bX - ebjW * 0.4, topY, ebjW, devH);
+        ctx.fillRect(cX - cbjBaseEncroach, topY, cbjBaseEncroach + cbjColWidth, devH);
+
+        // Neutral base boundaries
+        const nbLeft = bX + ebjW * 0.6;
+        const nbRight = cX - cbjBaseEncroach;
+
+        // Outer border
+        ctx.strokeStyle = dark ? '#38524f' : '#94a3b8';
+        ctx.lineWidth = 1.4;
+        ctx.strokeRect(padX, topY, devW, devH);
+        ctx.beginPath();
+        ctx.moveTo(bX, topY); ctx.lineTo(bX, topY + devH);
+        ctx.moveTo(cX, topY); ctx.lineTo(cX, topY + devH);
+        ctx.stroke();
+
+        // Minority carrier concentration gradient inside neutral base nB(x)
+        if (sim.showProfile && sim.vbe > 0.45) {
+          const leftH = Math.min(devH * 0.78, Math.max(6, (sim.vbe - 0.45) / 0.35 * devH * 0.75));
+          const rightH = b.vbc > 0.25 ? Math.min(leftH * 0.92, ((b.vbc - 0.25) / 0.45) * leftH) : 0;
+          ctx.save();
+          ctx.fillStyle = isNpn ? (dark ? 'rgba(56,189,248,0.24)' : 'rgba(29,111,184,0.20)') : (dark ? 'rgba(244,114,182,0.24)' : 'rgba(163,29,100,0.20)');
+          ctx.strokeStyle = isNpn ? '#1d6fb8' : '#a31d64';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(nbLeft, topY + devH);
+          ctx.lineTo(nbLeft, topY + devH - leftH);
+          ctx.lineTo(nbRight, topY + devH - rightH);
+          ctx.lineTo(nbRight, topY + devH);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Animated injected carriers crossing Base -> Collector (plus rare Base recombination)
+        if (sim.showCarriers && b.icMa > 0.005) {
+          const speed = Math.min(0.022, 0.004 + Math.log10(1 + b.icMa * 15) * 0.008);
+          const count = Math.min(carriers.length, Math.max(10, Math.round(10 + Math.log10(1 + b.icMa * 20) * 18)));
+          const satMode = b.region.includes('Saturation');
+          for (let i = 0; i < count; i++) {
+            const c = carriers[i];
+            c.x += speed * (satMode ? 0.55 : 1.0) * dtScale;
+            if (c.recomb && c.x > 0.42 && c.x < 0.56) {
+              c.y += 0.014 * dtScale; // drift down toward Base lead to show IB recombination!
+              if (c.y > 0.96) { c.x = 0.04; c.y = 0.2 + Math.random() * 0.5; }
+            }
+            if (c.x > 1) { c.x = 0.02; c.y = 0.16 + Math.random() * 0.68; }
+            const px = padX + c.x * devW;
+            const py = topY + c.y * devH;
+            ctx.beginPath();
+            ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+            if (isNpn) {
+              ctx.fillStyle = dark ? '#38bdf8' : '#1d6fb8';
+              ctx.fill();
+            } else {
+              ctx.fillStyle = dark ? '#101c1b' : '#fff';
+              ctx.fill();
+              ctx.strokeStyle = dark ? '#f472b6' : '#a31d64';
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Labels
+        ctx.font = '700 11.5px "Space Grotesk", sans-serif';
+        ctx.fillStyle = dark ? '#e8f1ee' : '#172524';
+        ctx.textAlign = 'center';
+        ctx.fillText(isNpn ? 'Emitter (n+)' : 'Emitter (p+)', padX + emW * 0.5, topY - 6);
+        ctx.fillText(isNpn ? 'Thin Base (p)' : 'Thin Base (n)', bX + baseW * 0.5, topY - 6);
+        ctx.fillText(isNpn ? 'Collector (n)' : 'Collector (p)', cX + colW * 0.5, topY - 6);
+
+        ctx.font = '600 11px "Space Grotesk", sans-serif';
+        ctx.fillStyle = dark ? '#4fd1bd' : '#0e6a5e';
+        const wbPct = Math.round(((nbRight - nbLeft) / baseW) * 100);
+        const footerNote = b.region === 'Cutoff'
+          ? 'CUTOFF: Both EBJ & CBJ reverse-biased → negligible injection'
+          : (b.region.includes('Saturation')
+            ? 'SATURATION: CBJ forward-biased → backward injection flattens base gradient (β_forced < β)'
+            : `FORWARD-ACTIVE: Effective neutral base W_B ≈ ${wbPct}% (higher vCE narrows W_B → steeper slope → higher IC)`);
+        ctx.fillText(footerNote, w * 0.5, h - 10);
+        ctx.textAlign = 'left';
+      }
+
+      function renderBjtIvPlot() {
+        const sized = sizeCanvas($('canvas-bjt-iv'));
+        if (!sized) return;
+        const { ctx, w, h } = sized;
+        const dark = isDark();
+        ctx.fillStyle = dark ? '#101c1b' : '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 18, padT = 18, padB = 28;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const maxV = 10;
+        const curAt10 = bjtSolve(sim.vbe, 10, sim.beta, sim.va, 300).icMa;
+        const maxI = Math.max(4, curAt10 * 1.35, bjtSolve(0.73, 10, sim.beta, sim.va, 300).icMa * 1.05);
+
+        ctx.strokeStyle = dark ? '#334155' : '#cbd5e1';
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+        // Saturation knee vertical guide (vCE = 0.25 V)
+        const xSat = padL + (0.25 / maxV) * pw;
+        ctx.save();
+        ctx.fillStyle = dark ? 'rgba(244,114,182,0.12)' : 'rgba(163,29,100,0.08)';
+        ctx.fillRect(padL, padT, Math.max(6, xSat - padL), ph);
+        ctx.restore();
+
+        // Family curves
+        [0.66, 0.68, 0.70, 0.72].forEach(vb => {
+          ctx.strokeStyle = dark ? 'rgba(148,163,184,0.28)' : 'rgba(100,116,139,0.26)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          for (let i = 0; i <= 100; i++) {
+            const v = (i / 100) * maxV;
+            const ic = bjtSolve(vb, v, sim.beta, sim.va, 300).icMa;
+            const x = padL + (v / maxV) * pw, y = padT + ph * (1 - Math.min(maxI, ic) / maxI);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        });
+
+        // Active vBE curve
+        ctx.strokeStyle = dark ? '#38bdf8' : '#1d6fb8';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const v = (i / 120) * maxV;
+          const ic = bjtSolve(sim.vbe, v, sim.beta, sim.va, 300).icMa;
+          const x = padL + (v / maxV) * pw, y = padT + ph * (1 - Math.min(maxI, ic) / maxI);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Operating dot
+        const cur = bjtSolve(sim.vbe, sim.vce, sim.beta, sim.va, 300);
+        const opX = padL + (sim.vce / maxV) * pw;
+        const opY = padT + ph * (1 - Math.min(maxI, cur.icMa) / maxI);
+        ctx.fillStyle = dark ? '#f472b6' : '#a31d64';
+        ctx.beginPath(); ctx.arc(opX, opY, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = dark ? '#101c1b' : '#ffffff'; ctx.lineWidth = 1.6; ctx.stroke();
+
+        ctx.fillStyle = dark ? '#cbd5e1' : '#475569';
+        ctx.font = '10.5px "Space Grotesk", sans-serif';
+        ctx.fillText('0 V', padL - 4, padT + ph + 15);
+        ctx.fillText('5 V', padL + pw * 0.48, padT + ph + 15);
+        ctx.fillText('10 V (vCE)', padL + pw - 50, padT + ph + 15);
+        ctx.fillText(maxI.toFixed(1) + ' mA', 4, padT + 8);
+        ctx.fillStyle = dark ? '#4fd1bd' : '#0e6a5e';
+        ctx.fillText('Sat Knee | Forward-Active (slope = 1/ro)', padL + 10, padT + 12);
+      }
+
+      let hpPhase = 0;
+      function renderBjtWave(dt) {
+        const sized = sizeCanvas($('canvas-bjt-wave'));
+        if (!sized) return;
+        const { ctx, w, h } = sized;
+        const dark = isDark();
+        hpPhase += (prefersReducedMotion ? 0.008 : 0.035) * Math.min(2, (dt || 16.7) / 16.7);
+
+        ctx.fillStyle = dark ? '#101c1b' : '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 56, padR = 16, pw = w - padL - padR;
+        const mid1 = h * 0.28, mid2 = h * 0.72;
+        ctx.strokeStyle = dark ? '#2a3f3d' : '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(padL, h * 0.5); ctx.lineTo(w - padR, h * 0.5); ctx.stroke();
+
+        const ampV = sim.hpAmpMv * 1e-3;
+        const q = bjtSolve(sim.hpVbe, 5.0, sim.beta, sim.va, sim.hpTemp);
+        const peakPos = bjtSolve(sim.hpVbe + ampV, 5.0, sim.beta, sim.va, sim.hpTemp).icMa;
+        const spanI = Math.max(0.5, (peakPos - q.icMa) * 1.15, q.gm * ampV * 1.4);
+
+        // Input vbe(t)
+        ctx.strokeStyle = dark ? '#38bdf8' : '#1d6fb8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const t = (i / 120) * Math.PI * 4;
+          const dv = ampV * Math.sin(t - hpPhase);
+          const x = padL + (i / 120) * pw;
+          const y = mid1 - (dv / 0.05) * (h * 0.18);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Ideal dashed linear gm*vbe(t)
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = dark ? '#64748b' : '#94a3b8';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const t = (i / 120) * Math.PI * 4;
+          const dv = ampV * Math.sin(t - hpPhase);
+          const x = padL + (i / 120) * pw;
+          const y = mid2 - ((q.gm * dv) / spanI) * (h * 0.18);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Actual exponential iC(t)
+        ctx.strokeStyle = dark ? '#f472b6' : '#a31d64';
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const t = (i / 120) * Math.PI * 4;
+          const vInst = sim.hpVbe + ampV * Math.sin(t - hpPhase);
+          const iInst = bjtSolve(vInst, 5.0, sim.beta, sim.va, sim.hpTemp).icMa;
+          const x = padL + (i / 120) * pw;
+          const y = mid2 - ((iInst - q.icMa) / spanI) * (h * 0.18);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.font = '600 11px "Space Grotesk", sans-serif';
+        ctx.fillStyle = dark ? '#38bdf8' : '#1d6fb8';
+        ctx.fillText('vbe(t)', 10, mid1 + 4);
+        ctx.fillStyle = dark ? '#f472b6' : '#a31d64';
+        ctx.fillText('iC(t)', 10, mid2 + 4);
+        ctx.fillStyle = dark ? '#94a3b8' : '#64748b';
+        ctx.fillText('Dashed = ideal linear gm·vbe(t)  |  Rose = actual exponential iC(t)', padL + 6, h * 0.5 + 14);
+      }
+
+      function renderBjtExpPlot() {
+        const sized = sizeCanvas($('canvas-bjt-exp'));
+        if (!sized) return;
+        const { ctx, w, h } = sized;
+        const dark = isDark();
+        ctx.fillStyle = dark ? '#101c1b' : '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 18, padT = 18, padB = 28;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const vMin = 0.50, vMax = 0.80;
+        const q = bjtSolve(sim.hpVbe, 5.0, sim.beta, sim.va, sim.hpTemp);
+        const maxI = Math.max(5, q.icMa * 2.4, 10);
+
+        ctx.strokeStyle = dark ? '#334155' : '#cbd5e1';
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+        ctx.strokeStyle = dark ? '#38bdf8' : '#1d6fb8';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const v = vMin + (i / 100) * (vMax - vMin);
+          const ic = bjtSolve(v, 5.0, sim.beta, sim.va, sim.hpTemp).icMa;
+          const x = padL + ((v - vMin) / (vMax - vMin)) * pw;
+          const y = padT + ph * (1 - Math.min(maxI, ic) / maxI);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Tangent line of slope gm at Q
+        const dv = 0.035;
+        const x1 = padL + ((sim.hpVbe - dv - vMin) / (vMax - vMin)) * pw;
+        const x2 = padL + ((sim.hpVbe + dv - vMin) / (vMax - vMin)) * pw;
+        const y1 = padT + ph * (1 - Math.max(0, Math.min(maxI, q.icMa - q.gm * dv)) / maxI);
+        const y2 = padT + ph * (1 - Math.max(0, Math.min(maxI, q.icMa + q.gm * dv)) / maxI);
+        ctx.strokeStyle = dark ? '#f472b6' : '#a31d64';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+        const qx = padL + ((sim.hpVbe - vMin) / (vMax - vMin)) * pw;
+        const qy = padT + ph * (1 - Math.min(maxI, q.icMa) / maxI);
+        ctx.fillStyle = dark ? '#4fd1bd' : '#0e6a5e';
+        ctx.beginPath(); ctx.arc(qx, qy, 5.5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = dark ? '#cbd5e1' : '#475569';
+        ctx.font = '10.5px "Space Grotesk", sans-serif';
+        ctx.fillText('0.50 V', padL - 6, padT + ph + 15);
+        ctx.fillText('0.65 V', padL + pw * 0.48, padT + ph + 15);
+        ctx.fillText('0.80 V (vBE)', padL + pw - 56, padT + ph + 15);
+        ctx.fillText(maxI.toFixed(1) + ' mA', 4, padT + 8);
+      }
+
+      function renderBjtLoadLine() {
+        const sized = sizeCanvas($('canvas-bjt-loadline'));
+        if (!sized) return;
+        const { ctx, w, h } = sized;
+        const dark = isDark();
+        ctx.fillStyle = dark ? '#101c1b' : '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 50, padR = 20, padT = 20, padB = 30;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const maxV = sim.llVcc;
+        const iShort = sim.llVcc / sim.llRc;
+        const effVa = sim.fidelity === 'ideal' ? Infinity : sim.va;
+        const maxI = Math.max(iShort * 1.18, sim.beta * sim.llIbUa * 1e-3 * 1.1, 4);
+
+        ctx.strokeStyle = dark ? '#334155' : '#cbd5e1';
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
+
+        // Saturation strip
+        ctx.fillStyle = dark ? 'rgba(244,114,182,0.12)' : 'rgba(163,29,100,0.08)';
+        ctx.fillRect(padL, padT, Math.max(6, (0.3 / maxV) * pw), ph);
+
+        // Active IB curve
+        ctx.strokeStyle = dark ? '#38bdf8' : '#1d6fb8';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const v = (i / 100) * maxV;
+          const knee = Math.tanh(v / 0.09);
+          const early = isFinite(effVa) ? (1 + v / effVa) : 1;
+          const ic = (sim.beta * sim.llIbUa * 1e-3) * early * knee;
+          const x = padL + (v / maxV) * pw, y = padT + ph * (1 - Math.min(maxI, ic) / maxI);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // DC Load Line
+        ctx.strokeStyle = dark ? '#f472b6' : '#a31d64';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT + ph * (1 - iShort / maxI));
+        ctx.lineTo(padL + pw, padT + ph);
+        ctx.stroke();
+
+        // Q-Point
+        const q = solveCeLoadLine(sim.llVcc, sim.llRc, sim.llIbUa, sim.beta, sim.va);
+        const qx = padL + (q.vceq / maxV) * pw;
+        const qy = padT + ph * (1 - Math.min(maxI, q.icq) / maxI);
+        ctx.fillStyle = dark ? '#4fd1bd' : '#0e6a5e';
+        ctx.beginPath(); ctx.arc(qx, qy, 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = dark ? '#101c1b' : '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
+
+        ctx.fillStyle = dark ? '#e8f1ee' : '#172524';
+        ctx.font = '700 11px "Space Grotesk", sans-serif';
+        ctx.fillText(`Q (${q.vceq.toFixed(2)} V, ${q.icq.toFixed(2)} mA)`, Math.min(padL + pw - 138, qx + 10), Math.max(padT + 14, qy - 8));
+        ctx.fillStyle = dark ? '#cbd5e1' : '#475569';
+        ctx.font = '10.5px "Space Grotesk", sans-serif';
+        ctx.fillText('0 V', padL - 4, padT + ph + 15);
+        ctx.fillText('VCC = ' + sim.llVcc.toFixed(1) + ' V', padL + pw - 62, padT + ph + 15);
+        ctx.fillText('VCC/RC = ' + iShort.toFixed(1) + ' mA', padL + 8, padT + 12);
+      }
+
+      // =====================================================================
+      // 3. UI READOUTS & LAB SHELL INITIALIZATION
+      // =====================================================================
+      let shell = null;
+
+      function updateReadouts() {
+        const b = bjtSolve(sim.vbe, sim.vce, sim.beta, sim.va, 300);
+        $('val-bjt-pol').textContent = sim.pol === 'npn' ? 'NPN (e⁻ across p-Base)' : 'PNP (h⁺ across n-Base)';
+        $('val-bjt-vbe').textContent = sim.vbe.toFixed(3) + ' V';
+        $('val-bjt-vce').textContent = sim.vce.toFixed(2) + ' V';
+        $('val-bjt-beta').textContent = sim.beta + ' (α = ' + b.alpha.toFixed(3) + ')';
+        $('val-bjt-va').textContent = isFinite(b.effVa) ? sim.va + ' V' : '∞ (Ideal)';
+        $('val-bjt-vbc').textContent = (b.vbc >= 0 ? '+' : '') + b.vbc.toFixed(2) + ' V (' + (b.vbc > 0.35 ? 'Forward' : 'Reverse') + ')';
+
+        $('out-bjt-ic').textContent = b.icMa >= 0.01 ? b.icMa.toFixed(2) + ' mA' : (b.icMa * 1e3).toFixed(2) + ' μA';
+        $('out-bjt-ib').textContent = b.ibUa.toFixed(1) + ' μA';
+        $('out-bjt-bf').textContent = b.betaForced.toFixed(1);
+        $('out-bjt-gm').textContent = b.gm.toFixed(1) + ' mA/V';
+        $('out-bjt-rpi').textContent = isFinite(b.rpi) ? b.rpi.toFixed(2) + ' kΩ' : '∞';
+        $('out-bjt-ro').textContent = isFinite(b.ro) ? b.ro.toFixed(1) + ' kΩ' : '∞';
+
+        const regB = $('bjt-region-badge');
+        regB.textContent = b.region;
+        regB.className = 'badge ' + (b.region === 'Forward-Active' ? 'badge-teal' : (b.region === 'Cutoff' ? 'badge-amber' : 'badge-rose'));
+        $('bjt-junction-state').textContent = (sim.vbe > 0.48 ? 'EBJ: FWD' : 'EBJ: REV') + ' · ' + (b.vbc > 0.35 ? 'CBJ: FWD' : 'CBJ: REV');
+
+        const R = window.ElectronicCircuitsLabShell.renderMathSegment;
+        $('bjt-eq-strip').innerHTML =
+          '<span><strong>Live Equations:</strong></span> ' +
+          '<span>' + R('I_C = ' + b.icMa.toFixed(2) + '\\,\\text{mA}', false) + '</span> ' +
+          '<span>' + R('I_B = ' + b.ibUa.toFixed(1) + '\\,\\mu\\text{A}', false) + '</span> ' +
+          '<span>' + R('\\beta_{\\text{forced}} = ' + b.betaForced.toFixed(1), false) + '</span> ' +
+          '<span>' + R('g_m = ' + b.gm.toFixed(1) + '\\,\\text{mA/V}', false) + '</span> ' +
+          '<span>' + R('r_o = ' + (isFinite(b.ro) ? b.ro.toFixed(1) + '\\,\\text{k}\\Omega' : '\\infty'), false) + '</span>';
+
+        // Hybrid-pi tab
+        const hp = bjtSolve(sim.hpVbe, 5.0, sim.beta, sim.va, sim.hpTemp);
+        $('val-hp-vbe').textContent = sim.hpVbe.toFixed(3) + ' V';
+        $('val-hp-amp').textContent = sim.hpAmpMv.toFixed(0) + ' mV';
+        $('val-hp-temp').textContent = sim.hpTemp + ' K';
+        $('val-hp-a0').textContent = isFinite(hp.effVa) ? (hp.effVa / hp.vt).toFixed(0) + ' V/V' : '∞';
+        $('hp-vt-badge').textContent = 'V_T = ' + (hp.vt * 1000).toFixed(2) + ' mV at ' + sim.hpTemp + ' K';
+        $('out-hp-ic').textContent = hp.icMa.toFixed(2) + ' mA';
+        $('out-hp-gm').textContent = hp.gm.toFixed(1) + ' mA/V';
+        $('out-hp-rpi').textContent = isFinite(hp.rpi) ? hp.rpi.toFixed(2) + ' kΩ' : '∞';
+
+        const linB = $('hp-lin-badge');
+        if (sim.hpAmpMv <= 10) {
+          linB.className = 'badge badge-teal'; linB.textContent = 'Linear Small-Signal (v̂_be ≤ 10 mV)';
+        } else if (sim.hpAmpMv <= 20) {
+          linB.className = 'badge badge-amber'; linB.textContent = 'Moderate Exponential Distortion';
+        } else {
+          linB.className = 'badge badge-rose'; linB.textContent = 'Severe Exponential Asymmetry!';
+        }
+
+        $('hp-eq-strip').innerHTML =
+          '<span><strong>Hybrid-π Parameters:</strong></span> ' +
+          '<span>' + R('g_m = \\frac{I_C}{V_T} = ' + hp.gm.toFixed(1) + '\\,\\text{mA/V}', false) + '</span> ' +
+          '<span>' + R('r_\\pi = \\frac{\\beta}{g_m} = ' + (isFinite(hp.rpi) ? hp.rpi.toFixed(2) + '\\,\\text{k}\\Omega' : '\\infty'), false) + '</span> ' +
+          '<span>' + R('r_e = \\frac{\\alpha}{g_m} = ' + (hp.gm > 1e-4 ? (hp.alpha / hp.gm * 1000).toFixed(1) + '\\,\\Omega' : '\\infty'), false) + '</span>';
+
+        // Load line tab
+        const q = solveCeLoadLine(sim.llVcc, sim.llRc, sim.llIbUa, sim.beta, sim.va);
+        $('val-bll-vcc').textContent = sim.llVcc.toFixed(1) + ' V';
+        $('val-bll-rc').textContent = sim.llRc.toFixed(2) + ' kΩ';
+        $('val-bll-ib').textContent = sim.llIbUa.toFixed(0) + ' μA';
+        $('val-bll-bcheck').textContent = q.betaForced.toFixed(1) + ' / ' + sim.beta + ' (' + q.region + ')';
+        $('out-bll-vceq').textContent = q.vceq.toFixed(2) + ' V';
+        $('out-bll-icq').textContent = q.icq.toFixed(2) + ' mA';
+        $('out-bll-bf').textContent = q.betaForced.toFixed(1);
+        $('bll-swing-note').textContent = 'Max symmetric peak swing: ±' + q.maxSwing.toFixed(2) + ' V';
+        const llB = $('bll-region-badge');
+        llB.textContent = 'Q-Point in ' + q.region;
+        llB.className = 'badge ' + (q.region === 'Forward-Active' ? 'badge-teal' : (q.region === 'Cutoff' ? 'badge-amber' : 'badge-rose'));
+
+        if (shell) shell.evaluateCheckpoints();
+      }
+
+      shell = window.ElectronicCircuitsLabShell.initLabShell({
+        labKey: 'lab_bjt_operation',
+        labTitle: 'Module 6 Lab: BJT Carrier Injection, Regions & Early Effect',
+        tabs: [
+          { key: 'injection', label: 'Injection & Early Effect' },
+          { key: 'hybridpi', label: 'Exponential & Hybrid-π' },
+          { key: 'loadline', label: 'Load Line & Forced β' }
+        ],
+        conceptTerms: ['bjt', 'emitter', 'base', 'collector', 'npn', 'pnp', 'diffusion', 'recombination', 'beta', 'forced', 'alpha', 'active', 'saturation', 'cutoff', 'early', 'base-width', 'modulation', 'hybrid', 'exponential', 'thermal', 'load line'],
+        welcomeMessage: 'Welcome to the **BJT Carrier Injection, Regions & Early Effect Interactive Lab**! Enter your Name/ID, commit a ≥12-word cold prediction in **Step 1** to unlock the sliders, and inspect the live base minority carrier gradient and CBJ depletion width.',
+        scenarios: {
+          injection: [
+            { short: 'Thin Base Gain', title: 'BJT 1: Why I_C ≈ I_E (Large β)', prompt: 'In Forward-Active ($v_{BE} = 0.70\\,\\text{V}$, $v_{CE} = 5.0\\,\\text{V}$), the CBJ is reverse-biased. Why do almost all electrons injected from the Emitter reach the Collector instead of exiting through the Base?' },
+            { short: 'Early Effect', title: 'BJT 2: Base-Width Modulation (V_A)', prompt: 'Set $V_A = 40\\,\\text{V}$ and sweep $v_{CE}$ from $1\\,\\text{V}$ to $10\\,\\text{V}$ at fixed $v_{BE} = 0.70\\,\\text{V}$. Predict how the CBJ depletion width and neutral base width $W_B$ change, and what that does to $I_C$.' },
+            { short: 'CBJ Forward Bias', title: 'BJT 3: Entering Deep Saturation', prompt: 'Drop $v_{CE}$ from $5.0\\,\\text{V}$ down to $0.12\\,\\text{V}$ at $v_{BE} = 0.72\\,\\text{V}$. Predict what happens to $v_{BC}$, the collector-side minority concentration $n_B(W_B)$, and $\\beta_{\\text{forced}} = I_C/I_B$.' },
+            { short: 'NPN vs PNP', title: 'BJT 4: Polarity & Minority Carriers', prompt: 'Switch from NPN to PNP silicon. Which carriers are injected from Emitter into Base now, and how do the terminal current arrows compare?' }
+          ],
+          hybridpi: [
+            { short: '10 mV Linear Rule', title: 'HYB 1: Why v̂_be Must Stay ≪ V_T', prompt: 'Increase AC base drive $\\hat{v}_{be}$ from $5\\,\\text{mV}$ to $35\\,\\text{mV}$ around $V_{BE} = 0.70\\,\\text{V}$. Predict why the positive peak of $i_C(t)$ shoots far higher than the negative peak drops.' },
+            { short: 'BJT vs MOS g_m', title: 'HYB 2: Transconductance Efficiency', prompt: 'At $I_C = 2\\,\\text{mA}$, compute $g_m = I_C/V_T$. Why is a BJT’s $g_m$ roughly $10\\text{–}20\\times$ larger than a MOSFET’s $g_m$ at the same bias current?' },
+            { short: 'Thermal Runaway', title: 'HYB 3: Temperature Shift at Fixed V_BE', prompt: 'Hold $V_{BE} = 0.70\\,\\text{V}$ constant and raise temperature $T$ from $300\\,\\text{K}$ to $360\\,\\text{K}$. Predict what happens to $I_C$ and why constant-$V_{BE}$ biasing is dangerous.' }
+          ],
+          loadline: [
+            { short: 'Forced Beta Drop', title: 'CE 1: Overdriving I_B Into Saturation', prompt: 'With $V_{CC} = 10\\,\\text{V}$ and $R_C = 2\\,\\text{k}\\Omega$ ($\\beta = 100$), increase $I_B$ from $20\\,\\mu\\text{A}$ to $100\\,\\mu\\text{A}$. Predict whether $I_C$ reaches $10\\,\\text{mA}$ or stops earlier, and what happens to $\\beta_{\\text{forced}}$.' },
+            { short: 'Centered Active Q', title: 'CE 2: Maximizing Amplifier Swing', prompt: 'Tune $I_B$ manually so the Q-point sits near the middle of the load line in Forward-Active ($V_{CEQ} \\approx 5\\,\\text{V}$). Why does BJT Saturation clip the bottom of the output waveform?' }
+          ]
+        },
+        checkpoints: [
+          { key: 'early', label: 'Injection Tab: Verified Early Effect base narrowing (VA ≤ 60 V, vCE ≥ 8 V in Active)' },
+          { key: 'deepSat', label: 'Injection Tab: Entered Deep Saturation (vCE ≤ 0.2 V, CBJ forward-biased)' },
+          { key: 'expDistort', label: 'Hybrid-π Tab: Triggered exponential distortion (v̂_be ≥ 25 mV)' },
+          { key: 'forcedBeta', label: 'Load Line Tab: Demonstrated Forced Beta drop in Saturation (β_forced < 0.6·β)' },
+          { key: 'centeredQ', label: 'Load Line Tab: Manually biased Q in Forward-Active with ≥ 3.0 V swing headroom' }
+        ],
+        checkCheckpoints(tab, unlocked) {
+          if (!unlocked) return {};
+          const b = bjtSolve(sim.vbe, sim.vce, sim.beta, sim.va, 300);
+          const q = solveCeLoadLine(sim.llVcc, sim.llRc, sim.llIbUa, sim.beta, sim.va);
+          return {
+            early: tab === 'injection' && b.region === 'Forward-Active' && isFinite(b.effVa) && sim.va <= 60 && sim.vce >= 8.0,
+            deepSat: tab === 'injection' && b.region === 'Deep Saturation' && sim.vce <= 0.2,
+            expDistort: tab === 'hybridpi' && sim.hpAmpMv >= 25,
+            forcedBeta: tab === 'loadline' && q.region === 'Deep Saturation' && q.betaForced < 0.6 * sim.beta,
+            centeredQ: tab === 'loadline' && !sim.usedAutoCenter && q.region === 'Forward-Active' && q.maxSwing >= 3.0
+          };
+        },
+        quiz: [
+          {
+            question: 'What physical mechanism causes the Early Effect (finite upward slope of $i_C$ vs. $v_{CE}$ in Forward-Active)?',
+            options: [
+              'A. Increasing $v_{CE}$ widens the CBJ depletion region into the base, narrowing the neutral base width $W_B$ and steepening the diffusion gradient.',
+              'B. Increasing $v_{CE}$ forward-biases the collector-base junction.',
+              'C. Collector electrons diffuse backward into the emitter.',
+              'D. The base doping concentration increases with $v_{CE}$.'
+            ],
+            correct: 0,
+            explain: 'Larger reverse bias on the CBJ widens its depletion region, shrinking neutral base width $W_B$. A narrower $W_B$ creates a steeper minority gradient $dn_B/dx$ and larger $I_C$, yielding finite $r_o = V_A/I_C$.'
+          },
+          {
+            question: 'In a Common-Emitter circuit ($V_{CC} = 10\\,\\text{V}$, $R_C = 2\\,\\text{k}\\Omega$, $\\beta = 100$), you drive $I_B = 100\\,\\mu\\text{A}$. What are the actual $I_C$ and $\\beta_{\\text{forced}}$?',
+            options: [
+              'A. $I_C = 10\\,\\text{mA}$ and $\\beta_{\\text{forced}} = 100$.',
+              'B. $I_C \\approx 4.9\\,\\text{mA}$ (Saturation ceiling) and $\\beta_{\\text{forced}} \\approx 49 < \\beta$.',
+              'C. $I_C = 0\\,\\text{mA}$ (Cutoff).',
+              'D. $I_C = 20\\,\\text{mA}$ and $\\beta_{\\text{forced}} = 200$.'
+            ],
+            correct: 1,
+            explain: 'The external collector circuit caps current at $I_{C,\\text{sat}} \\approx (10 - 0.2)/2\\,\\text{k}\\Omega = 4.9\\,\\text{mA}$, pushing the BJT into Saturation where $\\beta_{\\text{forced}} = I_C/I_B \\approx 49 < \\beta$.'
+          },
+          {
+            question: 'At $I_C = 2.59\\,\\text{mA}$ ($T = 300\\,\\text{K}$, $\\beta = 100$), what are the hybrid-$\\pi$ parameters $g_m$ and $r_\\pi$?',
+            options: [
+              'A. $g_m \\approx 10\\,\\text{mA/V}$ and $r_\\pi \\approx 10\\,\\text{k}\\Omega$.',
+              'B. $g_m \\approx 100\\,\\text{mA/V}$ and $r_\\pi \\approx 1.0\\,\\text{k}\\Omega$.',
+              'C. $g_m \\approx 259\\,\\text{mA/V}$ and $r_\\pi \\approx 386\\,\\Omega$.',
+              'D. $g_m$ depends on $W/L$, not on $I_C$.'
+            ],
+            correct: 1,
+            explain: '$g_m = I_C / V_T = 2.59\\,\\text{mA} / 25.9\\,\\text{mV} = 100\\,\\text{mA/V}$, and $r_\\pi = \\beta / g_m = 100 / 100\\,\\text{mA/V} = 1.0\\,\\text{k}\\Omega$.'
+          }
+        ],
+        tabProbes: {
+          injection: ['Why does narrowing W_B increase I_C?', 'Why does CBJ forward bias ruin β?', 'How does Early Voltage V_A set r_o?'],
+          hybridpi: ['Why is BJT g_m larger than MOSFET g_m?', 'Why does v̂_be > 20 mV distort i_C?', 'Why does fixed V_BE cause thermal runaway?'],
+          loadline: ['How do I prove a BJT is in Saturation?', 'Why is BJT Saturation ≠ MOSFET Saturation?', 'How do I center Q for max AC swing?']
+        },
+        getTelemetry(tab) {
+          if (tab === 'injection') {
+            const b = bjtSolve(sim.vbe, sim.vce, sim.beta, sim.va, 300);
+            return `[Injection Tab] ${sim.pol.toUpperCase()} (${sim.fidelity}), vBE=${sim.vbe.toFixed(3)} V, vCE=${sim.vce.toFixed(2)} V, vBC=${b.vbc.toFixed(2)} V, region=${b.region}, IC=${b.icMa.toFixed(2)} mA, IB=${b.ibUa.toFixed(1)} uA, beta_forced=${b.betaForced.toFixed(1)}, ro=${isFinite(b.ro) ? b.ro.toFixed(1) + ' kOhm' : 'Inf'}`;
+          }
+          if (tab === 'hybridpi') {
+            const hp = bjtSolve(sim.hpVbe, 5.0, sim.beta, sim.va, sim.hpTemp);
+            return `[Hybrid-pi Tab] VBE=${sim.hpVbe.toFixed(3)} V, vbe_hat=${sim.hpAmpMv} mV, T=${sim.hpTemp} K, VT=${(hp.vt * 1000).toFixed(2)} mV, IC=${hp.icMa.toFixed(2)} mA, gm=${hp.gm.toFixed(1)} mA/V, rpi=${hp.rpi.toFixed(2)} kOhm`;
+          }
+          const q = solveCeLoadLine(sim.llVcc, sim.llRc, sim.llIbUa, sim.beta, sim.va);
+          return `[Load Line Tab] VCC=${sim.llVcc.toFixed(1)} V, RC=${sim.llRc.toFixed(2)} kOhm, IB=${sim.llIbUa} uA, VCEQ=${q.vceq.toFixed(2)} V, ICQ=${q.icq.toFixed(2)} mA, beta_forced=${q.betaForced.toFixed(1)} (beta=${sim.beta}), region=${q.region}`;
+        },
+        getOfflineHint(tab) {
+          if (tab === 'injection') return '**Socratic Hint (Injection & Early Effect):** Remember $I_C \\propto D_n \\cdot n_B(0) / W_B$. When $v_{CE}$ increases, the CBJ reverse bias grows and widens the depletion zone into the Base. What happens to $W_B$ and therefore to $I_C$?';
+          if (tab === 'hybridpi') return '**Socratic Hint (Exponential & Hybrid-π):** Expand $e^{v_{be}/V_T} \\approx 1 + v_{be}/V_T + \\frac{1}{2}(v_{be}/V_T)^2$. When $\\hat{v}_{be}$ exceeds $10\\,\\text{mV}$, how big does that quadratic distortion term become?';
+          return '**Socratic Hint (Load Line & Forced β):** Compute $I_{C,\\text{sat}} \\approx (V_{CC} - 0.2)/R_C$. Once $\\beta I_B$ exceeds $I_{C,\\text{sat}}$, can the transistor force more current through $R_C$ than the supply $V_{CC}$ allows?';
+        },
+        onTabChange() { updateReadouts(); },
+        onKatexReady() { updateReadouts(); }
+      });
+
+      // Bind simulator controls
+      document.querySelectorAll('.bjt-fidelity-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sim.fidelity = btn.dataset.fidelity;
+          document.querySelectorAll('.bjt-fidelity-btn').forEach(b => b.classList.toggle('active', b === btn));
+          updateReadouts();
+        });
+      });
+      document.querySelectorAll('.bjt-pol-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sim.pol = btn.dataset.pol;
+          document.querySelectorAll('.bjt-pol-btn').forEach(b => b.classList.toggle('active', b === btn));
+          updateReadouts();
+        });
+      });
+      document.querySelectorAll('.bjt-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sim.vbe = Number(btn.dataset.vbe);
+          sim.vce = Number(btn.dataset.vce);
+          $('slider-bjt-vbe').value = sim.vbe;
+          $('slider-bjt-vce').value = sim.vce;
+          updateReadouts();
+        });
+      });
+
+      const bindRange = (id, key, after) => {
+        $(id).addEventListener('input', e => { sim[key] = Number(e.target.value); if (after) after(); updateReadouts(); });
+      };
+      bindRange('slider-bjt-vbe', 'vbe');
+      bindRange('slider-bjt-vce', 'vce');
+      bindRange('slider-bjt-beta', 'beta');
+      bindRange('slider-bjt-va', 'va');
+      $('chk-bjt-carriers').addEventListener('change', e => { sim.showCarriers = e.target.checked; });
+      $('chk-bjt-profile').addEventListener('change', e => { sim.showProfile = e.target.checked; });
+
+      bindRange('slider-hp-vbe', 'hpVbe');
+      bindRange('slider-hp-amp', 'hpAmpMv');
+      bindRange('slider-hp-temp', 'hpTemp');
+
+      bindRange('slider-bll-vcc', 'llVcc', () => { sim.usedAutoCenter = false; });
+      bindRange('slider-bll-rc', 'llRc', () => { sim.usedAutoCenter = false; });
+      bindRange('slider-bll-ib', 'llIbUa', () => { sim.usedAutoCenter = false; });
+      $('btn-bjt-autocenter').addEventListener('click', () => {
+        sim.usedAutoCenter = true;
+        // Center VCEQ around 0.5*(VCC + 0.3)
+        const targetIc = (sim.llVcc - 0.5 * (sim.llVcc + 0.3)) / sim.llRc; // mA
+        const targetIb = Math.max(1, Math.min(120, Math.round((targetIc / sim.beta) * 1000)));
+        sim.llIbUa = targetIb;
+        $('slider-bll-ib').value = targetIb;
+        updateReadouts();
+        shell.recordSnapshot('Auto-centered BJT Q-point');
+      });
+
+      let lastT = performance.now();
+      function loop(now) {
+        const dt = now - lastT;
+        lastT = now;
+        if (!document.hidden) {
+          const tab = shell.state.activeTab;
+          if (tab === 'injection') { renderBjtDevice(dt); renderBjtIvPlot(); }
+          else if (tab === 'hybridpi') { renderBjtWave(dt); renderBjtExpPlot(); }
+          else if (tab === 'loadline') { renderBjtLoadLine(); }
+        }
+        requestAnimationFrame(loop);
+      }
+
+      updateReadouts();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

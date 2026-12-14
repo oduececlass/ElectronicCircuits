@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>if(new URLSearchParams(location.search).get('embed')==='hw3'){document.documentElement.classList.add('embed-hw3');}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diode Circuits Interactive Lab &amp; POE Simulation — Electronic Circuits</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" onload="window.__eceKatexReady && window.__eceKatexReady()"></script>
+  <style>
+    :root {
+      --bg: #f4f7f8;
+      --surface: #ffffff;
+      --surface-2: #edf3f5;
+      --ink: #172b3c;
+      --muted: #566a7a;
+      --line: #d6e1e7;
+      --accent: #08795c;
+      --accent-soft: #e6f5f0;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e6;
+      --blue: #0284c7;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--accent); color: #fff; font-weight: 800;
+      display: grid; place-items: center; font-size: 13px;
+    }
+    .brand h1 { margin: 0; font-size: 16px; }
+    .brand p { margin: 0; font-size: 12px; color: var(--muted); }
+    .shell {
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: minmax(320px, var(--lab-left-pct, 52%)) 12px minmax(340px, 1fr);
+      gap: 0;
+      align-items: start;
+    }
+    .lab-splitter {
+      width: 12px;
+      align-self: stretch;
+      min-height: 420px;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+    }
+    .lab-splitter::before {
+      content: "";
+      width: 4px;
+      height: 56px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: background .15s, height .15s;
+    }
+    .lab-splitter:hover::before, .lab-splitter:focus-visible::before, body.lab-splitting .lab-splitter::before {
+      background: var(--accent);
+      height: 88px;
+    }
+    body.lab-splitting { cursor: col-resize !important; user-select: none !important; }
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; gap: 12px; }
+      .lab-splitter { display: none; }
+    }
+    .poe-resizer { position: relative; padding-right: 26px; }
+    .poe-resizer-corner {
+      position: absolute; right: 2px; bottom: 1px; width: 18px; height: 18px;
+      cursor: nwse-resize; touch-action: none; display: inline-flex; align-items: flex-end; justify-content: flex-end;
+      border-radius: 0 0 8px 0;
+    }
+    .poe-resizer-corner::before {
+      content: ""; width: 11px; height: 11px;
+      background: linear-gradient(135deg, transparent 38%, #94a3b8 38%, #94a3b8 50%, transparent 50%, transparent 68%, #94a3b8 68%, #94a3b8 80%, transparent 80%);
+    }
+    .poe-resizer-corner:hover::before {
+      background: linear-gradient(135deg, transparent 38%, var(--accent) 38%, var(--accent) 50%, transparent 50%, transparent 68%, var(--accent) 68%, var(--accent) 80%, transparent 80%);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 4px 16px rgba(16, 45, 64, 0.05);
+    }
+    .card + .card { margin-top: 12px; }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .card-title { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(8,121,92,.25);
+    }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(180,83,9,.25); }
+    .pill.danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(190,18,60,.3); }
+    .canvas-stack { display: grid; gap: 10px; }
+    .sim-canvas {
+      width: 100%; display: block;
+      background: #fbfdfe;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .legend-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      font-size: 11.5px; color: var(--muted); margin-top: 6px;
+    }
+    .leg-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; margin-right: 4px; vertical-align: -1px; }
+    .lock-banner {
+      background: var(--warn-soft); color: var(--warn);
+      border: 1px solid rgba(180,83,9,.28); border-radius: 9px;
+      padding: 8px 10px; font-size: 12.5px; font-weight: 600; margin-bottom: 10px;
+    }
+    .lock-banner.hidden { display: none; }
+    .ctrl-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    @media (max-width: 640px) { .ctrl-grid { grid-template-columns: 1fr; } }
+    .ctrl-box {
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 10px; padding: 9px 11px;
+    }
+    .ctrl-box.disabled { opacity: 0.55; pointer-events: none; }
+    .ctrl-top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 12px; font-weight: 700; margin-bottom: 5px; gap: 6px;
+    }
+    .ctrl-val { font-family: var(--mono); color: var(--accent); font-weight: 800; }
+    .ctrl-box input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .seg-group { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+    .seg-btn {
+      flex: 1; min-width: 78px; padding: 5px 8px; border-radius: 7px;
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .seg-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+    .preset-row span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .preset-btn {
+      padding: 4px 9px; border-radius: 7px; border: 1px solid var(--line);
+      background: #fff; color: var(--ink); font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .preset-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .telem-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
+    }
+    @media (max-width: 640px) { .telem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .telem-card {
+      background: #fbfdfe; border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px;
+    }
+    .telem-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .telem-num { font-family: var(--mono); font-size: 14px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .telem-num.ok { color: var(--accent); }
+    .telem-num.warn { color: var(--warn); }
+    .telem-num.danger { color: var(--danger); }
+    .mode-switch {
+      display: inline-flex; background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 9px; padding: 2px; gap: 2px;
+    }
+    .mode-btn {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .mode-btn.active { background: #fff; color: var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .poe-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .poe-tab {
+      padding: 6px 10px; border-radius: 9px; border: 1px solid var(--line);
+      background: #fff; color: var(--ink); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .poe-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .poe-tab.done { border-color: var(--accent); }
+    .poe-prompt {
+      background: #eef6fb; border: 1px solid #c5dff0; border-radius: 10px;
+      padding: 10px 12px; font-size: 13px; color: #10324a; margin-bottom: 11px;
+    }
+    .poe-step-lbl {
+      display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); margin: 10px 0 5px;
+    }
+    .poe-meta-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-top: 6px;
+    }
+    .word-count { font-family: var(--mono); font-size: 11.5px; color: var(--warn); font-weight: 700; }
+    .word-count.ready { color: var(--accent); }
+    .btn {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line);
+      background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.06); color: #fff; }
+    .coach-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: var(--accent-soft); border: 1px solid rgba(8,121,92,.28);
+      font-size: 12.5px; display: none;
+    }
+    .coach-box.show { display: block; }
+    .coach-box.warn { background: var(--warn-soft); border-color: rgba(180,83,9,.3); }
+    /* Full Unified POE Canvas (Matches HW3 Compact Toolbar + Text + Equations + Ink + Images + Tables) */
+    .poe-canvas-wrap{
+      margin-top:4px;border:1px solid var(--border-strong);border-radius:10px;
+      background:#fff;overflow:visible;position:relative;
+    }
+    .poe-canvas-wrap.is-expanded{
+      position:fixed;inset:8px;z-index:250;margin:0;display:flex;flex-direction:column;
+      box-shadow:0 24px 64px rgba(15,23,42,.35);background:#fff;
+    }
+    .poe-canvas-wrap.is-expanded .poe-stage{flex:1;min-height:0!important}
+    .poe-canvas-wrap.is-expanded .poe-editor{min-height:100%!important}
+    .poe-ctoolbar{
+      display:flex;align-items:center;gap:4px;flex-wrap:wrap;
+      padding:5px 7px;background:#edf2f4;border-bottom:1px solid var(--border);
+      border-radius:9px 9px 0 0;position:relative;z-index:20;
+    }
+    .poe-tbtn{
+      border:1px solid var(--border-strong);background:#fff;color:#1e293b;
+      padding:3.5px 7px;border-radius:7px;font-size:11px;font-weight:700;
+      cursor:pointer;line-height:1.2;display:inline-flex;align-items:center;gap:4px;
+      white-space:nowrap;transition:border-color .12s,background .12s;
+    }
+    .poe-tbtn:hover{border-color:#059669;background:#ecfdf5;color:#047857}
+    .poe-tbtn.accent{background:#ecfdf5;border-color:#6ee7b7;color:#047857}
+    .poe-tbtn.primary{background:#0e6a5e;border-color:#0e6a5e;color:#fff}
+    .poe-tbtn.primary:hover{background:#0b564c;color:#fff}
+    .poe-tbtn.active{background:#ecfdf5;border-color:#059669;color:#047857;box-shadow:0 0 0 1.5px rgba(5,150,105,.18)}
+    .poe-tbtn.grid-on{background:#0e6a5e;border-color:#0e6a5e;color:#fff}
+    .poe-tsep{width:1px;height:18px;background:var(--border-strong);margin:0 2px}
+    .poe-menu-wrap{position:relative;display:inline-flex}
+    .poe-pop{
+      position:absolute;left:0;top:calc(100% + 5px);z-index:80;
+      min-width:210px;padding:8px;border-radius:10px;
+      background:#fff;border:1px solid var(--border-strong);
+      box-shadow:0 10px 28px rgba(15,23,42,.18);
+      display:none;flex-direction:column;gap:6px;
+    }
+    .poe-pop.open{display:flex}
+    .poe-pop-title{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#64748b}
+    .poe-pop-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+    .poe-swatch{
+      width:18px;height:18px;border-radius:50%;border:2px solid transparent;
+      cursor:pointer;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);
+    }
+    .poe-swatch.active{border-color:#0f172a;transform:scale(1.12)}
+    .poe-eq-bar{
+      display:none;padding:7px 9px;background:#f8fafc;border-bottom:1px solid var(--border);
+      gap:6px;flex-direction:column;
+    }
+    .poe-eq-bar.open{display:flex}
+    .poe-eq-input{
+      flex:1;min-width:160px;padding:5px 8px;border:1px solid var(--border-strong);
+      border-radius:6px;font-family:"IBM Plex Mono",monospace;font-size:12px;
+    }
+    .poe-eq-prev{
+      padding:5px 8px;border-radius:6px;background:#fff;border:1px dashed var(--border-strong);
+      min-height:26px;font-size:13px;overflow-x:auto;
+    }
+    .poe-stage{
+      position:relative;min-height:170px;background:#fff;overflow:hidden;
+    }
+    .poe-stage[data-bg="grid"]{
+      background-image:
+        linear-gradient(to right,rgba(148,163,184,.26) 1px,transparent 1px),
+        linear-gradient(to bottom,rgba(148,163,184,.26) 1px,transparent 1px);
+      background-size:20px 20px;
+    }
+    .poe-stage[data-bg="ruled"]{
+      background-image:linear-gradient(to bottom,transparent 25px,rgba(148,163,184,.35) 26px);
+      background-size:100% 26px;
+    }
+    .poe-editor{
+      position:relative;z-index:1;min-height:170px;padding:10px 12px 24px;
+      outline:none;font-size:13px;line-height:1.55;color:#1e293b;background:transparent;
+    }
+    .poe-editor:empty::before{content:attr(data-placeholder);color:#94a3b8;pointer-events:none}
+    .poe-editor table{border-collapse:collapse;width:calc(100% - 12px);margin:6px 0;background:rgba(255,255,255,.9)}
+    .poe-editor th,.poe-editor td{border:1px solid #cbd5e1;padding:4px 7px;min-width:44px;font-size:12px}
+    .poe-editor th{background:#f1f5f9;font-weight:700}
+    .poe-eq-chip{
+      display:inline-flex;align-items:center;padding:1px 5px;margin:0 2px;
+      border-radius:5px;background:#ecfdf5;border:1px solid #a7f3d0;
+      cursor:pointer;vertical-align:middle;
+    }
+    .poe-eq-chip:hover{border-color:#059669;background:#d1fae5}
+    .poe-img-layer{position:absolute;inset:0;z-index:1;pointer-events:none}
+    .poe-img-item{
+      position:absolute;pointer-events:auto;cursor:grab;user-select:none;
+      border:2px solid transparent;border-radius:5px;
+    }
+    .poe-img-item.selected{border-color:#059669;box-shadow:0 4px 14px rgba(15,23,42,.18);z-index:4}
+    .poe-img-item img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;border-radius:3px}
+    .poe-img-del{
+      position:absolute;top:-10px;right:-10px;width:20px;height:20px;border-radius:50%;
+      border:0;background:#dc2626;color:#fff;font-size:11px;font-weight:800;display:none;cursor:pointer;
+    }
+    .poe-img-item.selected .poe-img-del{display:grid;place-items:center}
+    .poe-img-rz{
+      position:absolute;right:-5px;bottom:-5px;width:11px;height:11px;border-radius:2px;
+      background:#fff;border:2px solid #059669;cursor:nwse-resize;display:none;
+    }
+    .poe-img-item.selected .poe-img-rz{display:block}
+    .poe-stage.is-drawing .poe-img-item{pointer-events:none}
+    .poe-ink-layer{
+      position:absolute;inset:0;width:100%;height:100%;z-index:2;
+      pointer-events:none;touch-action:none;
+    }
+    .poe-stage.is-drawing .poe-ink-layer{pointer-events:auto;cursor:none}
+    .poe-stage.is-drawing .poe-editor{user-select:none;-webkit-user-select:none}
+    .poe-dot-cursor{
+      position:absolute;left:0;top:0;z-index:5;pointer-events:none;
+      border-radius:50%;transform:translate(-50%,-50%);display:none;box-sizing:border-box;
+    }
+    .poe-stage.is-drawing .poe-dot-cursor.visible{display:block}
+    .poe-resizer{
+      position:relative;height:13px;background:#f8fafc;border-top:1px dashed var(--border-strong);
+      border-radius:0 0 9px 9px;cursor:ns-resize;display:flex;align-items:center;justify-content:center;
+      user-select:none;touch-action:none;
+    }
+    .poe-resizer:hover{background:#ecfdf5;border-top-color:#059669}
+    .poe-resizer-pill{width:38px;height:3.5px;border-radius:99px;background:#cbd5e1}
+    .poe-resizer:hover .poe-resizer-pill{background:#059669}
+    .poe-resizer-sz{
+      position:absolute;right:8px;top:50%;transform:translateY(-50%);
+      font-family:"IBM Plex Mono",monospace;font-size:9.5px;color:#64748b;pointer-events:none;
+    }
+      html.embed-hw3 .topbar { display: none !important; }
+  
+  </style>
+<link rel="stylesheet" href="../assets/course-links.css">
+</head>
+<body><nav class="ec-links" aria-label="Course"><a href="../index.html#labs">← All labs</a><a href="module3.html">Module 3</a><a href="../homework/hw3.html">Homework 3 →</a></nav>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">D3</div>
+    <div>
+      <h1>Diode Circuits Interactive Lab &amp; POE Simulation</h1>
+      <p>Electronic Circuits · Module 3 (Sedra/Smith Ch. 4) · Rectifiers, Limiters, Zener Regulators &amp; Precision Op-Amp Super-Diode</p>
+    </div>
+  </div>
+  <span class="pill" id="topStatusPill">4 Interactive POE Circuits</span>
+</header>
+
+<main class="shell">
+  <!-- LEFT COLUMN: SCHEMATIC + OSCILLOSCOPE + CONTROLS + TELEMETRY -->
+  <div>
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title" id="simTitle">1. Full-Wave Bridge vs. Half-Wave Rectifier + Filter Capacitor</h2>
+        <span class="pill" id="regimeBadge">Bridge · 120 Hz Ripple</span>
+      </div>
+      <div class="canvas-stack">
+        <canvas id="schematicCanvas" class="sim-canvas" width="720" height="190" aria-label="Live interactive diode circuit schematic"></canvas>
+        <canvas id="scopeCanvas" class="sim-canvas" width="720" height="250" aria-label="Live oscilloscope and transfer curve plot"></canvas>
+      </div>
+      <div class="legend-row" id="scopeLegend"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">2. Circuit &amp; Bias Parameters</h2>
+        <span class="pill warn" id="lockPill">🔒 Submit Prediction in POE to Unlock</span>
+      </div>
+      <div class="lock-banner" id="lockBanner">Predict–Observe–Explain Lock: Commit your physical prediction (&ge; 12 words) in Step 1 on the right to unlock circuit sliders, or switch to Free Sandbox.</div>
+      <div class="ctrl-grid" id="controlsHost"></div>
+      <div class="preset-row" id="presetsHost"></div>
+      <div class="telem-grid" id="telemetryHost"></div>
+    </section>
+  </div>
+
+  <div id="labSplitter" class="lab-splitter" role="separator" aria-orientation="vertical" aria-label="Resize Simulation and POE panels" tabindex="0" title="Drag to resize panels · Double-click to reset · Arrow keys to adjust"></div>
+
+  <!-- RIGHT COLUMN: PREDICT-OBSERVE-EXPLAIN (POE) LAB -->
+  <section class="card" id="poeLabCard">
+    <div class="card-head">
+      <h2 class="card-title">Predict–Observe–Explain (POE) Lab</h2>
+      <div class="mode-switch" role="group" aria-label="Lab mode">
+        <button type="button" class="mode-btn active" id="btnGuided">Guided POE</button>
+        <button type="button" class="mode-btn" id="btnSandbox">Free Sandbox</button>
+      </div>
+    </div>
+
+    <div class="poe-tabs" role="tablist" aria-label="Diode circuit POE activities">
+      <button type="button" class="poe-tab active" data-act="rectifier">1. Rectifier &amp; Ripple</button>
+      <button type="button" class="poe-tab" data-act="limiter">2. Dual Limiter</button>
+      <button type="button" class="poe-tab" data-act="zener">3. Zener Regulator</button>
+      <button type="button" class="poe-tab" data-act="superdiode">4. Super-Diode</button>
+    </div>
+
+    <div class="poe-prompt" id="poePromptBox"></div>
+
+    <label class="poe-step-lbl" for="input-predict">Step 1 — Predict (commit &ge; 12 words before unlocking sliders):</label>
+    <textarea id="input-predict" rows="4" placeholder="Write your circuit prediction and physical reasoning..."></textarea>
+    <div class="poe-meta-row">
+      <span class="word-count" id="wordCountLbl">0 / 12 words minimum to unlock sliders</span>
+      <button type="button" class="btn primary" id="btnUnlock">Submit Prediction &amp; Unlock Sliders</button>
+    </div>
+
+    <label class="poe-step-lbl" for="input-explain">Step 2 &amp; 3 — Observe &amp; Explain (reconcile simulation data &amp; waveforms):</label>
+    <textarea id="input-explain" rows="5" placeholder="Record what you observed in the circuit waveforms/readouts and explain the circuit physics..."></textarea>
+    <div class="poe-meta-row">
+      <button type="button" class="btn" id="btnInsertTelemetry">📋 Insert Live Telemetry</button>
+      <button type="button" class="btn primary" id="btnCheckExplain">Check Explanation (Socratic Coach)</button>
+    </div>
+
+    <ol id="runList" aria-label="Recorded measurements"></ol>
+    <div class="coach-box" id="coachBox" role="status"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  const STATE_KEY = 'electronic_circuits_lab_diode_poe_state_v1';
+  let guidedMode = true;
+  let activeId = 'rectifier';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch(_) { saved = {}; }
+
+  const ACTIVITIES = {
+    rectifier: {
+      title: '1. Full-Wave Bridge vs. Half-Wave Rectifier + Filter Capacitor',
+      promptHtml: '<strong>POE 1 · Rectifier Ripple &amp; Peak Surge Current:</strong> With a 12 V<sub>rms</sub> (60 Hz) <strong>Full-Wave Bridge</strong> feeding R<sub>L</sub> = 400 Ω (V<sub>D</sub> = 0.7 V), raising C from 50 μF to 500 μF (10× larger) reduces the output ripple V<sub>r</sub>. What happens to the <strong>diode conduction interval</strong> and the <strong>peak diode recharge current I<sub>D,pk</sub></strong> when C becomes 10× larger — do they shrink too, or become narrower and taller?',
+      params: { topo: 'bridge', vrms: 12, cap: 50, rl: 400, vd: 0.7 },
+      controls: [
+        { key: 'topo', label: 'Rectifier Topology', type: 'seg', options: [['bridge','Full-Wave Bridge'],['half','Half-Wave']] },
+        { key: 'vd', label: 'Diode Drop V_D', type: 'seg', options: [[0.7,'0.7 V (Si)'],[0,'0 V (Ideal)']] },
+        { key: 'cap', label: 'Filter Capacitor C', type: 'range', min: 20, max: 1000, step: 10, unit: 'μF' },
+        { key: 'rl', label: 'Load Resistance R_L', type: 'range', min: 100, max: 2000, step: 50, unit: 'Ω' },
+        { key: 'vrms', label: 'Secondary V_s,rms (60 Hz)', type: 'range', min: 6, max: 24, step: 1, unit: 'V' }
+      ],
+      presets: [
+        { label: '50 μF (High Ripple)', set: { topo:'bridge', vrms:12, cap:50, rl:400, vd:0.7 } },
+        { label: '500 μF (10× Larger C)', set: { topo:'bridge', vrms:12, cap:500, rl:400, vd:0.7 } },
+        { label: 'HW3 P5 (540 μF)', set: { topo:'bridge', vrms:12, cap:540, rl:400, vd:0.7 } },
+        { label: 'Half-Wave 500 μF', set: { topo:'half', vrms:12, cap:500, rl:400, vd:0.7 } }
+      ],
+      rubric: {
+        keywords: [['narrow','shorter','brief','smaller angle','conduction'], ['larger','higher','spike','surge','peak','taller','pulse'], ['ripple','smaller','lower','120','charge']],
+        hint: 'Compare 50 μF vs. 500 μF: as V_r drops, the capacitor stays closer to V_O,pk, so the diodes only turn ON during a much narrower sliver of each cycle — meaning they must replenish the same average load charge in less time, creating taller peak current pulses!'
+      }
+    },
+    limiter: {
+      title: '2. Dual-Threshold Diode Limiter & Transfer Characteristic',
+      promptHtml: '<strong>POE 2 · Asymmetric Clipping &amp; Peak Diode Current:</strong> Set V<sub>B1</sub> = +2.5 V, V<sub>B2</sub> = −1.5 V, V<sub>D</sub> = 0.7 V, and R = 2.0 kΩ. If you double the input sine amplitude from V<sub>p</sub> = 3.0 V to V<sub>p</sub> = 6.0 V, does the positive output peak v<sub>O,max</sub> double too? What happens to the transfer-curve slope above L<sub>+</sub> and to peak diode current I<sub>D1,pk</sub>?',
+      params: { vp: 3.0, vb1: 2.5, vb2: -1.5, r: 2.0, vd: 0.7 },
+      controls: [
+        { key: 'vp', label: 'Input Amplitude V_p', type: 'range', min: 1.0, max: 10.0, step: 0.5, unit: 'V' },
+        { key: 'r', label: 'Series Resistor R', type: 'range', min: 0.5, max: 5.0, step: 0.5, unit: 'kΩ' },
+        { key: 'vb1', label: 'Upper Bias V_B1', type: 'range', min: 0.0, max: 5.0, step: 0.5, unit: 'V' },
+        { key: 'vb2', label: 'Lower Bias V_B2', type: 'range', min: -5.0, max: 0.0, step: 0.5, unit: 'V' },
+        { key: 'vd', label: 'Diode Drop V_D', type: 'seg', options: [[0.7,'0.7 V (Si)'],[0.3,'0.3 V (Schottky)'],[0,'0 V (Ideal)']] }
+      ],
+      presets: [
+        { label: 'V_p = 3.0 V (Unclipped)', set: { vp:3.0, vb1:2.5, vb2:-1.5, r:2.0, vd:0.7 } },
+        { label: 'V_p = 6.0 V (HW3 P6)', set: { vp:6.0, vb1:2.5, vb2:-1.5, r:2.0, vd:0.7 } },
+        { label: 'Symmetric ±2.7 V', set: { vp:6.0, vb1:2.0, vb2:-2.0, r:2.0, vd:0.7 } }
+      ],
+      rubric: {
+        keywords: [['clamp','clip','3.2','flat','limit','does not double'], ['slope','zero','0','horizontal'], ['current','1.4','resistor','excess','shunt']],
+        hint: 'At V_p = 3.0 V, v_I stays below L_+ = +3.2 V so D1 stays OFF (unclipped). At V_p = 6.0 V, D1 clamps v_O flat at +3.2 V (slope = 0), and the extra 2.8 V drops across R = 2 kΩ producing I_D1,pk = 1.40 mA.'
+      }
+    },
+    zener: {
+      title: '3. Shunt Zener Voltage Regulator (Line, Load & Thermal Safety)',
+      promptHtml: '<strong>POE 3 · Worst-Case Zener Dropout vs. No-Load Heating:</strong> With V<sub>Z0</sub> = 5.1 V, r<sub>z</sub> = 10 Ω, and R = 150 Ω (P<sub>Z,max</sub> = 500 mW, I<sub>Z,min</sub> = 5 mA), test two extreme corners: <strong>(1)</strong> Low supply V<sub>S</sub> = 10.5 V with full load I<sub>L</sub> = 30 mA, and <strong>(2)</strong> High supply V<sub>S</sub> = 13.5 V with no load I<sub>L</sub> = 0 mA. Which corner risks Zener dropout and which corner maximizes Zener power dissipation P<sub>Z</sub>? Why?',
+      params: { vs: 12.0, r: 150, il: 15, vz0: 5.1, rz: 10 },
+      controls: [
+        { key: 'vs', label: 'Unregulated Supply V_S', type: 'range', min: 8.0, max: 16.0, step: 0.5, unit: 'V' },
+        { key: 'r', label: 'Series Resistor R', type: 'range', min: 80, max: 300, step: 10, unit: 'Ω' },
+        { key: 'il', label: 'Load Current I_L', type: 'range', min: 0, max: 50, step: 1, unit: 'mA' },
+        { key: 'rz', label: 'Zener Dynamic r_z', type: 'range', min: 0, max: 25, step: 1, unit: 'Ω' }
+      ],
+      presets: [
+        { label: 'Nominal (12 V, 15 mA)', set: { vs:12.0, r:150, il:15, vz0:5.1, rz:10 } },
+        { label: 'Corner 1: Low V_S + Full Load', set: { vs:10.5, r:150, il:30, vz0:5.1, rz:10 } },
+        { label: 'Corner 2: High V_S + No Load', set: { vs:13.5, r:150, il:0, vz0:5.1, rz:10 } },
+        { label: 'Dropout Demo (R = 220 Ω)', set: { vs:10.5, r:220, il:30, vz0:5.1, rz:10 } }
+      ],
+      rubric: {
+        keywords: [['low','10.5','full load','30','dropout','knee','minimum'], ['high','13.5','no load','0','power','heat','295','all current'], ['shunt','kcl','absorb']],
+        hint: 'At Low V_S + Full Load (10.5 V, 30 mA), total supply current is smallest and the load steals 30 mA, leaving only I_Z ≈ 5.6 mA (near dropout!). At High V_S + No Load (13.5 V, 0 mA), the Zener must absorb 100% of I_S ≈ 52.5 mA, dissipating P_Z ≈ 295 mW.'
+      }
+    },
+    superdiode: {
+      title: '4. Precision Op-Amp Super-Diode vs. Standard Silicon Diode',
+      promptHtml: '<strong>POE 4 · Eliminating the 0.7 V Threshold via Negative Feedback:</strong> Apply a small V<sub>p</sub> = 0.30 V AC sensor signal to a standard silicon half-wave rectifier (V<sub>D</sub> = 0.70 V) and to an <strong>op-amp super-diode</strong>. What output will the standard diode produce, and how does the op-amp output node v<sub>A</sub> overcome the 0.70 V diode drop so v<sub>O</sub> tracks v<sub>I</sub>?',
+      params: { mode: 'both', vp: 0.30, vd: 0.70 },
+      controls: [
+        { key: 'mode', label: 'Display Mode', type: 'seg', options: [['both','Compare Both'],['super','Super-Diode Only'],['std','Standard Diode']] },
+        { key: 'vp', label: 'Input Signal Peak V_p', type: 'range', min: 0.10, max: 2.00, step: 0.05, unit: 'V' },
+        { key: 'vd', label: 'Diode Drop V_D', type: 'seg', options: [[0.7,'0.7 V (Si)'],[0.3,'0.3 V (Schottky)']] }
+      ],
+      presets: [
+        { label: 'Small Signal (0.30 V)', set: { mode:'both', vp:0.30, vd:0.70 } },
+        { label: 'Tiny Signal (0.15 V)', set: { mode:'both', vp:0.15, vd:0.70 } },
+        { label: 'Large Signal (1.50 V)', set: { mode:'both', vp:1.50, vd:0.70 } }
+      ],
+      rubric: {
+        keywords: [['zero','0','dead','below','off','never turns on'], ['feedback','op-amp','gain','v_a','0.7','boost','1.0','above'], ['threshold','track','millivolt','accurate']],
+        hint: 'At V_p = 0.30 V < 0.70 V, the standard diode stays completely OFF (v_O = 0 V!). In the super-diode, negative feedback forces v_O = v_I by driving the op-amp output v_A up to v_I + 0.70 V (reaching +1.00 V at the peak), dividing the effective threshold by (1 + A_OL).'
+      }
+    }
+  };
+
+  function getActState(id){
+    if(!saved[id]) saved[id] = { predict: '', explain: '', unlocked: false };
+    return saved[id];
+  }
+  function persist(){
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(saved)); } catch(_) {}
+  }
+  const timestamp = () => new Date().toISOString();
+  window.diodeLab = {
+    snapshot: () => JSON.parse(JSON.stringify(saved)),
+    restore(records){
+      saved = Object.fromEntries(Object.keys(ACTIVITIES).filter(id => records[id] && typeof records[id] === 'object').map(id => [id, records[id]]));
+      syncPoeUI(); persist();
+    }
+  };
+  function refreshProgress(){
+    for(const tab of document.querySelectorAll('.poe-tab')){
+      tab.classList.toggle('done', !!getActState(tab.dataset.act).completed);
+    }
+  }
+  function showRuns(st){
+    const list = document.getElementById('runList');
+    list.replaceChildren();
+    for(const run of st.runs || []){
+      const li = document.createElement('li'); li.textContent = run.summary; list.append(li);
+    }
+  }
+  function countWords(txt){
+    return (txt || '').trim().split(/\s+/).filter(Boolean).length;
+  }
+
+  /* ---------- Physics Engines ---------- */
+  function computeMetrics(id){
+    const p = ACTIVITIES[id].params;
+    if(id === 'rectifier'){
+      const f = 60;
+      const vspk = Math.SQRT2 * p.vrms;
+      const drops = p.topo === 'bridge' ? 2 : 1;
+      const vopk = Math.max(0, vspk - drops * p.vd);
+      const mult = p.topo === 'bridge' ? 2 : 1;
+      const C = p.cap * 1e-6;
+      // Start at a source peak and discard a full cycle before measuring.
+      const steps = 720, dt = 1 / (steps * f), decay = Math.exp(-dt / (p.rl * C));
+      const voArr = [], idArr = [];
+      let vc = vopk;
+      for(let k = steps / 4 + 1; k <= 3 * steps; k++){
+        const vs = vspk * Math.sin(2 * Math.PI * k / steps);
+        const rect = (mult === 2 ? Math.abs(vs) : vs) - drops * p.vd;
+        const next = Math.max(rect, vc * decay);
+        const current = rect >= vc * decay ? Math.max(0, C * (next - vc) / dt + next / p.rl) : 0;
+        vc = next;
+        if(k >= steps){ voArr.push(vc); idArr.push(current * 1000); }
+      }
+      const samples = voArr.length - 1;
+      const voavg = voArr.slice(0,samples).reduce((sum,v)=>sum+v,0) / samples;
+      const vr = Math.max(...voArr) - Math.min(...voArr);
+      const idpk = Math.max(...idArr);
+      const thetaDeg = idArr.slice(0,samples).filter(i=>i>0).length * 360 / (samples * mult);
+      const piv = (mult === 2 ? vspk : 2 * vspk) - p.vd;
+      return {vspk,vopk,vr,voavg,ilavg:voavg/p.rl*1000,piv,thetaDeg,idpk,voArr,idArr};
+    }
+    if(id === 'limiter'){
+      const lplus = p.vb1 + p.vd;
+      const lminus = p.vb2 - p.vd;
+      const vomax = Math.min(p.vp, lplus);
+      const vomin = Math.max(-p.vp, lminus);
+      const id1pk = Math.max(0, (p.vp - lplus) / p.r); // mA since r is kOhm
+      const id2pk = Math.max(0, (lminus - (-p.vp)) / p.r);
+      return { lplus, lminus, vomax, vomin, id1pk, id2pk };
+    }
+    if(id === 'zener'){
+      const ilA = p.il / 1000;
+      // Check if Zener is ON (V_thev > V_Z0)
+      const vNoZener = p.vs - ilA * p.r;
+      let izA = 0, vo = 0, status = 'REGULATING';
+      if(vNoZener <= p.vz0){
+        izA = 0;
+        vo = Math.max(0, vNoZener);
+        status = 'DROPOUT (OFF)';
+      } else {
+        izA = (p.vs - p.vz0 - ilA * p.r) / (p.r + p.rz);
+        vo = p.vz0 + izA * p.rz;
+        if(izA * 1000 < 5.0) status = 'LOW I_Z (< 5 mA)';
+      }
+      const isA = izA + ilA;
+      const pzMw = vo * izA * 1000;
+      if(pzMw > 500) status = 'OVERPOWER (> 500 mW)';
+      return { vo, isMa: isA * 1000, izMa: izA * 1000, pzMw, status };
+    }
+    if(id === 'superdiode'){
+      const stdPk = Math.max(0, p.vp - p.vd);
+      const supPk = p.vp;
+      const vaPk = p.vp + p.vd;
+      const vthEff = (p.vd / 1e5) * 1e6; // uV
+      return { vp: p.vp, stdPk, supPk, vaPk, vthEff };
+    }
+    return {};
+  }
+
+  /* ---------- Schematic & Scope Renderers ---------- */
+  const schCanvas = document.getElementById('schematicCanvas');
+  const schCtx = schCanvas.getContext('2d');
+  const scCanvas = document.getElementById('scopeCanvas');
+  const scCtx = scCanvas.getContext('2d');
+
+  function drawDiode(ctx, x, y, dir, color, label){
+    ctx.save();
+    ctx.translate(x, y);
+    if(dir === 'down') ctx.rotate(Math.PI/2);
+    else if(dir === 'up') ctx.rotate(-Math.PI/2);
+    else if(dir === 'left') ctx.rotate(Math.PI);
+    ctx.fillStyle = color + '33';
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-9, -9); ctx.lineTo(-9, 9); ctx.lineTo(9, 0); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(9, -9); ctx.lineTo(9, 9); ctx.stroke();
+    ctx.restore();
+    if(label){
+      ctx.fillStyle = '#172b3c'; ctx.font = '700 11px system-ui';
+      ctx.fillText(label, x + (dir==='down'||dir==='up' ? 14 : -8), y + (dir==='down'||dir==='up' ? 4 : -14));
+    }
+  }
+
+  function drawResistor(ctx, x, y, w, h, label){
+    const horiz = w >= h;
+    ctx.strokeStyle = '#08795c'; ctx.lineWidth = 2.1; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    if(horiz){
+      const len = Math.min(w, 64), x0 = x - len/2, step = len / 7;
+      ctx.moveTo(x - w/2, y); ctx.lineTo(x0, y);
+      for(let k=1; k<=6; k++) ctx.lineTo(x0 + (k - 0.5)*step, y + (k%2 ? -7 : 7));
+      ctx.lineTo(x0 + len, y); ctx.lineTo(x + w/2, y);
+      ctx.stroke();
+      ctx.fillStyle = '#172b3c'; ctx.font = '700 11px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText(label, x, y - 12);
+    } else {
+      const len = Math.min(h, 54), y0 = y - len/2, step = len / 7;
+      ctx.moveTo(x, y - h/2); ctx.lineTo(x, y0);
+      for(let k=1; k<=6; k++) ctx.lineTo(x + (k%2 ? -7 : 7), y0 + (k - 0.5)*step);
+      ctx.lineTo(x, y0 + len); ctx.lineTo(x, y + h/2);
+      ctx.stroke();
+      ctx.fillStyle = '#172b3c'; ctx.font = '700 11px system-ui'; ctx.textAlign = 'left';
+      ctx.fillText(label, x + 12, y + 4);
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawGround(ctx, x, y){
+    ctx.strokeStyle = '#172b3c'; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(x-12, y); ctx.lineTo(x+12, y);
+    ctx.moveTo(x-7, y+5); ctx.lineTo(x+7, y+5);
+    ctx.moveTo(x-3, y+10); ctx.lineTo(x+3, y+10);
+    ctx.stroke();
+  }
+
+  function renderSchematic(){
+    const W = schCanvas.width, H = schCanvas.height;
+    schCtx.clearRect(0, 0, W, H);
+    const p = ACTIVITIES[activeId].params;
+    const m = computeMetrics(activeId);
+    schCtx.strokeStyle = '#172b3c'; schCtx.lineWidth = 2; schCtx.lineCap = 'round';
+
+    if(activeId === 'rectifier'){
+      // AC source box
+      schCtx.fillStyle = '#eef6fb'; schCtx.strokeStyle = '#0284c7'; schCtx.lineWidth = 1.8;
+      schCtx.beginPath(); schCtx.roundRect(28, 52, 118, 72, 10); schCtx.fill(); schCtx.stroke();
+      schCtx.fillStyle = '#0284c7'; schCtx.font = '700 13px system-ui'; schCtx.textAlign = 'center';
+      schCtx.fillText(p.vrms.toFixed(0) + ' V rms', 87, 82);
+      schCtx.font = '600 11px system-ui'; schCtx.fillStyle = '#566a7a';
+      schCtx.fillText('60 Hz AC (V_pk=' + m.vspk.toFixed(1) + 'V)', 87, 102);
+      schCtx.textAlign = 'left';
+
+      // Wires to rectifier block
+      schCtx.strokeStyle = '#172b3c'; schCtx.lineWidth = 2;
+      schCtx.beginPath(); schCtx.moveTo(146, 70); schCtx.lineTo(220, 70); schCtx.moveTo(146, 106); schCtx.lineTo(220, 106); schCtx.stroke();
+
+      if(p.topo === 'bridge'){
+        schCtx.strokeStyle = '#172b3c'; schCtx.lineWidth = 2;
+        schCtx.beginPath();
+        schCtx.moveTo(280, 26); schCtx.lineTo(340, 88); schCtx.lineTo(280, 150); schCtx.lineTo(220, 88); schCtx.closePath();
+        schCtx.stroke();
+        // 4 real angled bridge diodes
+        [[250,57,-Math.PI/4],[310,57,Math.PI/4],[250,119,Math.PI/4],[310,119,-Math.PI/4]].forEach(([dx,dy,ang]) => {
+          schCtx.save(); schCtx.translate(dx, dy); schCtx.rotate(ang);
+          schCtx.fillStyle = '#08795c33'; schCtx.strokeStyle = '#08795c'; schCtx.lineWidth = 1.8;
+          schCtx.beginPath(); schCtx.moveTo(-7,-7); schCtx.lineTo(-7,7); schCtx.lineTo(7,0); schCtx.closePath();
+          schCtx.fill(); schCtx.stroke();
+          schCtx.beginPath(); schCtx.moveTo(7,-7); schCtx.lineTo(7,7); schCtx.stroke();
+          schCtx.restore();
+        });
+        schCtx.strokeStyle = '#172b3c';
+        schCtx.beginPath();
+        schCtx.moveTo(280, 26); schCtx.lineTo(280, 16); schCtx.lineTo(610, 16);
+        schCtx.moveTo(280, 150); schCtx.lineTo(280, 164); schCtx.lineTo(610, 164);
+        schCtx.stroke();
+      } else {
+        schCtx.beginPath(); schCtx.moveTo(220, 70); schCtx.lineTo(260, 70); schCtx.moveTo(290, 70); schCtx.lineTo(360, 70); schCtx.lineTo(360, 16); schCtx.lineTo(610, 16);
+        schCtx.moveTo(220, 106); schCtx.lineTo(280, 106); schCtx.lineTo(280, 164); schCtx.lineTo(610, 164); schCtx.stroke();
+        drawDiode(schCtx, 275, 70, 'right', '#08795c', 'D₁ (Half-Wave)');
+      }
+
+      // Filter Capacitor C
+      schCtx.strokeStyle = '#172b3c'; schCtx.lineWidth = 2;
+      schCtx.beginPath(); schCtx.moveTo(455, 16); schCtx.lineTo(455, 80); schCtx.moveTo(455, 96); schCtx.lineTo(455, 164); schCtx.stroke();
+      schCtx.strokeStyle = '#08795c'; schCtx.lineWidth = 3.2;
+      schCtx.beginPath(); schCtx.moveTo(432, 80); schCtx.lineTo(478, 80); schCtx.moveTo(432, 96); schCtx.lineTo(478, 96); schCtx.stroke();
+      schCtx.fillStyle = '#172b3c'; schCtx.font = '700 12px system-ui';
+      schCtx.fillText('C = ' + p.cap + ' μF', 486, 92);
+
+      // Load RL
+      schCtx.strokeStyle = '#172b3c'; schCtx.lineWidth = 2;
+      schCtx.beginPath(); schCtx.moveTo(610, 16); schCtx.lineTo(610, 56); schCtx.moveTo(610, 124); schCtx.lineTo(610, 164); schCtx.stroke();
+      drawResistor(schCtx, 610, 90, 28, 68, 'R_L=' + p.rl + 'Ω');
+      schCtx.fillStyle = '#08795c'; schCtx.font = '700 12px monospace';
+      schCtx.fillText('V_O,pk = ' + m.vopk.toFixed(2) + ' V', 486, 36);
+      schCtx.fillText('V_r = ' + m.vr.toFixed(2) + ' Vpp', 486, 152);
+    } else if(activeId === 'limiter'){
+      schCtx.fillStyle = '#0284c7'; schCtx.font = '700 13px system-ui';
+      schCtx.fillText('v_I = ' + p.vp.toFixed(1) + ' sin(ωt) V', 24, 52);
+      schCtx.strokeStyle = '#172b3c'; schCtx.lineWidth = 2;
+      schCtx.beginPath(); schCtx.moveTo(148, 48); schCtx.lineTo(190, 48); schCtx.moveTo(270, 48); schCtx.lineTo(600, 48); schCtx.stroke();
+      drawResistor(schCtx, 230, 48, 80, 26, 'R=' + p.r.toFixed(1) + 'kΩ');
+      schCtx.fillStyle = '#08795c'; schCtx.font = '700 13px system-ui';
+      schCtx.fillText('v_O', 610, 52);
+
+      // Branch 1 (D1 down + VB1)
+      schCtx.beginPath(); schCtx.moveTo(360, 48); schCtx.lineTo(360, 74); schCtx.moveTo(360, 94); schCtx.lineTo(360, 114); schCtx.moveTo(360, 146); schCtx.lineTo(360, 164); schCtx.stroke();
+      drawDiode(schCtx, 360, 84, 'down', m.id1pk > 0 ? '#08795c' : '#64748b', 'D₁');
+      schCtx.beginPath(); schCtx.arc(360, 130, 16, 0, Math.PI*2); schCtx.fillStyle='#fff'; schCtx.fill(); schCtx.strokeStyle='#172b3c'; schCtx.stroke();
+      schCtx.fillStyle='#172b3c'; schCtx.font='700 10.5px monospace'; schCtx.textAlign='center'; schCtx.fillText('+'+p.vb1.toFixed(1)+'V', 360, 134); schCtx.textAlign='left';
+      drawGround(schCtx, 360, 164);
+
+      // Branch 2 (D2 up + VB2)
+      schCtx.beginPath(); schCtx.moveTo(500, 48); schCtx.lineTo(500, 74); schCtx.moveTo(500, 94); schCtx.lineTo(500, 114); schCtx.moveTo(500, 146); schCtx.lineTo(500, 164); schCtx.stroke();
+      drawDiode(schCtx, 500, 84, 'up', m.id2pk > 0 ? '#be123c' : '#64748b', 'D₂');
+      schCtx.beginPath(); schCtx.arc(500, 130, 16, 0, Math.PI*2); schCtx.fillStyle='#fff'; schCtx.fill(); schCtx.strokeStyle='#172b3c'; schCtx.stroke();
+      schCtx.fillStyle='#172b3c'; schCtx.font='700 10.5px monospace'; schCtx.textAlign='center'; schCtx.fillText(p.vb2.toFixed(1)+'V', 500, 134); schCtx.textAlign='left';
+      drawGround(schCtx, 500, 164);
+
+      schCtx.fillStyle = '#08795c'; schCtx.font = '700 11.5px monospace';
+      schCtx.fillText('L+ = +' + m.lplus.toFixed(2) + ' V', 575, 86);
+      schCtx.fillStyle = '#be123c';
+      schCtx.fillText('L- = ' + m.lminus.toFixed(2) + ' V', 575, 108);
+    } else if(activeId === 'zener'){
+      schCtx.fillStyle = '#0284c7'; schCtx.font = '700 13px system-ui';
+      schCtx.fillText('V_S = ' + p.vs.toFixed(1) + ' V', 34, 52);
+      schCtx.strokeStyle = '#172b3c'; schCtx.lineWidth = 2;
+      schCtx.beginPath(); schCtx.moveTo(120, 48); schCtx.lineTo(185, 48); schCtx.moveTo(275, 48); schCtx.lineTo(560, 48); schCtx.stroke();
+      drawResistor(schCtx, 230, 48, 90, 26, 'R = ' + p.r + ' Ω');
+      schCtx.fillStyle = '#08795c'; schCtx.font = '700 12px monospace';
+      schCtx.fillText('I_S = ' + m.isMa.toFixed(1) + ' mA →', 288, 36);
+
+      // Zener shunt branch
+      schCtx.strokeStyle = '#172b3c';
+      schCtx.beginPath(); schCtx.moveTo(410, 48); schCtx.lineTo(410, 82); schCtx.moveTo(410, 106); schCtx.lineTo(410, 158); schCtx.stroke();
+      const zCol = m.pzMw > 500 ? '#be123c' : (m.izMa < 5 ? '#b45309' : '#08795c');
+      drawDiode(schCtx, 410, 94, 'up', zCol, '');
+      // Zener bent wings
+      schCtx.strokeStyle = zCol; schCtx.lineWidth = 2;
+      schCtx.beginPath(); schCtx.moveTo(401, 85); schCtx.lineTo(397, 81); schCtx.moveTo(419, 85); schCtx.lineTo(423, 89); schCtx.stroke();
+      drawGround(schCtx, 410, 158);
+      schCtx.fillStyle = zCol; schCtx.font = '700 11.5px monospace';
+      schCtx.fillText('Zener V_Z0=5.1V', 428, 90);
+      schCtx.fillText('I_Z = ' + m.izMa.toFixed(1) + ' mA', 428, 106);
+      schCtx.fillText('P_Z = ' + m.pzMw.toFixed(0) + ' mW', 428, 122);
+
+      // Load current sink
+      schCtx.strokeStyle = '#172b3c';
+      schCtx.beginPath(); schCtx.moveTo(560, 48); schCtx.lineTo(560, 82); schCtx.moveTo(560, 122); schCtx.lineTo(560, 158); schCtx.stroke();
+      schCtx.fillStyle = '#f8fafc'; schCtx.strokeStyle = '#172b3c'; schCtx.lineWidth = 1.8;
+      schCtx.beginPath(); schCtx.roundRect(530, 82, 60, 40, 6); schCtx.fill(); schCtx.stroke();
+      schCtx.fillStyle = '#172b3c'; schCtx.font = '700 11px monospace'; schCtx.textAlign='center';
+      schCtx.fillText('Load', 560, 98); schCtx.fillText(p.il + ' mA', 560, 114); schCtx.textAlign='left';
+      drawGround(schCtx, 560, 158);
+      schCtx.fillStyle = '#08795c'; schCtx.font = '700 13px monospace';
+      schCtx.fillText('V_O = ' + m.vo.toFixed(2) + ' V', 602, 52);
+    } else if(activeId === 'superdiode'){
+      // Op-amp triangle
+      schCtx.fillStyle = '#eef6fb'; schCtx.strokeStyle = '#0284c7'; schCtx.lineWidth = 2;
+      schCtx.beginPath(); schCtx.moveTo(220, 42); schCtx.lineTo(220, 122); schCtx.lineTo(300, 82); schCtx.closePath(); schCtx.fill(); schCtx.stroke();
+      schCtx.fillStyle = '#0284c7'; schCtx.font = '700 13px system-ui';
+      schCtx.fillText('+', 228, 66); schCtx.fillText('−', 228, 108);
+      schCtx.font = '700 11px system-ui'; schCtx.fillText('A_OL=10⁵', 236, 86);
+
+      // Input vI
+      schCtx.strokeStyle = '#172b3c'; schCtx.lineWidth = 2;
+      schCtx.beginPath(); schCtx.moveTo(110, 62); schCtx.lineTo(220, 62); schCtx.stroke();
+      schCtx.fillStyle = '#0284c7'; schCtx.font = '700 12.5px monospace';
+      schCtx.fillText('v_I (' + p.vp.toFixed(2) + 'V pk)', 18, 66);
+
+      // Output of op-amp -> Diode -> vO
+      schCtx.beginPath(); schCtx.moveTo(300, 82); schCtx.lineTo(360, 82); schCtx.moveTo(390, 82); schCtx.lineTo(540, 82); schCtx.stroke();
+      drawDiode(schCtx, 375, 82, 'right', '#08795c', 'D (inside loop)');
+      schCtx.fillStyle = '#b45309'; schCtx.font = '700 11.5px monospace';
+      schCtx.fillText('v_A,pk = ' + m.vaPk.toFixed(2) + ' V', 292, 50);
+
+      // Feedback loop from vO to inverting input
+      schCtx.strokeStyle = '#08795c'; schCtx.lineWidth = 2;
+      schCtx.beginPath(); schCtx.moveTo(470, 82); schCtx.lineTo(470, 146); schCtx.lineTo(186, 146); schCtx.lineTo(186, 104); schCtx.lineTo(220, 104); schCtx.stroke();
+      schCtx.fillStyle = '#08795c'; schCtx.font = '700 11px system-ui';
+      schCtx.fillText('Negative Feedback: forces v_O = v_I (v_A jumps +0.7 V!)', 200, 165);
+
+      // Load R
+      schCtx.strokeStyle = '#172b3c';
+      schCtx.beginPath(); schCtx.moveTo(540, 82); schCtx.lineTo(540, 100); schCtx.moveTo(540, 144); schCtx.lineTo(540, 158); schCtx.stroke();
+      drawResistor(schCtx, 540, 122, 24, 44, 'R_L');
+      drawGround(schCtx, 540, 158);
+      schCtx.fillStyle = '#08795c'; schCtx.font = '700 12.5px monospace';
+      schCtx.fillText('v_O,pk = ' + m.supPk.toFixed(2) + ' V', 560, 86);
+    }
+  }
+
+  function renderScope(){
+    const W = scCanvas.width, H = scCanvas.height;
+    scCtx.clearRect(0, 0, W, H);
+    const p = ACTIVITIES[activeId].params;
+    const m = computeMetrics(activeId);
+    const leg = document.getElementById('scopeLegend');
+
+    // Light grid
+    scCtx.strokeStyle = '#e5eef2'; scCtx.lineWidth = 1;
+    for(let x=50; x<W-20; x+=55){ scCtx.beginPath(); scCtx.moveTo(x, 16); scCtx.lineTo(x, H-26); scCtx.stroke(); }
+    for(let y=24; y<H-26; y+=34){ scCtx.beginPath(); scCtx.moveTo(48, y); scCtx.lineTo(W-16, y); scCtx.stroke(); }
+
+    if(activeId === 'rectifier'){
+      const x0 = 54, x1 = W - 20, yMid = H * 0.56;
+      const yScale = (H * 0.42) / Math.max(10, m.vspk * 1.15);
+      // Zero axis
+      scCtx.strokeStyle = '#94a3b8'; scCtx.lineWidth = 1.2;
+      scCtx.beginPath(); scCtx.moveTo(x0, yMid); scCtx.lineTo(x1, yMid); scCtx.stroke();
+      scCtx.fillStyle = '#566a7a'; scCtx.font = '600 11px monospace';
+      scCtx.fillText('0 V', 18, yMid + 4);
+      scCtx.fillText('Time (2 cycles @ 60 Hz)', W/2 - 65, H - 8);
+
+      const N = 360;
+      // 1. Source v_s(t) dashed blue
+      scCtx.strokeStyle = '#0284c7'; scCtx.lineWidth = 1.5; scCtx.setLineDash([5, 4]);
+      scCtx.beginPath();
+      for(let i=0; i<=N; i++){
+        const t = i / N * 2; // 2 cycles
+        const vs = m.vspk * Math.sin(2 * Math.PI * t);
+        const x = x0 + (i/N)*(x1-x0), y = yMid - vs * yScale;
+        if(i===0) scCtx.moveTo(x, y); else scCtx.lineTo(x, y);
+      }
+      scCtx.stroke(); scCtx.setLineDash([]);
+
+      const {voArr,idArr} = m;
+      const maxI = Math.max(1000, Math.ceil(m.idpk / 1000) * 1000);
+      scCtx.fillStyle = '#945600';
+      scCtx.fillText(maxI + ' mA', x0 + 4, yMid - H * 0.34 - 3);
+      scCtx.fillStyle = 'rgba(217, 119, 6, 0.28)'; scCtx.strokeStyle = '#d97706'; scCtx.lineWidth = 1.6;
+      scCtx.beginPath(); scCtx.moveTo(x0, yMid);
+      for(let i=0; i<idArr.length; i++){
+        const x = x0 + (i/(idArr.length-1))*(x1-x0);
+        const y = yMid - (idArr[i] / maxI) * (H * 0.34);
+        scCtx.lineTo(x, y);
+      }
+      scCtx.lineTo(x1, yMid); scCtx.closePath(); scCtx.fill(); scCtx.stroke();
+
+      // Filtered output v_O(t) solid emerald
+      scCtx.strokeStyle = '#08795c'; scCtx.lineWidth = 2.6;
+      scCtx.beginPath();
+      for(let i=0; i<voArr.length; i++){
+        const x = x0 + (i/(voArr.length-1))*(x1-x0);
+        const y = yMid - voArr[i] * yScale;
+        if(i===0) scCtx.moveTo(x, y); else scCtx.lineTo(x, y);
+      }
+      scCtx.stroke();
+
+      leg.innerHTML = '<span><i class="leg-dot" style="background:#0284c7"></i>AC Secondary v_s(t)</span>'
+        + '<span><i class="leg-dot" style="background:#08795c"></i>Filtered Output v_O(t)</span>'
+        + '<span><i class="leg-dot" style="background:#d97706"></i>Diode Surge Current Pulses i_D(t) (mA)</span>';
+    } else if(activeId === 'limiter'){
+      // Left half: time waveform; Right half: vO vs vI transfer curve
+      const midX = W * 0.56;
+      const yMid = H * 0.50;
+      const maxV = Math.max(6, p.vp * 1.15);
+      const yScale = (H * 0.40) / maxV;
+
+      // Time axis
+      scCtx.strokeStyle = '#94a3b8'; scCtx.lineWidth = 1.2;
+      scCtx.beginPath(); scCtx.moveTo(42, yMid); scCtx.lineTo(midX - 24, yMid); scCtx.stroke();
+      scCtx.fillStyle = '#566a7a'; scCtx.font = '700 11px system-ui';
+      scCtx.fillText('Time Waveform v_I vs. v_O', 46, 18);
+      scCtx.fillText('Transfer Curve (v_O vs. v_I)', midX + 24, 18);
+
+      // vI dashed blue
+      scCtx.strokeStyle = '#0284c7'; scCtx.lineWidth = 1.5; scCtx.setLineDash([4,4]);
+      scCtx.beginPath();
+      for(let i=0; i<=180; i++){
+        const vi = p.vp * Math.sin(2 * Math.PI * (i/90));
+        const x = 42 + (i/180)*(midX - 66);
+        const y = yMid - vi * yScale;
+        if(i===0) scCtx.moveTo(x,y); else scCtx.lineTo(x,y);
+      }
+      scCtx.stroke(); scCtx.setLineDash([]);
+
+      // vO solid emerald
+      scCtx.strokeStyle = '#08795c'; scCtx.lineWidth = 2.6;
+      scCtx.beginPath();
+      for(let i=0; i<=180; i++){
+        const vi = p.vp * Math.sin(2 * Math.PI * (i/90));
+        const vo = Math.max(m.lminus, Math.min(m.lplus, vi));
+        const x = 42 + (i/180)*(midX - 66);
+        const y = yMid - vo * yScale;
+        if(i===0) scCtx.moveTo(x,y); else scCtx.lineTo(x,y);
+      }
+      scCtx.stroke();
+
+      // Right half: vO vs vI transfer curve
+      const cx = midX + (W - midX)/2, cy = yMid;
+      const tScale = Math.min((W - midX - 50)/2, H * 0.38) / maxV;
+      scCtx.strokeStyle = '#94a3b8'; scCtx.lineWidth = 1.2;
+      scCtx.beginPath();
+      scCtx.moveTo(midX + 18, cy); scCtx.lineTo(W - 18, cy);
+      scCtx.moveTo(cx, 26); scCtx.lineTo(cx, H - 24);
+      scCtx.stroke();
+      scCtx.strokeStyle = '#08795c'; scCtx.lineWidth = 2.8;
+      scCtx.beginPath();
+      for(let k=-100; k<=100; k++){
+        const vi = (k/100) * maxV;
+        const vo = Math.max(m.lminus, Math.min(m.lplus, vi));
+        const x = cx + vi * tScale, y = cy - vo * tScale;
+        if(k===-100) scCtx.moveTo(x,y); else scCtx.lineTo(x,y);
+      }
+      scCtx.stroke();
+      // Breakpoint dots
+      [[m.lplus, m.lplus, '#08795c'], [m.lminus, m.lminus, '#be123c']].forEach(([vx, vy, col]) => {
+        scCtx.fillStyle = col;
+        scCtx.beginPath(); scCtx.arc(cx + vx*tScale, cy - vy*tScale, 4.5, 0, Math.PI*2); scCtx.fill();
+      });
+
+      leg.innerHTML = '<span><i class="leg-dot" style="background:#0284c7"></i>Input v_I(t)</span>'
+        + '<span><i class="leg-dot" style="background:#08795c"></i>Clipped Output v_O(t) &amp; Transfer Curve</span>'
+        + '<span>Breakpoints: L+ = +' + m.lplus.toFixed(2) + ' V, L− = ' + m.lminus.toFixed(2) + ' V</span>';
+    } else if(activeId === 'zener'){
+      // Bar gauges for I_Z (knee 5 mA) and P_Z (limit 500 mW) + V_O stability
+      scCtx.fillStyle = '#172b3c'; scCtx.font = '700 12.5px system-ui';
+      scCtx.fillText('Live Zener Operating Margins (Regulation Knee & Thermal Rating)', 24, 26);
+
+      function drawBar(y, label, val, maxVal, unit, safeMin, safeMax){
+        scCtx.fillStyle = '#172b3c'; scCtx.font = '700 12px system-ui';
+        scCtx.fillText(label, 24, y);
+        const bx = 24, bw = W - 48, bh = 26;
+        scCtx.fillStyle = '#edf3f5'; scCtx.strokeStyle = '#cbd5e1'; scCtx.lineWidth = 1.2;
+        scCtx.beginPath(); scCtx.roundRect(bx, y + 8, bw, bh, 7); scCtx.fill(); scCtx.stroke();
+        const frac = Math.max(0, Math.min(1, val / maxVal));
+        const bad = (safeMin !== null && val < safeMin) || (safeMax !== null && val > safeMax);
+        scCtx.fillStyle = bad ? '#be123c' : '#08795c';
+        scCtx.beginPath(); scCtx.roundRect(bx, y + 8, Math.max(4, bw * frac), bh, 7); scCtx.fill();
+        if(safeMin !== null){
+          const mx = bx + (safeMin / maxVal) * bw;
+          scCtx.strokeStyle = '#b45309'; scCtx.lineWidth = 2; scCtx.setLineDash([3,3]);
+          scCtx.beginPath(); scCtx.moveTo(mx, y + 4); scCtx.lineTo(mx, y + bh + 12); scCtx.stroke(); scCtx.setLineDash([]);
+        }
+        if(safeMax !== null){
+          const mx = bx + (safeMax / maxVal) * bw;
+          scCtx.strokeStyle = '#be123c'; scCtx.lineWidth = 2; scCtx.setLineDash([3,3]);
+          scCtx.beginPath(); scCtx.moveTo(mx, y + 4); scCtx.lineTo(mx, y + bh + 12); scCtx.stroke(); scCtx.setLineDash([]);
+        }
+        scCtx.fillStyle = '#172b3c'; scCtx.font = '700 12px monospace'; scCtx.textAlign = 'right';
+        scCtx.fillText(val.toFixed(1) + ' ' + unit, W - 26, y); scCtx.textAlign = 'left';
+      }
+
+      drawBar(58, 'Zener Current I_Z (Min knee = 5.0 mA)', m.izMa, 90, 'mA', 5.0, null);
+      drawBar(128, 'Zener Power Dissipation P_Z (Max rating = 500 mW)', m.pzMw, 650, 'mW', null, 500);
+      drawBar(196, 'Regulated Output Voltage V_O (Target ≈ 5.1–5.7 V)', m.vo, 8.0, 'V', 5.0, 6.0);
+
+      leg.innerHTML = '<span>Status: <strong>' + m.status + '</strong></span>'
+        + '<span>I_S = I_Z + I_L = ' + m.isMa.toFixed(1) + ' mA</span>';
+    } else if(activeId === 'superdiode'){
+      const x0 = 54, x1 = W - 20, yMid = H * 0.56;
+      const maxV = Math.max(1.2, m.vaPk * 1.15);
+      const yScale = (H * 0.42) / maxV;
+      scCtx.strokeStyle = '#94a3b8'; scCtx.lineWidth = 1.2;
+      scCtx.beginPath(); scCtx.moveTo(x0, yMid); scCtx.lineTo(x1, yMid); scCtx.stroke();
+      scCtx.fillStyle = '#566a7a'; scCtx.font = '600 11px monospace';
+      scCtx.fillText('0 V', 18, yMid + 4);
+
+      const N = 240;
+      // Input vI dashed blue
+      scCtx.strokeStyle = '#0284c7'; scCtx.lineWidth = 1.6; scCtx.setLineDash([4,4]);
+      scCtx.beginPath();
+      for(let i=0; i<=N; i++){
+        const vi = p.vp * Math.sin(2 * Math.PI * (i/120));
+        const x = x0 + (i/N)*(x1-x0), y = yMid - vi * yScale;
+        if(i===0) scCtx.moveTo(x,y); else scCtx.lineTo(x,y);
+      }
+      scCtx.stroke(); scCtx.setLineDash([]);
+
+      // Standard diode output (crimson)
+      if(p.mode === 'both' || p.mode === 'std'){
+        scCtx.strokeStyle = '#be123c'; scCtx.lineWidth = 2.4;
+        scCtx.beginPath();
+        for(let i=0; i<=N; i++){
+          const vi = p.vp * Math.sin(2 * Math.PI * (i/120));
+          const vo = Math.max(0, vi - p.vd);
+          const x = x0 + (i/N)*(x1-x0), y = yMid - vo * yScale;
+          if(i===0) scCtx.moveTo(x,y); else scCtx.lineTo(x,y);
+        }
+        scCtx.stroke();
+      }
+
+      // Super-diode output (emerald) + op-amp node vA (amber dotted)
+      if(p.mode === 'both' || p.mode === 'super'){
+        scCtx.strokeStyle = '#d97706'; scCtx.lineWidth = 1.6; scCtx.setLineDash([2,3]);
+        scCtx.beginPath();
+        for(let i=0; i<=N; i++){
+          const vi = p.vp * Math.sin(2 * Math.PI * (i/120));
+          const va = vi > 0 ? (vi + p.vd) : -0.4;
+          const x = x0 + (i/N)*(x1-x0), y = yMid - va * yScale;
+          if(i===0) scCtx.moveTo(x,y); else scCtx.lineTo(x,y);
+        }
+        scCtx.stroke(); scCtx.setLineDash([]);
+
+        scCtx.strokeStyle = '#08795c'; scCtx.lineWidth = 2.8;
+        scCtx.beginPath();
+        for(let i=0; i<=N; i++){
+          const vi = p.vp * Math.sin(2 * Math.PI * (i/120));
+          const vo = Math.max(0, vi);
+          const x = x0 + (i/N)*(x1-x0), y = yMid - vo * yScale;
+          if(i===0) scCtx.moveTo(x,y); else scCtx.lineTo(x,y);
+        }
+        scCtx.stroke();
+      }
+
+      leg.innerHTML = '<span><i class="leg-dot" style="background:#0284c7"></i>Input v_I(t)</span>'
+        + '<span><i class="leg-dot" style="background:#08795c"></i>Super-Diode v_O(t)</span>'
+        + '<span><i class="leg-dot" style="background:#be123c"></i>Standard Si Diode v_O(t)</span>'
+        + '<span><i class="leg-dot" style="background:#d97706"></i>Op-Amp Node v_A(t)</span>';
+    }
+  }
+
+  function renderTelemetry(){
+    const m = computeMetrics(activeId);
+    const host = document.getElementById('telemetryHost');
+    const badge = document.getElementById('regimeBadge');
+    let cards = [];
+    if(activeId === 'rectifier'){
+      const p = ACTIVITIES.rectifier.params;
+      badge.textContent = (p.topo==='bridge'?'Bridge · 120 Hz':'Half-Wave · 60 Hz') + ' · C=' + p.cap + ' μF';
+      badge.className = 'pill';
+      cards = [
+        ['Secondary Peak V_s,pk', m.vspk.toFixed(2) + ' V', ''],
+        ['Rectified Peak V_O,pk', m.vopk.toFixed(2) + ' V', 'ok'],
+        ['Peak-to-Peak Ripple V_r', m.vr.toFixed(2) + ' Vpp', m.vr > 1.5 ? 'warn' : 'ok'],
+        ['Average DC V_O,avg', m.voavg.toFixed(2) + ' V', 'ok'],
+        ['Conduction Angle θ', m.thetaDeg.toFixed(1) + '°', ''],
+        ['Peak Surge I_D,pk / PIV', m.idpk.toFixed(0) + ' mA · ' + m.piv.toFixed(1) + ' V', m.idpk > 600 ? 'warn' : '']
+      ];
+    } else if(activeId === 'limiter'){
+      badge.textContent = (m.id1pk>0 || m.id2pk>0) ? 'Clipping Active' : 'Linear Region (Slope = +1)';
+      badge.className = 'pill' + ((m.id1pk>0 || m.id2pk>0) ? ' warn' : '');
+      cards = [
+        ['Upper Threshold L_+', '+' + m.lplus.toFixed(2) + ' V', 'ok'],
+        ['Lower Threshold L_-', m.lminus.toFixed(2) + ' V', 'danger'],
+        ['Output Max v_O,max', '+' + m.vomax.toFixed(2) + ' V', ''],
+        ['Output Min v_O,min', m.vomin.toFixed(2) + ' V', ''],
+        ['Peak D1 Current I_D1,pk', m.id1pk.toFixed(2) + ' mA', m.id1pk>0?'ok':''],
+        ['Peak D2 Current I_D2,pk', m.id2pk.toFixed(2) + ' mA', m.id2pk>0?'danger':'']
+      ];
+    } else if(activeId === 'zener'){
+      badge.textContent = m.status;
+      badge.className = 'pill ' + (m.pzMw>500 ? 'danger' : (m.izMa<5 ? 'warn' : ''));
+      cards = [
+        ['Output Voltage V_O', m.vo.toFixed(3) + ' V', 'ok'],
+        ['Supply Current I_S', m.isMa.toFixed(2) + ' mA', ''],
+        ['Zener Current I_Z', m.izMa.toFixed(2) + ' mA', m.izMa < 5 ? 'danger' : 'ok'],
+        ['Load Current I_L', ACTIVITIES.zener.params.il + ' mA', ''],
+        ['Zener Power P_Z', m.pzMw.toFixed(1) + ' mW', m.pzMw > 500 ? 'danger' : (m.pzMw > 350 ? 'warn' : 'ok')],
+        ['Thermal Margin (500 mW)', (500 - m.pzMw).toFixed(0) + ' mW', m.pzMw > 500 ? 'danger' : 'ok']
+      ];
+    } else if(activeId === 'superdiode'){
+      badge.textContent = m.stdPk === 0 ? 'Standard Diode DEAD (v_O = 0 V)' : 'Both Rectifying';
+      badge.className = 'pill' + (m.stdPk === 0 ? ' warn' : '');
+      cards = [
+        ['Input Peak V_I,pk', m.vp.toFixed(2) + ' V', ''],
+        ['Standard Diode V_O,pk', m.stdPk.toFixed(2) + ' V', m.stdPk === 0 ? 'danger' : 'warn'],
+        ['Super-Diode V_O,pk', m.supPk.toFixed(2) + ' V', 'ok'],
+        ['Op-Amp Output V_A,pk', '+' + m.vaPk.toFixed(2) + ' V', 'warn'],
+        ['Effective Threshold', m.vthEff.toFixed(1) + ' μV', 'ok'],
+        ['Gain Reduction Factor', '1 + A_OL = 10⁵', '']
+      ];
+    }
+    host.innerHTML = cards.map(([l,v,c]) =>
+      '<div class="telem-card"><div class="telem-lbl">' + l + '</div><div class="telem-num ' + c + '">' + v + '</div></div>'
+    ).join('');
+  }
+
+  function isLocked(){
+    return guidedMode && !getActState(activeId).unlocked;
+  }
+
+  function renderControls(){
+    const act = ACTIVITIES[activeId];
+    const locked = isLocked();
+    document.getElementById('lockBanner').classList.toggle('hidden', !locked);
+    const lockPill = document.getElementById('lockPill');
+    lockPill.textContent = locked ? '🔒 Submit Prediction in POE to Unlock' : (guidedMode ? '🔓 Sliders Unlocked (POE Active)' : '🧪 Free Sandbox Mode');
+    lockPill.className = 'pill' + (locked ? ' warn' : '');
+
+    const host = document.getElementById('controlsHost');
+    host.innerHTML = '';
+    act.controls.forEach(c => {
+      const box = document.createElement('div');
+      box.className = 'ctrl-box' + (locked ? ' disabled' : '');
+      const val = act.params[c.key];
+      if(c.type === 'range'){
+        box.innerHTML = '<div class="ctrl-top"><span>' + c.label + '</span><span class="ctrl-val">' + val + ' ' + c.unit + '</span></div>'
+          + '<input type="range" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + val + '">';
+        const inp = box.querySelector('input');
+        inp.disabled = locked;
+        inp.addEventListener('input', () => {
+          act.params[c.key] = parseFloat(inp.value);
+          box.querySelector('.ctrl-val').textContent = act.params[c.key] + ' ' + c.unit;
+          renderAllVisuals();
+        });
+      } else {
+        const btns = c.options.map(([ov, ol]) =>
+          '<button type="button" class="seg-btn' + (String(val) === String(ov) ? ' active' : '') + '" data-ov="' + ov + '">' + ol + '</button>'
+        ).join('');
+        box.innerHTML = '<div class="ctrl-top"><span>' + c.label + '</span></div><div class="seg-group">' + btns + '</div>';
+        box.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
+          const raw = b.dataset.ov;
+          act.params[c.key] = isNaN(Number(raw)) ? raw : Number(raw);
+          renderControls();
+          renderAllVisuals();
+        }));
+      }
+      if(locked) box.querySelectorAll('button').forEach(b=>b.disabled=true);
+      host.appendChild(box);
+    });
+
+    const ph = document.getElementById('presetsHost');
+    ph.innerHTML = '<span>Quick Test Corners:</span>';
+    act.presets.forEach(pr => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'preset-btn'; b.textContent = pr.label; b.disabled = locked;
+      b.addEventListener('click', () => {
+        Object.assign(act.params, pr.set);
+        renderControls();
+        renderAllVisuals();
+      });
+      ph.appendChild(b);
+    });
+  }
+
+  function renderAllVisuals(){
+    renderSchematic();
+    renderScope();
+    renderTelemetry();
+  }
+
+  function syncPoeUI(){
+    const act = ACTIVITIES[activeId];
+    const st = getActState(activeId);
+    document.getElementById('simTitle').textContent = act.title;
+    document.getElementById('poePromptBox').innerHTML = act.promptHtml;
+    document.querySelectorAll('.poe-tab').forEach(t => {
+      const id = t.dataset.act;
+      t.classList.toggle('active', id === activeId);
+      t.classList.toggle('done', !!getActState(id).completed);
+    });
+    const taPred = document.getElementById('input-predict');
+    const taExpl = document.getElementById('input-explain');
+    taPred.readOnly = !!st.unlocked;
+    const rich = taPred.nextElementSibling;
+    if(rich?.classList.contains('poe-canvas-wrap')) rich.inert = taPred.readOnly;
+    document.getElementById('btnUnlock').disabled = taPred.readOnly;
+    document.getElementById('btnInsertTelemetry').disabled = !st.unlocked;
+    showRuns(st);
+    taPred.value = st.predict || '';
+    taExpl.value = st.explain || '';
+    // Notify unified canvas editors if upgraded
+    [taPred, taExpl].forEach(ta => ta.dispatchEvent(new Event('poe-external-load')));
+    updateWordCount();
+    document.getElementById('coachBox').className = 'coach-box';
+    renderControls();
+    renderAllVisuals();
+  }
+
+  function updateWordCount(){
+    const txt = document.getElementById('input-predict').value;
+    const wc = countWords(txt);
+    const lbl = document.getElementById('wordCountLbl');
+    lbl.textContent = wc + ' / 12 words minimum to unlock sliders';
+    lbl.classList.toggle('ready', wc >= 12);
+    if(!getActState(activeId).unlocked) getActState(activeId).predict = txt;
+    persist();
+  }
+
+  document.getElementById('input-predict').addEventListener('input', updateWordCount);
+  document.getElementById('input-explain').addEventListener('input', e => {
+    Object.assign(getActState(activeId), {explain:e.target.value, completed:false}); refreshProgress();
+    persist();
+  });
+
+  document.getElementById('btnUnlock').addEventListener('click', () => {
+    const wc = countWords(document.getElementById('input-predict').value);
+    if(wc < 12){
+      const cb = document.getElementById('coachBox');
+      cb.className = 'coach-box warn show';
+      cb.innerHTML = '<strong>Commit your prediction first:</strong> Please write at least 12 words explaining what you expect to happen in the circuit before unlocking the sliders (' + wc + '/12 words).';
+      return;
+    }
+    if(getActState(activeId).unlocked) return;
+    Object.assign(getActState(activeId), {predict:document.getElementById('input-predict').value,unlocked:true,committedAt:timestamp()});
+    syncPoeUI();
+    persist();
+    document.getElementById('coachBox').className = 'coach-box show';
+    document.getElementById('coachBox').innerHTML = '<strong>Sliders unlocked!</strong> Now test the quick corner presets or drag the sliders on the left, observe the waveforms &amp; readouts, and click <em>Insert Live Telemetry</em> to log evidence in Step 2 &amp; 3.';
+    renderControls();
+    refreshProgress();
+  });
+
+  document.getElementById('btnInsertTelemetry').addEventListener('click', () => {
+    const m = computeMetrics(activeId);
+    const p = ACTIVITIES[activeId].params;
+    let snap = '';
+    if(activeId === 'rectifier') snap = `[Telemetry · Rectifier] topo=${p.topo}, Vs_rms=${p.vrms}V, C=${p.cap}uF, RL=${p.rl}ohm => VO_pk=${m.vopk.toFixed(2)}V, Vr=${m.vr.toFixed(2)}Vpp, theta=${m.thetaDeg.toFixed(1)}deg, ID_pk=${m.idpk.toFixed(0)}mA, PIV=${m.piv.toFixed(1)}V`;
+    else if(activeId === 'limiter') snap = `[Telemetry · Limiter] Vp=${p.vp}V, VB1=+${p.vb1}V, VB2=${p.vb2}V, R=${p.r}kOhm, VD=${p.vd}V => L+=${m.lplus.toFixed(2)}V, L-=${m.lminus.toFixed(2)}V, vO_max=${m.vomax.toFixed(2)}V, ID1_pk=${m.id1pk.toFixed(2)}mA`;
+    else if(activeId === 'zener') snap = `[Telemetry · Zener] VS=${p.vs}V, R=${p.r}ohm, IL=${p.il}mA => VO=${m.vo.toFixed(3)}V, IS=${m.isMa.toFixed(1)}mA, IZ=${m.izMa.toFixed(1)}mA, PZ=${m.pzMw.toFixed(1)}mW (${m.status})`;
+    else if(activeId === 'superdiode') snap = `[Telemetry · Super-Diode] Vp=${p.vp.toFixed(2)}V, VD=${p.vd}V => Std_VO_pk=${m.stdPk.toFixed(2)}V, Super_VO_pk=${m.supPk.toFixed(2)}V, OpAmp_VA_pk=${m.vaPk.toFixed(2)}V`;
+    const st = getActState(activeId);
+    if(!st.unlocked) return;
+    const {voArr, idArr, ...measurements} = m;
+    (st.runs ||= []).push({recordedAt:timestamp(),settings:{...p},measurements,summary:snap});
+    st.completed = false;
+    showRuns(st); refreshProgress(); persist();
+  });
+
+  document.getElementById('btnCheckExplain').addEventListener('click', () => {
+    const txt = (document.getElementById('input-explain').value || '').toLowerCase();
+    const rub = ACTIVITIES[activeId].rubric;
+    const hits = rub.keywords.filter(group => group.some(k => txt.includes(k))).length;
+    const cb = document.getElementById('coachBox');
+    const st = getActState(activeId);
+    if(!st.unlocked || !st.runs?.length){
+      cb.className = 'coach-box warn show';
+      cb.textContent = 'Commit a prediction and record a measurement before checking your explanation.';
+      return;
+    }
+    if(countWords(txt.replace(/^\[telemetry.*$/gmi,'')) < 12){
+      cb.className = 'coach-box warn show';
+      cb.innerHTML = '<strong>Add more detail:</strong> Reconcile your Step 1 prediction with the observed simulation numbers/waveforms (at least 12 words).';
+    } else {
+      st.completed = true; refreshProgress(); persist();
+      if(hits >= 2){
+      cb.className = 'coach-box show';
+      cb.innerHTML = '<strong>Strong circuit explanation!</strong> You connected the observed telemetry to the underlying diode physics. Your prediction, measurements, and explanation will be included in the homework JSON.';
+    } else {
+      cb.className = 'coach-box warn show';
+      cb.innerHTML = '<strong>Socratic Hint:</strong> ' + rub.hint;
+      }
+    }
+  });
+
+  document.querySelectorAll('.poe-tab').forEach(btn => btn.addEventListener('click', () => {
+    activeId = btn.dataset.act;
+    syncPoeUI();
+  }));
+
+  document.getElementById('btnGuided').addEventListener('click', () => {
+    guidedMode = true;
+    document.getElementById('btnGuided').classList.add('active');
+    document.getElementById('btnSandbox').classList.remove('active');
+    renderControls();
+  });
+  document.getElementById('btnSandbox').addEventListener('click', () => {
+    guidedMode = false;
+    document.getElementById('btnSandbox').classList.add('active');
+    document.getElementById('btnGuided').classList.remove('active');
+    renderControls();
+  });
+
+  // Draggable vertical splitter between Simulation (left) and POE Lab (right)
+  (function initLabSplitter(){
+    const SPLIT_KEY = 'electronic_circuits_lab_diode_split_v1';
+    const shell = document.querySelector('.shell');
+    const splitter = document.getElementById('labSplitter');
+    if(!shell || !splitter) return;
+    let leftPct = 52;
+    try { const s = Number(localStorage.getItem(SPLIT_KEY)); if(s >= 25 && s <= 72) leftPct = s; } catch(_) {}
+    function applySplit(pct, save){
+      leftPct = Math.max(25, Math.min(72, Number(pct) || 52));
+      document.documentElement.style.setProperty('--lab-left-pct', leftPct.toFixed(1) + '%');
+      splitter.setAttribute('aria-valuenow', String(Math.round(leftPct)));
+      if(save) try { localStorage.setItem(SPLIT_KEY, String(leftPct)); } catch(_) {}
+    }
+    window.__labAdjustSplitByRightDelta = function(dx){
+      const w = shell.getBoundingClientRect().width;
+      if(!w || window.innerWidth <= 960) return;
+      const curLeftPx = (leftPct / 100) * w;
+      const newLeftPct = ((curLeftPx - dx) / w) * 100;
+      applySplit(newLeftPct, false);
+    };
+    window.__labSaveSplit = function(){ applySplit(leftPct, true); };
+    window.__labResetSplit = function(){ applySplit(52, true); };
+    applySplit(leftPct, false);
+    let dragId = null;
+    splitter.addEventListener('pointerdown', e => {
+      if(e.button !== 0) return;
+      e.preventDefault(); dragId = e.pointerId;
+      splitter.setPointerCapture(e.pointerId);
+      document.body.classList.add('lab-splitting');
+    });
+    splitter.addEventListener('pointermove', e => {
+      if(dragId !== e.pointerId) return;
+      const r = shell.getBoundingClientRect();
+      if(r.width) applySplit(((e.clientX - r.left) / r.width) * 100, false);
+    });
+    const end = e => {
+      if(dragId !== e.pointerId) return;
+      dragId = null;
+      document.body.classList.remove('lab-splitting');
+      applySplit(leftPct, true);
+    };
+    splitter.addEventListener('pointerup', end);
+    splitter.addEventListener('pointercancel', end);
+    splitter.addEventListener('lostpointercapture', end);
+    splitter.addEventListener('dblclick', () => applySplit(52, true));
+    splitter.addEventListener('keydown', e => {
+      if(e.key === 'ArrowLeft'){ e.preventDefault(); applySplit(leftPct - 3, true); }
+      else if(e.key === 'ArrowRight'){ e.preventDefault(); applySplit(leftPct + 3, true); }
+      else if(e.key === 'Enter' || e.key === 'Home'){ e.preventDefault(); applySplit(52, true); }
+    });
+  })();
+
+  syncPoeUI();
+})();
+</script>
+
+<script id="poe-equation-sketch-enhancer">
+(function(){
+  'use strict';
+
+  const PRESETS = [
+    ['V_O,pk', 'V_{O,\\mathrm{pk}} = V_{s,\\mathrm{pk}} - 2V_D'],
+    ['V_r', 'V_r \\approx \\frac{V_{O,\\mathrm{pk}}}{2 f R_L C}'],
+    ['PIV', '\\mathrm{PIV} = V_{s,\\mathrm{pk}} - V_D'],
+    ['L_+', 'L_+ = V_{B1} + V_D'],
+    ['I_D1', 'I_{D1,\\mathrm{pk}} = \\frac{V_p - L_+}{R}'],
+    ['V_Z', 'V_Z = V_{Z0} + I_Z r_z'],
+    ['P_Z', 'P_Z = V_O I_Z'],
+    ['r_d', 'r_d = \\frac{V_T}{I_D}']
+  ];
+  const COLORS = ['#1e293b','#dc2626','#2563eb','#08795c','#d97706','#7c3aed','#0891b2','#78350f'];
+  const SHAPE_TOOLS = new Set([
+    'line','line-dashed','axes','arrow','arrow-both','arrow-curved',
+    'rect','rect-fill','ellipse','triangle','diode','resistor'
+  ]);
+
+  function shorthandToLatex(raw){
+    let s = String(raw || '').trim();
+    s = s.replace(/([0-9]+(?:\.[0-9]+)?)e([+-]?\d+)/gi, '$1 \\times 10^{$2}');
+    s = s.replace(/\bmu_([np])\b/g, '\\mu_$1').replace(/\bmu\b/g, '\\mu');
+    s = s.replace(/\bv_dn\b/g, 'v_{dn}').replace(/\bv_dp\b/g, 'v_{dp}').replace(/\bv_sat\b/g, 'v_{\\mathrm{sat}}');
+    s = s.replace(/\bJ_n\b/g, 'J_n').replace(/\bJ_p\b/g, 'J_p').replace(/\bV_T\b/g, 'V_T').replace(/\bn_i\b/g, 'n_i');
+    s = s.replace(/cm\^-3/g, '\\mathrm{cm}^{-3}').replace(/cm\^2/g, '\\mathrm{cm}^2');
+    s = s.replace(/\*/g, ' \\cdot ');
+    return s;
+  }
+
+  function renderTexToSpan(span, tex){
+    span.setAttribute('data-latex', tex);
+    span.setAttribute('contenteditable', 'false');
+    span.setAttribute('title', 'Click to edit equation');
+    if(window.katex && typeof window.katex.renderToString === 'function'){
+      try {
+        span.innerHTML = window.katex.renderToString(tex, { throwOnError: false });
+        return;
+      } catch(_){}
+    }
+    span.textContent = '$' + tex + '$';
+  }
+
+  function extractPlainText(ed){
+    const clone = ed.cloneNode(true);
+    clone.querySelectorAll('.poe-eq-chip[data-latex]').forEach(ch => {
+      ch.replaceWith(document.createTextNode(' ' + (ch.getAttribute('data-latex') || '') + ' '));
+    });
+    clone.querySelectorAll('br').forEach(br => br.replaceWith(document.createTextNode('\n')));
+    clone.querySelectorAll('p, div, li, tr').forEach(b => b.appendChild(document.createTextNode('\n')));
+    return (clone.textContent || '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function upgradePoeBox(ta){
+    if(!ta || ta.dataset.poeFullCanvas) return;
+    ta.dataset.poeFullCanvas = '1';
+    const boxId = ta.id || ('poe_' + Math.random().toString(36).slice(2,7));
+    const STORE_KEY = 'electronic_circuits_lab_diode_fullcanvas_' + boxId;
+
+    ta.style.display = 'none';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'poe-canvas-wrap';
+    wrap.innerHTML = `
+      <div class="poe-ctoolbar" role="toolbar" aria-label="POE unified canvas toolbar">
+        <div class="poe-menu-wrap">
+          <button type="button" class="poe-tbtn" data-menu="fmt" title="Text formatting">Aa Format ▾</button>
+          <div class="poe-pop" data-pop="fmt" style="min-width:205px">
+            <div class="poe-pop-title">Text Formatting</div>
+            <div class="poe-pop-row">
+              <button type="button" class="poe-tbtn" data-cmd="bold"><b>B</b></button>
+              <button type="button" class="poe-tbtn" data-cmd="italic"><i>I</i></button>
+              <button type="button" class="poe-tbtn" data-cmd="underline"><u>U</u></button>
+              <button type="button" class="poe-tbtn" data-cmd="subscript">x<sub>2</sub></button>
+              <button type="button" class="poe-tbtn" data-cmd="superscript">x<sup>2</sup></button>
+            </div>
+            <div class="poe-pop-row">
+              <button type="button" class="poe-tbtn" data-cmd="insertUnorderedList">• List</button>
+              <button type="button" class="poe-tbtn" data-cmd="insertOrderedList">1. List</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="poe-tbtn accent" data-eq-open title="Insert LaTeX equation (Alt+=)">∑ Equation</button>
+        <button type="button" class="poe-tbtn primary" data-eq-convert title="Convert math expressions inline (Ctrl+Shift+Enter)">Convert to equations</button>
+        <div class="poe-menu-wrap">
+          <button type="button" class="poe-tbtn" data-menu="more" title="Tables &amp; engineering symbols">More ▾</button>
+          <div class="poe-pop" data-pop="more" style="min-width:230px">
+            <div class="poe-pop-title">Table Tools</div>
+            <div class="poe-pop-row">
+              <button type="button" class="poe-tbtn" data-tbl="insert">⊞ Insert 3×3 Table</button>
+              <button type="button" class="poe-tbtn" data-tbl="row">+ Row</button>
+              <button type="button" class="poe-tbtn" data-tbl="col">+ Col</button>
+            </div>
+            <div class="poe-pop-title" style="margin-top:4px">Quick Symbols</div>
+            <div class="poe-pop-row">
+              <button type="button" class="poe-tbtn" data-sym="×10">×10</button>
+              <button type="button" class="poe-tbtn" data-sym="cm⁻³">cm⁻³</button>
+              <button type="button" class="poe-tbtn" data-sym="μ">μ</button>
+              <button type="button" class="poe-tbtn" data-sym="≈">≈</button>
+              <button type="button" class="poe-tbtn" data-sym="±">±</button>
+              <button type="button" class="poe-tbtn" data-sym="Ω">Ω</button>
+              <button type="button" class="poe-tbtn" data-sym="→">→</button>
+            </div>
+          </div>
+        </div>
+        <span class="poe-tsep"></span>
+        <button type="button" class="poe-tbtn active" data-tool="type" title="Type &amp; edit equations">Type / Eq</button>
+        <button type="button" class="poe-tbtn" data-tool="pen" title="Quick Pen">✎ Pen</button>
+        <div class="poe-menu-wrap">
+          <button type="button" class="poe-tbtn" data-menu="draw" title="Pens, shapes, eraser &amp; images">Draw ▾</button>
+          <div class="poe-pop" data-pop="draw" style="min-width:265px">
+            <div class="poe-pop-title">Ink &amp; Highlight</div>
+            <div class="poe-pop-row">
+              <button type="button" class="poe-tbtn" data-tool="pen">✎ Pen</button>
+              <button type="button" class="poe-tbtn" data-tool="pencil">✏️ Pencil</button>
+              <button type="button" class="poe-tbtn" data-tool="highlighter">🖍️ Highlight</button>
+              <button type="button" class="poe-tbtn" data-tool="eraser">🧹 Eraser</button>
+            </div>
+            <div class="poe-pop-title">Lines, Arrows &amp; EE Shapes</div>
+            <div class="poe-pop-row">
+              <button type="button" class="poe-tbtn" data-tool="line">╱ Line</button>
+              <button type="button" class="poe-tbtn" data-tool="line-dashed">╌ Dashed</button>
+              <button type="button" class="poe-tbtn" data-tool="axes">∟ XY Axes</button>
+              <button type="button" class="poe-tbtn" data-tool="arrow">↗ Arrow</button>
+              <button type="button" class="poe-tbtn" data-tool="arrow-both">↔ Double</button>
+              <button type="button" class="poe-tbtn" data-tool="arrow-curved">↷ Curved</button>
+              <button type="button" class="poe-tbtn" data-tool="rect">▭ Box</button>
+              <button type="button" class="poe-tbtn" data-tool="rect-fill">▤ Shaded</button>
+              <button type="button" class="poe-tbtn" data-tool="ellipse">◯ Circle</button>
+              <button type="button" class="poe-tbtn" data-tool="triangle">△ Tri</button>
+              <button type="button" class="poe-tbtn" data-tool="diode">▷| Diode</button>
+              <button type="button" class="poe-tbtn" data-tool="resistor">⏛ Res</button>
+            </div>
+            <div class="poe-pop-title">Color &amp; Size</div>
+            <div class="poe-pop-row">
+              ${COLORS.map((c,i) => `<button type="button" class="poe-swatch${i===0?' active':''}" data-col="${c}" style="background:${c}" title="${c}"></button>`).join('')}
+            </div>
+            <div class="poe-pop-row">
+              <button type="button" class="poe-tbtn" data-sz="1.8">S</button>
+              <button type="button" class="poe-tbtn active" data-sz="3">M</button>
+              <button type="button" class="poe-tbtn" data-sz="5.2">L</button>
+              <button type="button" class="poe-tbtn" data-img-btn style="margin-left:auto">🖼️ Image</button>
+              <input type="file" data-img-file accept="image/*" style="display:none">
+            </div>
+          </div>
+        </div>
+        <button type="button" class="poe-tbtn grid-on" data-grid-toggle title="Toggle Grid On / Off">⊞ Grid On</button>
+        <div class="poe-menu-wrap">
+          <button type="button" class="poe-tbtn" data-menu="page" title="Page background, undo, redo &amp; clear">Page ▾</button>
+          <div class="poe-pop" data-pop="page" style="min-width:190px">
+            <div class="poe-pop-title">Paper &amp; History</div>
+            <div class="poe-pop-row">
+              <button type="button" class="poe-tbtn" data-bg="grid">⊞ Grid</button>
+              <button type="button" class="poe-tbtn" data-bg="ruled">≡ Ruled</button>
+              <button type="button" class="poe-tbtn" data-bg="blank">☐ Blank</button>
+            </div>
+            <div class="poe-pop-row">
+              <button type="button" class="poe-tbtn" data-taller>+ Taller</button>
+              <button type="button" class="poe-tbtn" data-undo>↶ Undo</button>
+              <button type="button" class="poe-tbtn" data-redo>↷ Redo</button>
+            </div>
+            <div class="poe-pop-row">
+              <button type="button" class="poe-tbtn" data-clear-ink style="color:#dc2626">🗑 Clear Ink</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="poe-tbtn" data-expand title="Expand canvas fullscreen (Esc to exit)" style="margin-left:auto">⤢ Expand</button>
+      </div>
+      <div class="poe-eq-bar" data-eq-bar>
+        <div class="poe-pop-row">
+          <input type="text" class="poe-eq-input" placeholder="Type LaTeX or shorthand (e.g. v_dn = -mu_n * E)" aria-label="Equation">
+          <button type="button" class="poe-tbtn primary" data-eq-ok>Done</button>
+          <button type="button" class="poe-tbtn" data-eq-cancel>Cancel</button>
+        </div>
+        <div class="poe-pop-row">
+          ${PRESETS.map(([lbl,tex]) => `<button type="button" class="poe-tbtn" data-preset="${tex}">${lbl}</button>`).join('')}
+        </div>
+        <div class="poe-eq-prev"></div>
+      </div>
+      <div class="poe-stage" data-bg="grid">
+        <div class="poe-editor" contenteditable="true" data-placeholder="${(ta.getAttribute('placeholder') || '').replace(/"/g,'&quot;')}"></div>
+        <div class="poe-img-layer"></div>
+        <canvas class="poe-ink-layer"></canvas>
+        <div class="poe-dot-cursor"></div>
+      </div>
+      <div class="poe-resizer" title="Drag up or down to resize canvas">
+        <span class="poe-resizer-pill"></span>
+        <span class="poe-resizer-sz"></span><span class="poe-resizer-corner" title="Drag corner to resize canvas width &amp; height · Double-click to reset"></span>
+      </div>
+    `;
+    ta.insertAdjacentElement('afterend', wrap);
+
+    const eqBar = wrap.querySelector('[data-eq-bar]');
+    const eqInput = eqBar.querySelector('.poe-eq-input');
+    const eqPrev = eqBar.querySelector('.poe-eq-prev');
+    const stage = wrap.querySelector('.poe-stage');
+    const editor = wrap.querySelector('.poe-editor');
+    const imgLayer = wrap.querySelector('.poe-img-layer');
+    const canvas = wrap.querySelector('.poe-ink-layer');
+    const dot = wrap.querySelector('.poe-dot-cursor');
+    const resizer = wrap.querySelector('.poe-resizer');
+    const resizerSz = wrap.querySelector('.poe-resizer-sz');
+    const gridToggleBtn = wrap.querySelector('[data-grid-toggle]');
+    const ctx = canvas.getContext('2d');
+
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch(_){}
+    let strokes = Array.isArray(saved.strokes) ? saved.strokes : [];
+    let images = Array.isArray(saved.images) ? saved.images : [];
+    let undoStack = [], redoStack = [];
+    let tool = 'type', color = '#1e293b', size = 3;
+    let drawing = false, current = null, eraseSnap = null, eraseDirty = false;
+    let editingChip = null, savedRange = null, selImgId = null, syncingFromTa = false;
+
+    if(saved.bg) stage.dataset.bg = saved.bg;
+    if(saved.minH){
+      stage.style.minHeight = saved.minH + 'px';
+      editor.style.minHeight = saved.minH + 'px';
+    }
+    wrap.inert = ta.readOnly;
+    if(saved.html && saved.plain === ta.value) editor.innerHTML = saved.html;
+    else if(ta.value.trim()) editor.textContent = ta.value;
+
+    function clone(v){ return JSON.parse(JSON.stringify(v)); }
+    function persist(){
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          bg: stage.dataset.bg || 'grid',
+          minH: parseInt(stage.style.minHeight, 10) || 170,
+          html: editor.innerHTML, plain: ta.value,
+          strokes,
+          images
+        }));
+      } catch(_){}
+    }
+
+    function syncToTextarea(){
+      if(syncingFromTa || ta.readOnly) return;
+      const plain = extractPlainText(editor);
+      if(ta.value !== plain){
+        ta.value = plain;
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      persist();
+    }
+
+    const valDesc = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
+    if(valDesc && valDesc.set){
+      Object.defineProperty(ta, 'value', {
+        configurable: true,
+        get(){ return valDesc.get.call(this); },
+        set(v){
+          valDesc.set.call(this, v);
+          if(!syncingFromTa){
+            const curPlain = extractPlainText(editor);
+            if(String(v || '').trim() !== curPlain){
+              syncingFromTa = true;
+              editor.textContent = v || '';
+              syncingFromTa = false;
+              persist();
+            }
+          }
+        }
+      });
+    }
+
+    function syncGridBtn(){
+      const on = (stage.dataset.bg || 'grid') === 'grid';
+      gridToggleBtn.classList.toggle('grid-on', on);
+      gridToggleBtn.textContent = on ? '⊞ Grid On' : '⊞ Grid Off';
+    }
+    syncGridBtn();
+
+    function closePops(){
+      wrap.querySelectorAll('.poe-pop.open').forEach(p => p.classList.remove('open'));
+    }
+
+    wrap.querySelectorAll('[data-menu]').forEach(btn => {
+      const pop = wrap.querySelector(`[data-pop="${btn.dataset.menu}"]`);
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const was = pop.classList.contains('open');
+        closePops();
+        if(!was){
+          pop.style.left = '0px';
+          pop.classList.add('open');
+          const pr = pop.getBoundingClientRect();
+          const over = pr.right - (window.innerWidth - 10);
+          if(over > 0) pop.style.left = Math.max(-pr.left + 10, -over) + 'px';
+        }
+      });
+    });
+    document.addEventListener('click', e => { if(!e.target.closest('.poe-menu-wrap')) closePops(); });
+
+    wrap.querySelectorAll('[data-cmd]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setTool('type'); editor.focus();
+        document.execCommand(btn.dataset.cmd, false, null);
+        closePops(); syncToTextarea();
+    ta.addEventListener('poe-external-load', () => {
+      if((ta.value || '').trim() !== (ed.innerText || '').trim()){
+        ed.innerText = ta.value || '';
+        saveState();
+      }
+    });
+      });
+    });
+
+    wrap.querySelectorAll('[data-sym]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setTool('type'); editor.focus();
+        document.execCommand('insertText', false, btn.dataset.sym);
+        closePops(); syncToTextarea();
+      });
+    });
+
+    wrap.querySelectorAll('[data-tbl]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setTool('type');
+        const act = btn.dataset.tbl;
+        const tbl = editor.querySelector('table:last-of-type');
+        if(act === 'insert'){
+          editor.focus();
+          const html = '<table><thead><tr><th>Col 1</th><th>Col 2</th><th>Col 3</th></tr></thead><tbody><tr><td><br></td><td><br></td><td><br></td></tr><tr><td><br></td><td><br></td><td><br></td></tr></tbody></table><p><br></p>';
+          document.execCommand('insertHTML', false, html);
+        } else if(act === 'row' && tbl){
+          const cols = tbl.rows[0]?.cells.length || 3;
+          const tr = tbl.insertRow(-1);
+          for(let i = 0; i < cols; i++){ const td = tr.insertCell(i); td.innerHTML = '<br>'; }
+        } else if(act === 'col' && tbl){
+          Array.from(tbl.rows).forEach((r, ri) => {
+            const c = document.createElement(ri === 0 && r.cells[0]?.tagName === 'TH' ? 'th' : 'td');
+            c.innerHTML = ri === 0 ? ('Col ' + (r.cells.length + 1)) : '<br>';
+            r.appendChild(c);
+          });
+        }
+        closePops(); syncToTextarea(); resizeAndRender();
+      });
+    });
+
+    function saveSel(){
+      const s = window.getSelection();
+      if(s && s.rangeCount && editor.contains(s.anchorNode)) savedRange = s.getRangeAt(0).cloneRange();
+    }
+    function updateEqPrev(){
+      const tex = shorthandToLatex(eqInput.value);
+      if(!tex){ eqPrev.textContent = 'Preview…'; return; }
+      if(window.katex && typeof window.katex.renderToString === 'function'){
+        try { eqPrev.innerHTML = window.katex.renderToString(tex, { throwOnError: false }); return; } catch(_){}
+      }
+      eqPrev.textContent = tex;
+    }
+    function openEq(chip){
+      setTool('type');
+      editingChip = chip || null;
+      if(!chip) saveSel();
+      eqInput.value = chip ? (chip.getAttribute('data-latex') || '') : (savedRange ? savedRange.toString().trim() : '');
+      eqBar.classList.add('open');
+      updateEqPrev();
+      eqInput.focus();
+    }
+    function commitEq(){
+      const tex = shorthandToLatex(eqInput.value);
+      eqBar.classList.remove('open');
+      if(!tex){ editingChip = null; return; }
+      if(editingChip){
+        renderTexToSpan(editingChip, tex);
+        editingChip = null;
+      } else {
+        const chip = document.createElement('span');
+        chip.className = 'poe-eq-chip';
+        renderTexToSpan(chip, tex);
+        editor.focus();
+        const sel = window.getSelection();
+        if(savedRange && editor.contains(savedRange.commonAncestorContainer)){
+          sel.removeAllRanges(); sel.addRange(savedRange);
+          savedRange.deleteContents();
+          savedRange.insertNode(chip);
+          const sp = document.createTextNode(' ');
+          chip.after(sp);
+          const r2 = document.createRange();
+          r2.setStartAfter(sp); r2.collapse(true);
+          sel.removeAllRanges(); sel.addRange(r2);
+        } else {
+          editor.appendChild(chip);
+          editor.appendChild(document.createTextNode(' '));
+        }
+      }
+      syncToTextarea();
+    }
+
+    wrap.querySelector('[data-eq-open]').addEventListener('click', () => openEq(null));
+    eqInput.addEventListener('input', updateEqPrev);
+    eqInput.addEventListener('keydown', e => {
+      if(e.key === 'Enter'){ e.preventDefault(); commitEq(); }
+      if(e.key === 'Escape'){ eqBar.classList.remove('open'); editingChip = null; editor.focus(); }
+    });
+    eqBar.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => { eqInput.value = b.dataset.preset; updateEqPrev(); eqInput.focus(); }));
+    eqBar.querySelector('[data-eq-ok]').addEventListener('click', commitEq);
+    eqBar.querySelector('[data-eq-cancel]').addEventListener('click', () => { eqBar.classList.remove('open'); editingChip = null; editor.focus(); });
+
+    editor.addEventListener('click', e => {
+      const chip = e.target.closest('.poe-eq-chip');
+      if(chip && editor.contains(chip)) openEq(chip);
+    });
+
+    function convertInlineEquations(){
+      setTool('type');
+      const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT, null);
+      const nodes = [];
+      let n;
+      while((n = walker.nextNode())){
+        if(n.parentElement && n.parentElement.closest('.poe-eq-chip')) continue;
+        if(/[=^_]|(?:\d+(?:\.\d+)?e[+-]?\d+)/i.test(n.nodeValue || '')) nodes.push(n);
+      }
+      const eqRe = /((?:mu_[np]|mu|v_(?:dn|dp|sat)|[A-Za-z]{1,3}(?:_[A-Za-z0-9]+)?|\d+(?:\.\d+)?(?:e[+-]?\d+)?|\([^)]+\))(?:\s*[/*]\s*(?:mu_[np]|mu|v_(?:dn|dp|sat)|[A-Za-z]{1,3}(?:_[A-Za-z0-9]+)?|\d+(?:\.\d+)?(?:e[+-]?\d+)?|\([^)]+\)))*\s*=\s*[+-]?(?:mu_[np]|mu|v_(?:dn|dp|sat)|[A-Za-z]{1,3}(?:_[A-Za-z0-9]+)?|\d+(?:\.\d+)?(?:e[+-]?\d+)?|\([^)]+\))(?:\s*[*\/+\-^]\s*[+-]?(?:mu_[np]|mu|v_(?:dn|dp|sat)|[A-Za-z]{1,3}(?:_[A-Za-z0-9]+)?|\d+(?:\.\d+)?(?:e[+-]?\d+)?|\([^)]+\)))*(?:\s*(?:V\/cm|cm\^-?3|cm\^2\/(?:V\*?s|s)|cm\/s|A\/cm\^2|mV|uV|kV|mA|uA|kOhm|ohm|S\/cm|K|V|A)\b)?|\b\d+(?:\.\d+)?e[+-]?\d+(?:\s*(?:V\/cm|cm\^-?3|cm\^2\/(?:V\*?s|s)|cm\/s|A\/cm\^2|mV|uV|kV|mA|uA|kOhm|ohm|S\/cm|K|V|A)\b)?|\bcm\^-?3\b|\bmu_[np]\b)/g;
+      nodes.forEach(tn => {
+        const str = tn.nodeValue || '';
+        let last = 0, m, changed = false;
+        const frag = document.createDocumentFragment();
+        while((m = eqRe.exec(str))){
+          if(m.index > last) frag.appendChild(document.createTextNode(str.slice(last, m.index)));
+          const chip = document.createElement('span');
+          chip.className = 'poe-eq-chip';
+          renderTexToSpan(chip, shorthandToLatex(m[0]));
+          frag.appendChild(chip);
+          last = m.index + m[0].length;
+          changed = true;
+        }
+        if(changed){
+          if(last < str.length) frag.appendChild(document.createTextNode(str.slice(last)));
+          tn.replaceWith(frag);
+        }
+      });
+      syncToTextarea();
+    }
+    wrap.querySelector('[data-eq-convert]').addEventListener('click', convertInlineEquations);
+
+    editor.addEventListener('input', syncToTextarea);
+    editor.addEventListener('keydown', e => {
+      if(e.altKey && e.key === '='){ e.preventDefault(); openEq(null); }
+      if(e.ctrlKey && e.shiftKey && e.key === 'Enter'){ e.preventDefault(); convertInlineEquations(); }
+    });
+
+    function updateDot(){
+      if(tool === 'type'){ dot.classList.remove('visible'); return; }
+      const d = tool === 'highlighter' ? Math.max(16, size * 4.5) : (tool === 'eraser' ? 16 : Math.max(7, size * 2.2));
+      dot.style.width = d + 'px'; dot.style.height = d + 'px';
+      if(tool === 'eraser'){ dot.style.background = 'rgba(255,255,255,.75)'; dot.style.border = '2px solid #dc2626'; }
+      else if(tool === 'highlighter'){ dot.style.background = 'rgba(250,204,21,.45)'; dot.style.border = '1.5px solid #ca8a04'; }
+      else { dot.style.background = color; dot.style.border = '1.5px solid rgba(255,255,255,.85)'; }
+    }
+
+    function setTool(t){
+      tool = t;
+      stage.classList.toggle('is-drawing', tool !== 'type');
+      wrap.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === tool));
+      updateDot();
+      if(tool === 'type') editor.focus();
+      else deselectImgs();
+    }
+
+    wrap.querySelectorAll('[data-tool]').forEach(b => b.addEventListener('click', () => { setTool(b.dataset.tool); closePops(); }));
+    wrap.querySelectorAll('[data-col]').forEach(sw => sw.addEventListener('click', () => {
+      color = sw.dataset.col;
+      wrap.querySelectorAll('[data-col]').forEach(s => s.classList.toggle('active', s === sw));
+      if(tool === 'type') setTool('pen');
+      else updateDot();
+    }));
+    wrap.querySelectorAll('[data-sz]').forEach(b => b.addEventListener('click', () => {
+      size = Number(b.dataset.sz) || 3;
+      wrap.querySelectorAll('[data-sz]').forEach(x => x.classList.toggle('active', x === b));
+      updateDot();
+    }));
+
+    function drawHead(x, y, ang, head){
+      ctx.beginPath();
+      ctx.moveTo(x, y); ctx.lineTo(x - head * Math.cos(ang - 0.44), y - head * Math.sin(ang - 0.44));
+      ctx.moveTo(x, y); ctx.lineTo(x - head * Math.cos(ang + 0.44), y - head * Math.sin(ang + 0.44));
+      ctx.stroke();
+    }
+
+    function drawOne(s){
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = s.tool === 'highlighter' ? '#facc15' : s.color;
+      ctx.globalAlpha = s.tool === 'highlighter' ? 0.36 : (s.tool === 'pencil' ? 0.72 : 1);
+      ctx.lineWidth = s.tool === 'highlighter' ? s.size * 4.5 : (s.tool === 'pencil' ? Math.max(1.3, s.size * 0.7) : s.size);
+      const pts = s.pts || [];
+      if(pts.length < 2){ ctx.restore(); return; }
+      const a = pts[0], b = pts[pts.length - 1], dx = b.x - a.x, dy = b.y - a.y, head = Math.max(9, s.size * 3.2);
+
+      if(s.tool === 'line' || s.tool === 'line-dashed'){
+        if(s.tool === 'line-dashed') ctx.setLineDash([7, 5]);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      } else if(s.tool === 'axes'){
+        const ox = Math.min(a.x, b.x), oy = Math.max(a.y, b.y), ty = Math.min(a.y, b.y), rx = Math.max(a.x, b.x);
+        ctx.lineWidth = Math.max(2.4, s.size);
+        ctx.beginPath(); ctx.moveTo(ox, ty); ctx.lineTo(ox, oy); ctx.lineTo(rx, oy); ctx.stroke();
+        drawHead(ox, ty, -Math.PI/2, Math.max(9, head*0.85)); drawHead(rx, oy, 0, Math.max(9, head*0.85));
+      } else if(s.tool === 'arrow' || s.tool === 'arrow-both'){
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        const ang = Math.atan2(dy, dx);
+        drawHead(b.x, b.y, ang, head);
+        if(s.tool === 'arrow-both') drawHead(a.x, a.y, ang + Math.PI, head);
+      } else if(s.tool === 'arrow-curved'){
+        const len = Math.hypot(dx, dy) || 1, bulge = Math.min(60, len * 0.35);
+        const cx = (a.x + b.x)/2 - (dy/len)*bulge, cy = (a.y + b.y)/2 + (dx/len)*bulge;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(cx, cy, b.x, b.y); ctx.stroke();
+        drawHead(b.x, b.y, Math.atan2(b.y - cy, b.x - cx), head);
+      } else if(s.tool === 'rect' || s.tool === 'rect-fill'){
+        if(s.tool === 'rect-fill'){ ctx.save(); ctx.globalAlpha = 0.16; ctx.fillStyle = s.color; ctx.fillRect(a.x, a.y, dx, dy); ctx.restore(); }
+        ctx.strokeRect(a.x, a.y, dx, dy);
+      } else if(s.tool === 'ellipse'){
+        ctx.beginPath(); ctx.ellipse((a.x+b.x)/2, (a.y+b.y)/2, Math.abs(dx)/2, Math.abs(dy)/2, 0, 0, Math.PI*2); ctx.stroke();
+      } else if(s.tool === 'triangle'){
+        ctx.beginPath(); ctx.moveTo(a.x + dx/2, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(a.x, b.y); ctx.closePath(); ctx.stroke();
+      } else if(s.tool === 'diode'){
+        const len = Math.hypot(dx, dy);
+        if(len > 12){
+          ctx.translate(a.x, a.y); ctx.rotate(Math.atan2(dy, dx));
+          const mid = len/2, dw = Math.min(22, len*0.34), dh = Math.min(15, len*0.28);
+          ctx.beginPath();
+          ctx.moveTo(0,0); ctx.lineTo(mid-dw/2,0);
+          ctx.moveTo(mid-dw/2,-dh); ctx.lineTo(mid-dw/2,dh); ctx.lineTo(mid+dw/2,0); ctx.closePath();
+          ctx.moveTo(mid+dw/2,-dh); ctx.lineTo(mid+dw/2,dh);
+          ctx.moveTo(mid+dw/2,0); ctx.lineTo(len,0);
+          ctx.stroke();
+        }
+      } else if(s.tool === 'resistor'){
+        const len = Math.hypot(dx, dy);
+        if(len > 16){
+          ctx.translate(a.x, a.y); ctx.rotate(Math.atan2(dy, dx));
+          const lead = len*0.22, body = len - 2*lead, amp = Math.min(10, Math.max(5, body*0.16));
+          ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(lead,0);
+          for(let i=0;i<6;i++) ctx.lineTo(lead + ((i+0.5)/6)*body, i%2===0?-amp:amp);
+          ctx.lineTo(len-lead,0); ctx.lineTo(len,0); ctx.stroke();
+        }
+      } else {
+        ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+        for(let i=1;i<pts.length-1;i++) ctx.quadraticCurveTo(pts[i].x, pts[i].y, (pts[i].x+pts[i+1].x)/2, (pts[i].y+pts[i+1].y)/2);
+        ctx.lineTo(pts[pts.length-1].x, pts[pts.length-1].y); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function renderInk(){
+      const dpr = window.devicePixelRatio || 1;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+      strokes.forEach(drawOne);
+      if(current) drawOne(current);
+    }
+    function resizeAndRender(){
+      const r = stage.getBoundingClientRect();
+      if(!r.width || !r.height) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+      if(canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
+      renderInk();
+      resizerSz.textContent = `${Math.round(r.width)} × ${Math.round(r.height)} px`;
+    }
+
+    const ptOf = e => { const r = canvas.getBoundingClientRect(); return { x: Math.round((e.clientX - r.left)*10)/10, y: Math.round((e.clientY - r.top)*10)/10 }; };
+    function eraseAt(pt){
+      const before = strokes.length;
+      strokes = strokes.filter(s => !(s.pts || []).some(p => (p.x-pt.x)**2 + (p.y-pt.y)**2 <= 196));
+      if(strokes.length !== before){ eraseDirty = true; renderInk(); persist(); }
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      if(tool === 'type') return;
+      closePops(); e.preventDefault(); canvas.setPointerCapture(e.pointerId);
+      const pt = ptOf(e); drawing = true;
+      if(tool === 'eraser'){ eraseSnap = clone(strokes); eraseDirty = false; eraseAt(pt); return; }
+      current = { tool, color, size, pts: [pt] }; renderInk();
+    });
+    canvas.addEventListener('pointermove', e => {
+      const pt = ptOf(e);
+      if(tool !== 'type'){ dot.style.left = pt.x+'px'; dot.style.top = pt.y+'px'; dot.classList.add('visible'); }
+      if(!drawing) return;
+      e.preventDefault();
+      if(tool === 'eraser'){ eraseAt(pt); return; }
+      if(!current) return;
+      if(SHAPE_TOOLS.has(tool)) current.pts = [current.pts[0], pt];
+      else current.pts.push(pt);
+      renderInk();
+    });
+    function endStroke(){
+      if(!drawing) return; drawing = false;
+      if(tool === 'eraser'){
+        if(eraseDirty && eraseSnap){ undoStack.push(eraseSnap); redoStack = []; }
+        eraseSnap = null; eraseDirty = false; return;
+      }
+      if(current){ undoStack.push(clone(strokes)); redoStack = []; strokes.push(current); current = null; renderInk(); persist(); }
+    }
+    canvas.addEventListener('pointerup', endStroke);
+    canvas.addEventListener('pointercancel', endStroke);
+    canvas.addEventListener('pointerleave', () => dot.classList.remove('visible'));
+
+    gridToggleBtn.addEventListener('click', () => {
+      stage.dataset.bg = stage.dataset.bg === 'grid' ? 'blank' : 'grid';
+      syncGridBtn(); persist();
+    });
+    wrap.querySelectorAll('[data-bg]').forEach(b => {
+      if(b.tagName !== 'BUTTON') return;
+      b.addEventListener('click', () => { stage.dataset.bg = b.dataset.bg; syncGridBtn(); closePops(); persist(); });
+    });
+    wrap.querySelector('[data-taller]').addEventListener('click', () => {
+      const nh = (parseInt(stage.style.minHeight, 10) || 170) + 140;
+      stage.style.minHeight = editor.style.minHeight = nh + 'px';
+      closePops(); resizeAndRender(); persist();
+    });
+    wrap.querySelector('[data-undo]').addEventListener('click', () => {
+      if(!undoStack.length) return;
+      redoStack.push(clone(strokes)); strokes = undoStack.pop(); renderInk(); persist();
+    });
+    wrap.querySelector('[data-redo]').addEventListener('click', () => {
+      if(!redoStack.length) return;
+      undoStack.push(clone(strokes)); strokes = redoStack.pop(); renderInk(); persist();
+    });
+    wrap.querySelector('[data-clear-ink]').addEventListener('click', () => {
+      if(!strokes.length) return;
+      undoStack.push(clone(strokes)); redoStack = []; strokes = []; renderInk(); closePops(); persist();
+    });
+
+    const expandBtn = wrap.querySelector('[data-expand]');
+    expandBtn.addEventListener('click', () => {
+      const on = wrap.classList.toggle('is-expanded');
+      expandBtn.textContent = on ? '✕ Close' : '⤢ Expand';
+      if(on){ try { window.parent.postMessage({ source: 'hw3-poe-expand', expanded: true }, '*'); } catch(_){} }
+      setTimeout(resizeAndRender, 40);
+    });
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape' && wrap.classList.contains('is-expanded')){
+        wrap.classList.remove('is-expanded'); expandBtn.textContent = '⤢ Expand'; setTimeout(resizeAndRender, 30);
+      }
+    });
+
+    resizer.addEventListener('pointerdown', e => {
+      const isCorner = !!(e.target && e.target.closest && e.target.closest('.poe-resizer-corner'));
+      e.preventDefault(); resizer.setPointerCapture(e.pointerId);
+      let lastX = e.clientX;
+      const sy = e.clientY, sh = stage.getBoundingClientRect().height;
+      const mv = ev => {
+        const nh = Math.max(120, Math.min(1200, Math.round(sh + (ev.clientY - sy))));
+        stage.style.minHeight = editor.style.minHeight = nh + 'px';
+        if(isCorner && typeof window.__labAdjustSplitByRightDelta === 'function'){
+          const dx = ev.clientX - lastX;
+          lastX = ev.clientX;
+          if(dx) window.__labAdjustSplitByRightDelta(dx);
+        }
+        resizeAndRender();
+      };
+      const up = () => {
+        resizer.removeEventListener('pointermove', mv); resizer.removeEventListener('pointerup', up);
+        if(isCorner && typeof window.__labSaveSplit === 'function') window.__labSaveSplit();
+        persist();
+      };
+      resizer.addEventListener('pointermove', mv); resizer.addEventListener('pointerup', up);
+    });
+    const cornerEl = wrap.querySelector('.poe-resizer-corner');
+    if(cornerEl){
+      cornerEl.addEventListener('dblclick', e => {
+        e.stopPropagation();
+        stage.style.minHeight = editor.style.minHeight = '170px';
+        if(typeof window.__labResetSplit === 'function') window.__labResetSplit();
+        resizeAndRender();
+        persist();
+      });
+    }
+
+    function deselectImgs(){ selImgId = null; imgLayer.querySelectorAll('.poe-img-item.selected').forEach(el => el.classList.remove('selected')); }
+    function renderImgs(){
+      imgLayer.innerHTML = '';
+      images.forEach(rec => {
+        const box = document.createElement('div');
+        box.className = 'poe-img-item' + (rec.id === selImgId ? ' selected' : '');
+        box.style.cssText = `left:${rec.x}px;top:${rec.y}px;width:${rec.w}px;height:${rec.h}px`;
+        box.innerHTML = `<img src="${rec.src}" draggable="false"><button type="button" class="poe-img-del" title="Remove">✕</button><div class="poe-img-rz" title="Resize"></div>`;
+        box.addEventListener('pointerdown', e => {
+          if(tool !== 'type' || e.target.closest('.poe-img-del,.poe-img-rz')) return;
+          e.stopPropagation(); e.preventDefault(); selImgId = rec.id; renderImgs();
+          const sx = e.clientX, sy = e.clientY, ox = rec.x, oy = rec.y;
+          const mv = ev => {
+            rec.x = Math.max(0, Math.round(ox + ev.clientX - sx));
+            rec.y = Math.max(0, Math.round(oy + ev.clientY - sy));
+            const curEl = imgLayer.querySelector('.poe-img-item.selected');
+            if(curEl){ curEl.style.left = rec.x+'px'; curEl.style.top = rec.y+'px'; }
+          };
+          const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); persist(); };
+          window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+        });
+        box.querySelector('.poe-img-rz').addEventListener('pointerdown', e => {
+          e.stopPropagation(); e.preventDefault();
+          const sx = e.clientX, ow = rec.w, oh = rec.h, ratio = ow / Math.max(1, oh);
+          const mv = ev => {
+            rec.w = Math.max(50, Math.round(ow + ev.clientX - sx));
+            rec.h = Math.max(40, Math.round(rec.w / ratio));
+            box.style.width = rec.w+'px'; box.style.height = rec.h+'px';
+          };
+          const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); persist(); };
+          window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+        });
+        box.querySelector('.poe-img-del').addEventListener('click', e => {
+          e.stopPropagation(); images = images.filter(x => x.id !== rec.id); selImgId = null; renderImgs(); persist();
+        });
+        imgLayer.appendChild(box);
+      });
+    }
+    function addImageFile(file){
+      if(!file || !file.type || !file.type.startsWith('image/')) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const w = Math.min(im.naturalWidth || 260, Math.max(180, stage.clientWidth - 40));
+          const h = Math.round(w * ((im.naturalHeight || 160) / Math.max(1, im.naturalWidth || 260)));
+          const rec = { id: 'pi_' + Date.now(), src: r.result, x: 16, y: 24, w, h };
+          images.push(rec); selImgId = rec.id;
+          if(rec.y + rec.h + 24 > stage.clientHeight){
+            stage.style.minHeight = editor.style.minHeight = (rec.y + rec.h + 28) + 'px';
+          }
+          renderImgs(); resizeAndRender(); persist();
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(file);
+    }
+    const imgFile = wrap.querySelector('[data-img-file]');
+    wrap.querySelector('[data-img-btn]').addEventListener('click', () => { closePops(); imgFile.click(); });
+    imgFile.addEventListener('change', () => { if(imgFile.files?.[0]) addImageFile(imgFile.files[0]); imgFile.value = ''; });
+    stage.addEventListener('paste', e => {
+      for(const it of (e.clipboardData?.items || [])){
+        if(it.type?.startsWith('image/')){ e.preventDefault(); addImageFile(it.getAsFile()); return; }
+      }
+    });
+    editor.addEventListener('mousedown', deselectImgs);
+
+    renderImgs();
+    if(typeof ResizeObserver === 'function') new ResizeObserver(() => requestAnimationFrame(resizeAndRender)).observe(stage);
+    setTimeout(resizeAndRender, 60);
+    syncToTextarea();
+  }
+
+  function init(){
+    upgradePoeBox(document.getElementById('input-predict'));
+    upgradePoeBox(document.getElementById('input-explain'));
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
