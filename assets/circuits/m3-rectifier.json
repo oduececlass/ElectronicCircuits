@@ -1,0 +1,275 @@
+{
+ "format": "circuit-studio",
+ "version": 1,
+ "savedWith": "Electronic Circuits module",
+ "name": "Module 3.6 · Half-wave rectifier with capacitor filter",
+ "components": [
+  {
+   "id": "vs",
+   "type": "voltage",
+   "x": 100,
+   "y": 220,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VS",
+   "value": "12 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g1",
+   "type": "ground",
+   "x": 100,
+   "y": 300,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G1",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "d1",
+   "type": "diode",
+   "x": 200,
+   "y": 140,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "D1",
+   "value": "0.7 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "c",
+   "type": "capacitor",
+   "x": 300,
+   "y": 220,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "C",
+   "value": "100 μF",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "rl",
+   "type": "resistor",
+   "x": 400,
+   "y": 220,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "RL",
+   "value": "1 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g2",
+   "type": "ground",
+   "x": 300,
+   "y": 300,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G2",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g3",
+   "type": "ground",
+   "x": 400,
+   "y": 300,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G3",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "a": {
+    "c": "vs",
+    "p": 1
+   },
+   "b": {
+    "c": "g1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w3",
+   "a": {
+    "c": "vs",
+    "p": 0
+   },
+   "b": {
+    "c": "d1",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 100,
+     "y": 140
+    }
+   ]
+  },
+  {
+   "id": "w4",
+   "a": {
+    "c": "d1",
+    "p": 1
+   },
+   "b": {
+    "j": "j2"
+   },
+   "vias": []
+  },
+  {
+   "id": "w5",
+   "a": {
+    "j": "j2"
+   },
+   "b": {
+    "c": "c",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w6",
+   "a": {
+    "j": "j2"
+   },
+   "b": {
+    "c": "rl",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 400,
+     "y": 140
+    }
+   ]
+  },
+  {
+   "id": "w7",
+   "a": {
+    "c": "c",
+    "p": 1
+   },
+   "b": {
+    "c": "g2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w8",
+   "a": {
+    "c": "rl",
+    "p": 1
+   },
+   "b": {
+    "c": "g3",
+    "p": 0
+   },
+   "vias": []
+  }
+ ],
+ "junctions": [
+  {
+   "id": "j2",
+   "x": 300,
+   "y": 140
+  }
+ ],
+ "simulationProfiles": [
+  {
+   "version": 1,
+   "id": "electronic_circuits-m3-rectifier-1",
+   "name": "12 V peak, 60 Hz, 5 cycles",
+   "mode": "tran",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.0834,
+   "step": 5e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vs",
+   "sources": {
+    "vs": {
+     "wave": "sine",
+     "dc": 0,
+     "amp": 12,
+     "freq": 60,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "v",
+     "plus": {
+      "c": "vs",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "rl",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  }
+ ],
+ "experimentNotes": "Module 3.6 rectifier lab defaults (half-wave setting): Vs = 12 V peak, 60 Hz, RL = 1 kΩ, C = 100 µF, 0.7 V drop. Peak output ≈ 11.3 V. The estimate Vp/(f·RL·C) = 1.88 V assumes discharge for a full period; the diode recharges C sooner, so the simulated ripple is ≈ 1.6 V.",
+ "activeSimulationProfile": "electronic_circuits-m3-rectifier-1"
+}

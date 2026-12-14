@@ -1,0 +1,326 @@
+{
+ "format": "circuit-studio",
+ "version": 1,
+ "savedWith": "Electronic Circuits module",
+ "name": "Module 5.3 · 2:1 NMOS current mirror (VDD = 5 V, IREF = 0.4 mA)",
+ "components": [
+  {
+   "id": "q1",
+   "type": "nmos",
+   "x": 300,
+   "y": 240,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "Q1",
+   "value": "NMOS",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   },
+   "deviceModel": {
+    "vth": 0.8,
+    "kn": 1,
+    "lambda": 0.0
+   }
+  },
+  {
+   "id": "q2",
+   "type": "nmos",
+   "x": 500,
+   "y": 240,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "Q2",
+   "value": "NMOS",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   },
+   "deviceModel": {
+    "vth": 0.8,
+    "kn": 2,
+    "lambda": 0.0
+   }
+  },
+  {
+   "id": "rref",
+   "type": "resistor",
+   "x": 320,
+   "y": 140,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "RREF",
+   "value": "8.264 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "rl",
+   "type": "resistor",
+   "x": 520,
+   "y": 140,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "RL",
+   "value": "2 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "vdd",
+   "type": "voltage",
+   "x": 680,
+   "y": 140,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VDD",
+   "value": "5 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g1",
+   "type": "ground",
+   "x": 680,
+   "y": 220,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G1",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g2",
+   "type": "ground",
+   "x": 320,
+   "y": 320,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G2",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g3",
+   "type": "ground",
+   "x": 520,
+   "y": 320,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G3",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "a": {
+    "c": "vdd",
+    "p": 1
+   },
+   "b": {
+    "c": "g1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w2",
+   "a": {
+    "c": "vdd",
+    "p": 0
+   },
+   "b": {
+    "c": "rl",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w3",
+   "a": {
+    "c": "rl",
+    "p": 0
+   },
+   "b": {
+    "c": "rref",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w4",
+   "a": {
+    "c": "rref",
+    "p": 1
+   },
+   "b": {
+    "c": "q1",
+    "p": 1
+   },
+   "vias": []
+  },
+  {
+   "id": "w5",
+   "a": {
+    "c": "rl",
+    "p": 1
+   },
+   "b": {
+    "c": "q2",
+    "p": 1
+   },
+   "vias": []
+  },
+  {
+   "id": "w6",
+   "a": {
+    "c": "q1",
+    "p": 0
+   },
+   "b": {
+    "c": "q1",
+    "p": 1
+   },
+   "vias": [
+    {
+     "x": 260,
+     "y": 200
+    }
+   ]
+  },
+  {
+   "id": "w7",
+   "a": {
+    "c": "q1",
+    "p": 1
+   },
+   "b": {
+    "c": "q2",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 460,
+     "y": 200
+    }
+   ]
+  },
+  {
+   "id": "w8",
+   "a": {
+    "c": "q1",
+    "p": 2
+   },
+   "b": {
+    "c": "g2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w9",
+   "a": {
+    "c": "q2",
+    "p": 2
+   },
+   "b": {
+    "c": "g3",
+    "p": 0
+   },
+   "vias": []
+  }
+ ],
+ "junctions": [],
+ "simulationProfiles": [
+  {
+   "version": 1,
+   "id": "electronic_circuits-m5-mirror-1",
+   "name": "DC operating point",
+   "mode": "op",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.005,
+   "step": 1e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vdd",
+   "sources": {
+    "vdd": {
+     "wave": "dc",
+     "dc": 5.0,
+     "amp": 5.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "v",
+     "plus": {
+      "c": "q1",
+      "p": 1
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "q2",
+      "p": 1
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "i",
+     "component": "q2",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  }
+ ],
+ "experimentNotes": "Module 5.3 current-mirror tutor: VDD = 5 V, IREF = 0.40 mA, Vt = 0.8 V, kn1 = 1 mA/V², (W/L)2 = 2 (W/L)1 so kn2 = 2 mA/V². VOV = 0.8944 V, VGS = 1.6944 V, RREF = 8.264 kΩ, IOUT = 0.80 mA. With RL = 2 kΩ, VD2 = 3.4 V ≥ VOV (saturation).",
+ "activeSimulationProfile": "electronic_circuits-m5-mirror-1"
+}

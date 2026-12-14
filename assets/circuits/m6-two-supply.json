@@ -1,0 +1,311 @@
+{
+ "format": "circuit-studio",
+ "version": 1,
+ "savedWith": "Electronic Circuits module",
+ "name": "Module 6.5 · Two-supply BJT bias design (±15 V)",
+ "components": [
+  {
+   "id": "q1",
+   "type": "npn",
+   "x": 300,
+   "y": 240,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "Q1",
+   "value": "NPN",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   },
+   "deviceModel": {
+    "beta": 100,
+    "isFA": 0.6914,
+    "vt": 25.0
+   }
+  },
+  {
+   "id": "rc",
+   "type": "resistor",
+   "x": 320,
+   "y": 140,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "RC",
+   "value": "5 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "vcc",
+   "type": "voltage",
+   "x": 480,
+   "y": 140,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VCC",
+   "value": "15 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g1",
+   "type": "ground",
+   "x": 480,
+   "y": 220,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G1",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "re",
+   "type": "resistor",
+   "x": 320,
+   "y": 340,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "RE",
+   "value": "7.07 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "vee",
+   "type": "voltage",
+   "x": 320,
+   "y": 440,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VEE",
+   "value": "-15 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g2",
+   "type": "ground",
+   "x": 320,
+   "y": 520,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G2",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g3",
+   "type": "ground",
+   "x": 260,
+   "y": 280,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G3",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "a": {
+    "c": "vcc",
+    "p": 1
+   },
+   "b": {
+    "c": "g1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w2",
+   "a": {
+    "c": "vcc",
+    "p": 0
+   },
+   "b": {
+    "c": "rc",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w3",
+   "a": {
+    "c": "rc",
+    "p": 1
+   },
+   "b": {
+    "c": "q1",
+    "p": 1
+   },
+   "vias": []
+  },
+  {
+   "id": "w4",
+   "a": {
+    "c": "q1",
+    "p": 2
+   },
+   "b": {
+    "c": "re",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w5",
+   "a": {
+    "c": "re",
+    "p": 1
+   },
+   "b": {
+    "c": "vee",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w6",
+   "a": {
+    "c": "vee",
+    "p": 1
+   },
+   "b": {
+    "c": "g2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w7",
+   "a": {
+    "c": "q1",
+    "p": 0
+   },
+   "b": {
+    "c": "g3",
+    "p": 0
+   },
+   "vias": []
+  }
+ ],
+ "junctions": [],
+ "simulationProfiles": [
+  {
+   "version": 1,
+   "id": "electronic_circuits-m6-two-supply-1",
+   "name": "DC operating point",
+   "mode": "op",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.005,
+   "step": 1e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vcc",
+   "sources": {
+    "vcc": {
+     "wave": "dc",
+     "dc": 15.0,
+     "amp": 15.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    },
+    "vee": {
+     "wave": "dc",
+     "dc": -15.0,
+     "amp": 15.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "v",
+     "plus": {
+      "c": "q1",
+      "p": 1
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "q1",
+      "p": 2
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "i",
+     "component": "q1",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  }
+ ],
+ "experimentNotes": "Module 6.5 design walkthrough: β = 100, vBE = 0.7 V at 1 mA, ±15 V, base grounded. Target IC = 2 mA, VC = +5 V → RC = 5 kΩ; VBE = 0.7173 V, IE = 2.02 mA, RE = 7.071 kΩ.",
+ "activeSimulationProfile": "electronic_circuits-m6-two-supply-1"
+}

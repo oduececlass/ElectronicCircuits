@@ -1,0 +1,346 @@
+{
+ "format": "circuit-studio",
+ "version": 1,
+ "savedWith": "Electronic Circuits module",
+ "name": "Module 3.3 · Two-diode circuit, case (b), 0.7 V model",
+ "components": [
+  {
+   "id": "vpos",
+   "type": "voltage",
+   "x": 100,
+   "y": 140,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VPOS",
+   "value": "10 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g1",
+   "type": "ground",
+   "x": 100,
+   "y": 220,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G1",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "rt",
+   "type": "resistor",
+   "x": 260,
+   "y": 120,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "RT",
+   "value": "10 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "d2",
+   "type": "diode",
+   "x": 260,
+   "y": 220,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "D2",
+   "value": "0.7 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "d1",
+   "type": "diode",
+   "x": 180,
+   "y": 280,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "D1",
+   "value": "0.7 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "rb",
+   "type": "resistor",
+   "x": 260,
+   "y": 340,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "RB",
+   "value": "20 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "vneg",
+   "type": "voltage",
+   "x": 260,
+   "y": 440,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VNEG",
+   "value": "-10 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g2",
+   "type": "ground",
+   "x": 140,
+   "y": 320,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G2",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g3",
+   "type": "ground",
+   "x": 260,
+   "y": 520,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G3",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "a": {
+    "c": "vpos",
+    "p": 1
+   },
+   "b": {
+    "c": "g1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w3",
+   "a": {
+    "c": "vpos",
+    "p": 0
+   },
+   "b": {
+    "c": "rt",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 100,
+     "y": 80
+    }
+   ]
+  },
+  {
+   "id": "w4",
+   "a": {
+    "c": "rt",
+    "p": 1
+   },
+   "b": {
+    "c": "d2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w5",
+   "a": {
+    "c": "d2",
+    "p": 1
+   },
+   "b": {
+    "j": "j2"
+   },
+   "vias": []
+  },
+  {
+   "id": "w6",
+   "a": {
+    "c": "d1",
+    "p": 1
+   },
+   "b": {
+    "j": "j2"
+   },
+   "vias": []
+  },
+  {
+   "id": "w7",
+   "a": {
+    "c": "d1",
+    "p": 0
+   },
+   "b": {
+    "c": "g2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w8",
+   "a": {
+    "j": "j2"
+   },
+   "b": {
+    "c": "rb",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w9",
+   "a": {
+    "c": "rb",
+    "p": 1
+   },
+   "b": {
+    "c": "vneg",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w10",
+   "a": {
+    "c": "vneg",
+    "p": 1
+   },
+   "b": {
+    "c": "g3",
+    "p": 0
+   },
+   "vias": []
+  }
+ ],
+ "junctions": [
+  {
+   "id": "j2",
+   "x": 260,
+   "y": 280
+  }
+ ],
+ "simulationProfiles": [
+  {
+   "version": 1,
+   "id": "electronic_circuits-m3-constant-b-1",
+   "name": "DC check: case (b)",
+   "mode": "op",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.005,
+   "step": 1e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vpos",
+   "sources": {
+    "vpos": {
+     "wave": "dc",
+     "dc": 10.0,
+     "amp": 10.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    },
+    "vneg": {
+     "wave": "dc",
+     "dc": -10.0,
+     "amp": 10.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "v",
+     "plus": {
+      "c": "rt",
+      "p": 1
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "d2",
+      "p": 1
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  }
+ ],
+ "experimentNotes": "Module 3.3 worked example, case (b): RT = 10 kΩ, RB = 20 kΩ, constant 0.7 V drop. D1 OFF, D2 ON: V = 3.567 V, VB = 2.867 V, I2 = 0.643 mA.",
+ "activeSimulationProfile": "electronic_circuits-m3-constant-b-1"
+}

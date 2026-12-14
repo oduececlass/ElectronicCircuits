@@ -1,0 +1,423 @@
+{
+ "format": "circuit-studio",
+ "version": 1,
+ "savedWith": "Electronic Circuits module",
+ "name": "Module 1.4 · Difference amplifier",
+ "components": [
+  {
+   "id": "u1",
+   "type": "opamp",
+   "x": 400,
+   "y": 180,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "U1",
+   "value": "Ideal op amp",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "r1",
+   "type": "resistor",
+   "x": 220,
+   "y": 160,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "R1",
+   "value": "10 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "r2",
+   "type": "resistor",
+   "x": 400,
+   "y": 80,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "R2",
+   "value": "40 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "r3",
+   "type": "resistor",
+   "x": 220,
+   "y": 200,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "R3",
+   "value": "10 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "r4",
+   "type": "resistor",
+   "x": 300,
+   "y": 260,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "R4",
+   "value": "40 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "v1",
+   "type": "voltage",
+   "x": 60,
+   "y": 240,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "V1",
+   "value": "1 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g1",
+   "type": "ground",
+   "x": 60,
+   "y": 320,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G1",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "v2",
+   "type": "voltage",
+   "x": 140,
+   "y": 280,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "V2",
+   "value": "1.5 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g2",
+   "type": "ground",
+   "x": 140,
+   "y": 360,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G2",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g3",
+   "type": "ground",
+   "x": 300,
+   "y": 340,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G3",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "a": {
+    "c": "v1",
+    "p": 1
+   },
+   "b": {
+    "c": "g1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w2",
+   "a": {
+    "c": "v2",
+    "p": 1
+   },
+   "b": {
+    "c": "g2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w5",
+   "a": {
+    "c": "v1",
+    "p": 0
+   },
+   "b": {
+    "c": "r1",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 60,
+     "y": 160
+    }
+   ]
+  },
+  {
+   "id": "w6",
+   "a": {
+    "c": "v2",
+    "p": 0
+   },
+   "b": {
+    "c": "r3",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 140,
+     "y": 200
+    }
+   ]
+  },
+  {
+   "id": "w7",
+   "a": {
+    "c": "r1",
+    "p": 1
+   },
+   "b": {
+    "j": "j3"
+   },
+   "vias": []
+  },
+  {
+   "id": "w8",
+   "a": {
+    "j": "j3"
+   },
+   "b": {
+    "c": "u1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w9",
+   "a": {
+    "j": "j3"
+   },
+   "b": {
+    "c": "r2",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 300,
+     "y": 80
+    }
+   ]
+  },
+  {
+   "id": "w10",
+   "a": {
+    "c": "r2",
+    "p": 1
+   },
+   "b": {
+    "c": "u1",
+    "p": 2
+   },
+   "vias": [
+    {
+     "x": 460,
+     "y": 80
+    }
+   ]
+  },
+  {
+   "id": "w11",
+   "a": {
+    "c": "r3",
+    "p": 1
+   },
+   "b": {
+    "j": "j4"
+   },
+   "vias": []
+  },
+  {
+   "id": "w12",
+   "a": {
+    "j": "j4"
+   },
+   "b": {
+    "c": "u1",
+    "p": 1
+   },
+   "vias": []
+  },
+  {
+   "id": "w13",
+   "a": {
+    "j": "j4"
+   },
+   "b": {
+    "c": "r4",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w14",
+   "a": {
+    "c": "r4",
+    "p": 1
+   },
+   "b": {
+    "c": "g3",
+    "p": 0
+   },
+   "vias": []
+  }
+ ],
+ "junctions": [
+  {
+   "id": "j3",
+   "x": 300,
+   "y": 160
+  },
+  {
+   "id": "j4",
+   "x": 300,
+   "y": 200
+  }
+ ],
+ "simulationProfiles": [
+  {
+   "version": 1,
+   "id": "electronic_circuits-m1-difference-1",
+   "name": "DC check: V1 = 1.0 V, V2 = 1.5 V",
+   "mode": "op",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.005,
+   "step": 1e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "v1",
+   "sources": {
+    "v1": {
+     "wave": "dc",
+     "dc": 1.0,
+     "amp": 1.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    },
+    "v2": {
+     "wave": "dc",
+     "dc": 1.5,
+     "amp": 1.5,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "v",
+     "plus": {
+      "c": "v1",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "v2",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "u1",
+      "p": 2
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  }
+ ],
+ "experimentNotes": "Module 1.4 worked example: matched ratios R2/R1 = R4/R3 = 4, vo = 4(V2 − V1) = 2.0 V.",
+ "activeSimulationProfile": "electronic_circuits-m1-difference-1"
+}

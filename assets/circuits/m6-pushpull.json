@@ -1,0 +1,474 @@
+{
+ "format": "circuit-studio",
+ "version": 1,
+ "savedWith": "Electronic Circuits module",
+ "name": "Module 6.7 · Complementary push-pull emitter follower",
+ "components": [
+  {
+   "id": "q1",
+   "type": "npn",
+   "x": 300,
+   "y": 160,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "Q1",
+   "value": "NPN",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   },
+   "deviceModel": {
+    "beta": 100,
+    "isFA": 0.6914,
+    "vt": 25.0
+   }
+  },
+  {
+   "id": "q2",
+   "type": "pnp",
+   "x": 300,
+   "y": 280,
+   "rotation": 180,
+   "mirror": true,
+   "ref": "Q2",
+   "value": "PNP",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   },
+   "deviceModel": {
+    "beta": 100,
+    "isFA": 0.6914,
+    "vt": 25.0
+   }
+  },
+  {
+   "id": "rl",
+   "type": "resistor",
+   "x": 420,
+   "y": 220,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "RL",
+   "value": "1 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "vcc",
+   "type": "voltage",
+   "x": 560,
+   "y": 120,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VCC",
+   "value": "5 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g1",
+   "type": "ground",
+   "x": 560,
+   "y": 200,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G1",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "vee",
+   "type": "voltage",
+   "x": 320,
+   "y": 400,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VEE",
+   "value": "-5 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "rin",
+   "type": "resistor",
+   "x": 160,
+   "y": 220,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "RIN",
+   "value": "10 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "vin",
+   "type": "voltage",
+   "x": 60,
+   "y": 260,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VIN",
+   "value": "5 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g2",
+   "type": "ground",
+   "x": 60,
+   "y": 340,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G2",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g3",
+   "type": "ground",
+   "x": 460,
+   "y": 260,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G3",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g4",
+   "type": "ground",
+   "x": 320,
+   "y": 480,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G4",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w2",
+   "a": {
+    "c": "vcc",
+    "p": 1
+   },
+   "b": {
+    "c": "g1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w3",
+   "a": {
+    "c": "vin",
+    "p": 1
+   },
+   "b": {
+    "c": "g2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w5",
+   "a": {
+    "c": "q1",
+    "p": 2
+   },
+   "b": {
+    "j": "j1"
+   },
+   "vias": []
+  },
+  {
+   "id": "w6",
+   "a": {
+    "j": "j1"
+   },
+   "b": {
+    "c": "q2",
+    "p": 2
+   },
+   "vias": []
+  },
+  {
+   "id": "w7",
+   "a": {
+    "j": "j1"
+   },
+   "b": {
+    "c": "rl",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w8",
+   "a": {
+    "c": "rl",
+    "p": 1
+   },
+   "b": {
+    "c": "g3",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w9",
+   "a": {
+    "c": "vcc",
+    "p": 0
+   },
+   "b": {
+    "c": "q1",
+    "p": 1
+   },
+   "vias": [
+    {
+     "x": 320,
+     "y": 80
+    }
+   ]
+  },
+  {
+   "id": "w10",
+   "a": {
+    "c": "q2",
+    "p": 1
+   },
+   "b": {
+    "c": "vee",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w11",
+   "a": {
+    "c": "vee",
+    "p": 1
+   },
+   "b": {
+    "c": "g4",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w12",
+   "a": {
+    "c": "vin",
+    "p": 0
+   },
+   "b": {
+    "c": "rin",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w13",
+   "a": {
+    "c": "rin",
+    "p": 1
+   },
+   "b": {
+    "j": "j4"
+   },
+   "vias": []
+  },
+  {
+   "id": "w14",
+   "a": {
+    "j": "j4"
+   },
+   "b": {
+    "c": "q1",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 220,
+     "y": 160
+    }
+   ]
+  },
+  {
+   "id": "w15",
+   "a": {
+    "j": "j4"
+   },
+   "b": {
+    "c": "q2",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 220,
+     "y": 280
+    }
+   ]
+  }
+ ],
+ "junctions": [
+  {
+   "id": "j1",
+   "x": 320,
+   "y": 220
+  },
+  {
+   "id": "j4",
+   "x": 220,
+   "y": 220
+  }
+ ],
+ "simulationProfiles": [
+  {
+   "version": 1,
+   "id": "electronic_circuits-m6-pushpull-1",
+   "name": "DC operating point, VIN = +5 V",
+   "mode": "op",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.005,
+   "step": 1e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vcc",
+   "sources": {
+    "vcc": {
+     "wave": "dc",
+     "dc": 5.0,
+     "amp": 5.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    },
+    "vee": {
+     "wave": "dc",
+     "dc": -5.0,
+     "amp": 5.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    },
+    "vin": {
+     "wave": "dc",
+     "dc": 5.0,
+     "amp": 5.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "v",
+     "plus": {
+      "c": "vin",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "rl",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "i",
+     "component": "rl",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  }
+ ],
+ "experimentNotes": "Module 6.7 walkthrough: β = 100, VBE = 0.7 V, VIN = 5 V, RIN = 10 kΩ, RL = 1 kΩ, ±5 V. Q1 conducts, Q2 is off: VO = (VIN − 0.7)/(1 + RIN/((β+1)RL)) = 3.913 V. The exponential model gives a slightly larger VBE at 3.9 mA, so expect about 3.9 V.",
+ "activeSimulationProfile": "electronic_circuits-m6-pushpull-1"
+}

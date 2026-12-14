@@ -1,0 +1,116 @@
+/* Electronic Circuits · Module 8 Configuration Studio */
+.m8s{--m8s-teal:#0d9488;--m8s-rose:#be185d;--m8s-amber:#b45309;--m8s-violet:#6d28d9;--m8s-fault:#dc2626;
+  background:var(--panel,#fff);border:1px solid var(--line,#dbe3ec);border-radius:16px;padding:18px;margin:18px 0 22px;color:var(--ink,#142033)}
+body.dark .m8s{--m8s-teal:#2dd4bf;--m8s-rose:#f472b6;--m8s-amber:#fbbf24;--m8s-violet:#a78bfa;--m8s-fault:#f87171}
+.m8s-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+
+/* tabs: VOLT category letter + label */
+.m8s-tabs{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:12px;border-bottom:1px solid var(--line,#dbe3ec);margin-bottom:14px}
+.m8s-tab{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line,#cbd5e1);background:var(--bg,#f8fafc);color:var(--ink,#0f172a);
+  font:600 13px 'Space Grotesk',sans-serif;padding:6px 12px 6px 6px;border-radius:999px;cursor:pointer}
+.m8s-tab:hover{border-color:var(--m8s-teal)}
+.m8s-tab[aria-selected="true"]{background:var(--m8s-teal);border-color:var(--m8s-teal);color:#fff}
+body.dark .m8s-tab[aria-selected="true"]{color:#04201c}
+.m8s-cat{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font:700 11px 'Space Grotesk',sans-serif;
+  background:rgba(13,148,136,.13);color:var(--m8s-teal)}
+.m8s-tab[aria-selected="true"] .m8s-cat{background:rgba(255,255,255,.25);color:inherit}
+
+.m8s-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:16px;align-items:start}
+.m8s{container-type:inline-size}
+@container (max-width:980px){.m8s-grid{grid-template-columns:1fr}.m8s-sliders{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));column-gap:22px}}
+.m8s-main{min-width:0}
+.m8s-sub{margin-bottom:10px}
+.m8s-fig{background:var(--bg,#f8fafc);border:1px solid var(--line,#dbe3ec);border-radius:12px;padding:10px;display:grid;gap:8px}
+.m8s-svg{display:block;width:100%;height:auto;color:var(--ink,#142033);overflow:visible}
+.m8s-cap{margin:.6rem .2rem 0;font-size:.92rem;line-height:1.55;color:var(--muted,#5d706d)}
+.m8s-cap b{color:var(--ink,#142033);font-weight:650}
+
+/* buttons, pills, lists */
+.m8s-pills,.m8s-row,.m8s-list{display:flex;flex-wrap:wrap;gap:6px}
+.m8s-list{flex-direction:column;align-items:stretch;margin:6px 0 10px}
+.m8s-btn{border:1px solid var(--line,#cbd5e1);background:var(--bg,#f8fafc);color:var(--ink,#0f172a);font:600 12.5px 'Space Grotesk',sans-serif;
+  padding:6px 11px;border-radius:9px;cursor:pointer;text-align:left}
+.m8s-btn:hover:not(:disabled){border-color:var(--m8s-teal)}
+.m8s-btn.is-on{background:var(--m8s-teal);border-color:var(--m8s-teal);color:#fff}
+body.dark .m8s-btn.is-on{color:#04201c}
+.m8s .m8s-btn.m8s-go{background:var(--m8s-teal);border-color:var(--m8s-teal);color:#fff;margin-top:8px}
+body.dark .m8s .m8s-btn.m8s-go{color:#04201c}
+.m8s-btn:disabled{cursor:default;opacity:.55}
+.m8s-btn.is-on:disabled{opacity:1}
+.m8s-btn:focus-visible,.m8s-tab:focus-visible,.m8s-chip:focus-visible{outline:2px solid var(--m8s-teal);outline-offset:2px}
+
+/* side panel */
+.m8s-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.m8s-panel{font-size:13.5px;line-height:1.55}
+.m8s-panel p{margin:0 0 8px}
+.m8s-kicker{font:700 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#64748b);margin:4px 0 6px!important}
+.m8s-prompt{font-weight:600}
+.m8s-steps{margin:0;padding-left:20px;display:grid;gap:6px}
+.m8s-steps li.is-on{font-weight:650;color:var(--m8s-teal)}
+.m8s-steps li.is-done{color:var(--muted,#64748b)}
+.m8s-read{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line,#dbe3ec);font-size:13px}
+.m8s-read b{font-family:'IBM Plex Mono',monospace;color:var(--m8s-teal)}
+.m8s-note{padding:9px 11px;border-radius:8px;border-left:3px solid var(--m8s-teal);background:rgba(13,148,136,.09);margin-top:10px!important}
+.m8s-note.warn{border-left-color:var(--m8s-amber);background:rgba(217,119,6,.10)}
+.m8s-reveal{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--m8s-teal);background:rgba(13,148,136,.07)}
+.m8s-reveal.warn{border-color:var(--m8s-amber);background:rgba(217,119,6,.08)}
+.m8s-reveal p{margin:6px 0 0!important}
+.m8s-score{font:700 22px 'Space Grotesk',sans-serif;color:var(--m8s-teal)}
+
+/* meters and sliders */
+.m8s .m8-meter .k{text-transform:none;font-size:12px}
+.m8s-meters{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.m8s-bias{margin:0;font-size:12.5px;color:var(--muted,#64748b)}
+.m8s-bias.warn{color:var(--m8s-amber);font-weight:600}
+.m8s-sliders{display:grid;gap:9px;padding-top:10px;border-top:1px solid var(--line,#dbe3ec)}
+.m8s-sl{display:block}
+.m8s-sl-head{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;margin-bottom:2px}
+.m8s-sl-head output{font-family:'IBM Plex Mono',monospace;color:var(--m8s-teal);font-weight:700}
+.m8s-sl input{width:100%;accent-color:var(--m8s-teal)}
+
+/* equation map */
+.m8s-eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:19px 'Times New Roman',Times,serif;padding:6px 4px}
+.m8s-chip{font:italic 19px 'Times New Roman',Times,serif;border:2px solid var(--chip);color:var(--chip);background:var(--panel,#fff);border-radius:9px;padding:1px 10px;cursor:pointer}
+.m8s-chip[aria-pressed="true"]{background:var(--chip);color:var(--panel,#fff)}
+.m8s-bar{display:grid;grid-template-columns:42px 1fr 40px;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+.m8s-bar i{display:block;height:9px;border-radius:99px;background:var(--line,#dbe3ec);overflow:hidden}
+.m8s-bar i b{display:block;height:100%}
+.m8s-bar em{font:600 12px 'IBM Plex Mono',monospace;font-style:normal;text-align:right}
+
+/* X-ray current flow */
+.m8s-pills-2{margin-top:6px}
+.m8s-xr-ctl{margin:10px 0 6px;align-items:center}
+.m8s-xr-ctl .m8s-btn.m8s-go{margin-top:0;min-width:84px;text-align:center}
+[data-xr-dots] circle{pointer-events:none}
+
+/* Circuit Studio link hint */
+.m8-cs-lens{margin-top:4px;font-size:12px;font-weight:600;color:var(--m8s-teal,#0d9488)}
+body.dark .m8-cs-lens{color:#2dd4bf}
+/* section tools (Overview, Characterizing, Comparison, Design) */
+.m8x .m8s-pills{margin-bottom:8px}
+.m8x-sliders{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));column-gap:22px;margin-top:12px}
+.m8x-note{margin:4px 0 10px!important;font-size:13.5px;color:var(--muted,#5d706d)}
+.m8x-rank{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.m8x-order{margin:6px 0 10px;padding-left:4px;list-style:none;display:grid;gap:4px}
+.m8x-muted{color:var(--muted,#5d706d);font-style:italic}
+.m8x-tablewrap{overflow-x:auto;margin:6px 0 10px}
+.m8x-table{width:100%;min-width:0;border-collapse:collapse;font-size:13.5px}
+.m8x-table th,.m8x-table td{padding:6px 8px;border-bottom:1px solid var(--line,#dbe3ec);text-align:left}
+.m8x-table th{font:700 11px 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--muted,#5d706d)}
+.m8x-table tr.ok td:last-child{color:var(--m8s-teal);font-weight:700}
+.m8x-table tr.bad td:last-child{color:var(--m8s-fault);font-weight:700}
+.m8x-slots{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 12px}
+.m8x-slot{display:grid;gap:3px;font-size:12.5px;font-weight:600}
+.m8x-slot select{font:inherit;font-weight:500;padding:5px 8px;border-radius:8px;border:1px solid var(--line,#dbe3ec);background:var(--panel,#fff);color:inherit}
+.m8x-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 12px}
+.m8x-hop{display:flex;align-items:center;gap:6px}
+.m8x-card{display:grid;gap:2px;min-width:118px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--m8s-teal);font-size:12.5px;background:rgba(13,148,136,.06)}
+.m8x-card b{font-size:13.5px}
+.m8x-card.bjt{border-color:var(--m8s-violet);background:rgba(109,40,217,.06)}
+.m8x-card.src{border-style:dashed;border-color:var(--line,#cfd8d4);background:none}
+.m8x-link{display:grid;justify-items:center;font-size:11px;color:var(--muted,#5d706d);min-width:56px}
+.m8x-link::after{content:'→';font-size:18px;line-height:1;color:var(--muted,#5d706d)}
+.m8x-link b{font:700 12.5px 'IBM Plex Mono',monospace;color:var(--m8s-teal)}
+.m8x-link.lossy b{color:var(--m8s-amber)}
+.m8x-meters{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.m8s .m8s-btn.is-answer{border-color:var(--m8s-teal);border-width:2px;font-weight:700}

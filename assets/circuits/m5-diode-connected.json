@@ -1,0 +1,326 @@
+{
+ "format": "circuit-studio",
+ "version": 1,
+ "savedWith": "Electronic Circuits module",
+ "name": "Module 5.3 · Diode-connected NMOS and saturation edge",
+ "components": [
+  {
+   "id": "q1",
+   "type": "nmos",
+   "x": 300,
+   "y": 240,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "Q1",
+   "value": "NMOS",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   },
+   "deviceModel": {
+    "vth": 0.5,
+    "kn": 1.5999999999999999,
+    "lambda": 0.0
+   }
+  },
+  {
+   "id": "q2",
+   "type": "nmos",
+   "x": 500,
+   "y": 240,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "Q2",
+   "value": "NMOS",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   },
+   "deviceModel": {
+    "vth": 0.5,
+    "kn": 1.5999999999999999,
+    "lambda": 0.0
+   }
+  },
+  {
+   "id": "r",
+   "type": "resistor",
+   "x": 320,
+   "y": 140,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "R",
+   "value": "13.89 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "r2",
+   "type": "resistor",
+   "x": 520,
+   "y": 140,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "R2",
+   "value": "20.83 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "vdd",
+   "type": "voltage",
+   "x": 680,
+   "y": 140,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VDD",
+   "value": "1.8 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g1",
+   "type": "ground",
+   "x": 680,
+   "y": 220,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G1",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g2",
+   "type": "ground",
+   "x": 320,
+   "y": 320,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G2",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g3",
+   "type": "ground",
+   "x": 520,
+   "y": 320,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G3",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "a": {
+    "c": "vdd",
+    "p": 1
+   },
+   "b": {
+    "c": "g1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w2",
+   "a": {
+    "c": "vdd",
+    "p": 0
+   },
+   "b": {
+    "c": "r2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w3",
+   "a": {
+    "c": "r2",
+    "p": 0
+   },
+   "b": {
+    "c": "r",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w4",
+   "a": {
+    "c": "r",
+    "p": 1
+   },
+   "b": {
+    "c": "q1",
+    "p": 1
+   },
+   "vias": []
+  },
+  {
+   "id": "w5",
+   "a": {
+    "c": "r2",
+    "p": 1
+   },
+   "b": {
+    "c": "q2",
+    "p": 1
+   },
+   "vias": []
+  },
+  {
+   "id": "w6",
+   "a": {
+    "c": "q1",
+    "p": 0
+   },
+   "b": {
+    "c": "q1",
+    "p": 1
+   },
+   "vias": [
+    {
+     "x": 260,
+     "y": 200
+    }
+   ]
+  },
+  {
+   "id": "w7",
+   "a": {
+    "c": "q1",
+    "p": 1
+   },
+   "b": {
+    "c": "q2",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 460,
+     "y": 200
+    }
+   ]
+  },
+  {
+   "id": "w8",
+   "a": {
+    "c": "q1",
+    "p": 2
+   },
+   "b": {
+    "c": "g2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w9",
+   "a": {
+    "c": "q2",
+    "p": 2
+   },
+   "b": {
+    "c": "g3",
+    "p": 0
+   },
+   "vias": []
+  }
+ ],
+ "junctions": [],
+ "simulationProfiles": [
+  {
+   "version": 1,
+   "id": "electronic_circuits-m5-diode-connected-1",
+   "name": "DC operating point",
+   "mode": "op",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.005,
+   "step": 1e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vdd",
+   "sources": {
+    "vdd": {
+     "wave": "dc",
+     "dc": 1.8,
+     "amp": 1.8,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "v",
+     "plus": {
+      "c": "q1",
+      "p": 1
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "q2",
+      "p": 1
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "i",
+     "component": "q1",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  }
+ ],
+ "experimentNotes": "Module 5.3 walkthrough: VDD = 1.8 V, Vtn = 0.5 V, µnCox = 0.4 mA/V², W/L = 0.72/0.18 → kn = 1.6 mA/V². (a) VD = 0.8 V → ID = 72 µA, R = 13.89 kΩ. (b) Q2 at the edge of saturation: VD2 = VG − Vt = 0.3 V → R2 = 20.83 kΩ.",
+ "activeSimulationProfile": "electronic_circuits-m5-diode-connected-1"
+}

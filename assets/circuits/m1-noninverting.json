@@ -1,0 +1,331 @@
+{
+ "format": "circuit-studio",
+ "version": 1,
+ "savedWith": "Electronic Circuits module",
+ "name": "Module 1.3 · Noninverting amplifier",
+ "components": [
+  {
+   "id": "u1",
+   "type": "opamp",
+   "x": 400,
+   "y": 180,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "U1",
+   "value": "Ideal op amp",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "vi",
+   "type": "voltage",
+   "x": 260,
+   "y": 280,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "Vi",
+   "value": "1 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g1",
+   "type": "ground",
+   "x": 260,
+   "y": 360,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G1",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "r1",
+   "type": "resistor",
+   "x": 220,
+   "y": 160,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "R1",
+   "value": "10 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "rf",
+   "type": "resistor",
+   "x": 400,
+   "y": 100,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "Rf",
+   "value": "40 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g2",
+   "type": "ground",
+   "x": 180,
+   "y": 200,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G2",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "a": {
+    "c": "vi",
+    "p": 1
+   },
+   "b": {
+    "c": "g1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w3",
+   "a": {
+    "c": "u1",
+    "p": 0
+   },
+   "b": {
+    "j": "j2"
+   },
+   "vias": []
+  },
+  {
+   "id": "w4",
+   "a": {
+    "j": "j2"
+   },
+   "b": {
+    "c": "r1",
+    "p": 1
+   },
+   "vias": []
+  },
+  {
+   "id": "w5",
+   "a": {
+    "c": "r1",
+    "p": 0
+   },
+   "b": {
+    "c": "g2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w6",
+   "a": {
+    "j": "j2"
+   },
+   "b": {
+    "c": "rf",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 300,
+     "y": 100
+    }
+   ]
+  },
+  {
+   "id": "w7",
+   "a": {
+    "c": "rf",
+    "p": 1
+   },
+   "b": {
+    "c": "u1",
+    "p": 2
+   },
+   "vias": [
+    {
+     "x": 460,
+     "y": 100
+    }
+   ]
+  },
+  {
+   "id": "w8",
+   "a": {
+    "c": "vi",
+    "p": 0
+   },
+   "b": {
+    "c": "u1",
+    "p": 1
+   },
+   "vias": [
+    {
+     "x": 260,
+     "y": 200
+    }
+   ]
+  }
+ ],
+ "junctions": [
+  {
+   "id": "j2",
+   "x": 300,
+   "y": 160
+  }
+ ],
+ "simulationProfiles": [
+  {
+   "version": 1,
+   "id": "electronic_circuits-m1-noninverting-1",
+   "name": "DC check: vi = 1.0 V",
+   "mode": "op",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.005,
+   "step": 1e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vi",
+   "sources": {
+    "vi": {
+     "wave": "dc",
+     "dc": 1.0,
+     "amp": 1.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "v",
+     "plus": {
+      "c": "vi",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "u1",
+      "p": 2
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  },
+  {
+   "version": 1,
+   "id": "electronic_circuits-m1-noninverting-2",
+   "name": "1 kHz sine, 1.0 V peak",
+   "mode": "tran",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.003,
+   "step": 5e-06,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vi",
+   "sources": {
+    "vi": {
+     "wave": "sine",
+     "dc": 0,
+     "amp": 1.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "v",
+     "plus": {
+      "c": "vi",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "u1",
+      "p": 2
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  }
+ ],
+ "experimentNotes": "Module 1.3 worked example: Av = 1 + Rf/R1 = 5.00, vi = 1.0 V → vo = 5.0 V, in phase with the input.",
+ "activeSimulationProfile": "electronic_circuits-m1-noninverting-1"
+}

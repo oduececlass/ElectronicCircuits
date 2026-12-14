@@ -1,0 +1,448 @@
+{
+ "format": "circuit-studio",
+ "version": 1,
+ "savedWith": "Electronic Circuits module",
+ "name": "Module 5.8 · Complementary MOS pair, vI = −2 V",
+ "components": [
+  {
+   "id": "qn",
+   "type": "nmos",
+   "x": 300,
+   "y": 160,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "QN",
+   "value": "NMOS",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   },
+   "deviceModel": {
+    "vth": 1,
+    "kn": 1,
+    "lambda": 0.0
+   }
+  },
+  {
+   "id": "qp",
+   "type": "pmos",
+   "x": 300,
+   "y": 280,
+   "rotation": 180,
+   "mirror": true,
+   "ref": "QP",
+   "value": "PMOS",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   },
+   "deviceModel": {
+    "vth": 1,
+    "kn": 1,
+    "lambda": 0.0
+   }
+  },
+  {
+   "id": "r",
+   "type": "resistor",
+   "x": 420,
+   "y": 220,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "R",
+   "value": "10 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "vdd",
+   "type": "voltage",
+   "x": 560,
+   "y": 120,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VDD",
+   "value": "2.5 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g1",
+   "type": "ground",
+   "x": 560,
+   "y": 200,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G1",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "vss",
+   "type": "voltage",
+   "x": 320,
+   "y": 400,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VSS",
+   "value": "-2.5 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "vi",
+   "type": "voltage",
+   "x": 100,
+   "y": 260,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "vI",
+   "value": "-2 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g2",
+   "type": "ground",
+   "x": 100,
+   "y": 340,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G2",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g3",
+   "type": "ground",
+   "x": 460,
+   "y": 260,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G3",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g4",
+   "type": "ground",
+   "x": 320,
+   "y": 480,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G4",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w2",
+   "a": {
+    "c": "vdd",
+    "p": 1
+   },
+   "b": {
+    "c": "g1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w3",
+   "a": {
+    "c": "vi",
+    "p": 1
+   },
+   "b": {
+    "c": "g2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w5",
+   "a": {
+    "c": "qn",
+    "p": 2
+   },
+   "b": {
+    "j": "j1"
+   },
+   "vias": []
+  },
+  {
+   "id": "w6",
+   "a": {
+    "j": "j1"
+   },
+   "b": {
+    "c": "qp",
+    "p": 2
+   },
+   "vias": []
+  },
+  {
+   "id": "w7",
+   "a": {
+    "j": "j1"
+   },
+   "b": {
+    "c": "r",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w8",
+   "a": {
+    "c": "r",
+    "p": 1
+   },
+   "b": {
+    "c": "g3",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w9",
+   "a": {
+    "c": "vdd",
+    "p": 0
+   },
+   "b": {
+    "c": "qn",
+    "p": 1
+   },
+   "vias": [
+    {
+     "x": 320,
+     "y": 80
+    }
+   ]
+  },
+  {
+   "id": "w10",
+   "a": {
+    "c": "qp",
+    "p": 1
+   },
+   "b": {
+    "c": "vss",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w11",
+   "a": {
+    "c": "vss",
+    "p": 1
+   },
+   "b": {
+    "c": "g4",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w12",
+   "a": {
+    "c": "vi",
+    "p": 0
+   },
+   "b": {
+    "j": "j4"
+   },
+   "vias": []
+  },
+  {
+   "id": "w13",
+   "a": {
+    "j": "j4"
+   },
+   "b": {
+    "c": "qn",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 200,
+     "y": 160
+    }
+   ]
+  },
+  {
+   "id": "w14",
+   "a": {
+    "j": "j4"
+   },
+   "b": {
+    "c": "qp",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 200,
+     "y": 280
+    }
+   ]
+  }
+ ],
+ "junctions": [
+  {
+   "id": "j1",
+   "x": 320,
+   "y": 220
+  },
+  {
+   "id": "j4",
+   "x": 200,
+   "y": 220
+  }
+ ],
+ "simulationProfiles": [
+  {
+   "version": 1,
+   "id": "electronic_circuits-m5-complementary-1",
+   "name": "DC operating point, vI = −2 V",
+   "mode": "op",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.005,
+   "step": 1e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vdd",
+   "sources": {
+    "vdd": {
+     "wave": "dc",
+     "dc": 2.5,
+     "amp": 2.5,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    },
+    "vss": {
+     "wave": "dc",
+     "dc": -2.5,
+     "amp": 2.5,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    },
+    "vi": {
+     "wave": "dc",
+     "dc": -2.0,
+     "amp": 2.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "v",
+     "plus": {
+      "c": "vi",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "r",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "i",
+     "component": "qp",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  }
+ ],
+ "experimentNotes": "Module 5.8 walkthrough: kn = kp = 0.5 mA/V² × 2 = 1 mA/V², Vtn = −Vtp = 1 V, ±2.5 V, R = 10 kΩ, vI = −2 V. QN off, QP saturated: vO = -0.6417 V, iDP = 64.2 µA.",
+ "activeSimulationProfile": "electronic_circuits-m5-complementary-1"
+}

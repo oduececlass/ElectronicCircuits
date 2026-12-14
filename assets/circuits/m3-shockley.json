@@ -1,0 +1,208 @@
+{
+ "format": "circuit-studio",
+ "version": 1,
+ "savedWith": "Electronic Circuits module",
+ "name": "Module 3.4 · Shockley diode operating point",
+ "components": [
+  {
+   "id": "vs",
+   "type": "voltage",
+   "x": 100,
+   "y": 200,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VS",
+   "value": "10 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g1",
+   "type": "ground",
+   "x": 100,
+   "y": 280,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G1",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "r",
+   "type": "resistor",
+   "x": 220,
+   "y": 120,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "R",
+   "value": "10 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "d1",
+   "type": "diode",
+   "x": 300,
+   "y": 180,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "D1",
+   "value": "1 nA",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g2",
+   "type": "ground",
+   "x": 300,
+   "y": 260,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G2",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "a": {
+    "c": "vs",
+    "p": 1
+   },
+   "b": {
+    "c": "g1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w2",
+   "a": {
+    "c": "vs",
+    "p": 0
+   },
+   "b": {
+    "c": "r",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 100,
+     "y": 120
+    }
+   ]
+  },
+  {
+   "id": "w3",
+   "a": {
+    "c": "r",
+    "p": 1
+   },
+   "b": {
+    "c": "d1",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 300,
+     "y": 120
+    }
+   ]
+  },
+  {
+   "id": "w4",
+   "a": {
+    "c": "d1",
+    "p": 1
+   },
+   "b": {
+    "c": "g2",
+    "p": 0
+   },
+   "vias": []
+  }
+ ],
+ "junctions": [],
+ "simulationProfiles": [
+  {
+   "version": 1,
+   "id": "electronic_circuits-m3-shockley-1",
+   "name": "DC operating point",
+   "mode": "op",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.005,
+   "step": 1e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vs",
+   "sources": {
+    "vs": {
+     "wave": "dc",
+     "dc": 10.0,
+     "amp": 10.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "v",
+     "plus": {
+      "c": "d1",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "i",
+     "component": "d1",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  }
+ ],
+ "experimentNotes": "Module 3.4 worked nonlinear solution: VS = 10 V, R = 10 kΩ, IS = 1 nA, n = 2, T = 300 K → VD = 0.7105 V, ID = 0.9289 mA.",
+ "activeSimulationProfile": "electronic_circuits-m3-shockley-1",
+ "settings": {
+  "diodeN": 2,
+  "diodeVT": 25.852
+ }
+}

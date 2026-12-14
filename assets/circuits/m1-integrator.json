@@ -1,0 +1,266 @@
+{
+ "format": "circuit-studio",
+ "version": 1,
+ "savedWith": "Electronic Circuits module",
+ "name": "Module 1.6 · Inverting integrator",
+ "components": [
+  {
+   "id": "vi",
+   "type": "voltage",
+   "x": 100,
+   "y": 260,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "Vi",
+   "value": "0.5 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g1",
+   "type": "ground",
+   "x": 100,
+   "y": 340,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G1",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "r",
+   "type": "resistor",
+   "x": 220,
+   "y": 140,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "R",
+   "value": "10 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "u1",
+   "type": "opamp",
+   "x": 400,
+   "y": 160,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "U1",
+   "value": "Ideal op amp",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "c",
+   "type": "capacitor",
+   "x": 400,
+   "y": 40,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "C",
+   "value": "100 nF",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g2",
+   "type": "ground",
+   "x": 340,
+   "y": 220,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G2",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "a": {
+    "c": "vi",
+    "p": 1
+   },
+   "b": {
+    "c": "g1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w3",
+   "a": {
+    "c": "r",
+    "p": 1
+   },
+   "b": {
+    "j": "j2"
+   },
+   "vias": []
+  },
+  {
+   "id": "w4",
+   "a": {
+    "j": "j2"
+   },
+   "b": {
+    "c": "u1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w5",
+   "a": {
+    "j": "j2"
+   },
+   "b": {
+    "c": "c",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 300,
+     "y": 40
+    }
+   ]
+  },
+  {
+   "id": "w6",
+   "a": {
+    "c": "c",
+    "p": 1
+   },
+   "b": {
+    "c": "u1",
+    "p": 2
+   },
+   "vias": [
+    {
+     "x": 460,
+     "y": 40
+    }
+   ]
+  },
+  {
+   "id": "w7",
+   "a": {
+    "c": "u1",
+    "p": 1
+   },
+   "b": {
+    "c": "g2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w8",
+   "a": {
+    "c": "vi",
+    "p": 0
+   },
+   "b": {
+    "c": "r",
+    "p": 0
+   },
+   "vias": [
+    {
+     "x": 100,
+     "y": 140
+    }
+   ]
+  }
+ ],
+ "junctions": [
+  {
+   "id": "j2",
+   "x": 300,
+   "y": 140
+  }
+ ],
+ "simulationProfiles": [
+  {
+   "version": 1,
+   "id": "electronic_circuits-m1-integrator-1",
+   "name": "0.5 V step input, 3 ms",
+   "mode": "tran",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.003,
+   "step": 1e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vi",
+   "sources": {
+    "vi": {
+     "wave": "pulse",
+     "dc": 0,
+     "amp": 0.5,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 0.5,
+     "rise": 1e-06,
+     "fall": 1e-06,
+     "width": 1,
+     "period": 2,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "v",
+     "plus": {
+      "c": "vi",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "u1",
+      "p": 2
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  }
+ ],
+ "experimentNotes": "Module 1.6 worked example: Vi = 0.50 V, R = 10 kΩ, C = 0.10 µF, RC = 1.0 ms, slope −0.50 V/ms, vo(0) = 0 → vo(2.0 ms) = −1.0 V.",
+ "activeSimulationProfile": "electronic_circuits-m1-integrator-1"
+}

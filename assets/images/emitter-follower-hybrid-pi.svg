@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-labelledby="title desc">
+<title id="title">Emitter follower — small-signal hybrid-π model</title>
+<desc id="desc">The signal source feeds the base through its source resistance. The hybrid-pi resistance connects base to emitter. A dependent current source points from the AC-grounded collector to the emitter. The emitter resistor connects output to ground.</desc>
+<rect width="760" height="360" fill="white"/>
+<g fill="none" stroke="#172d32" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 185V167H132l5 -9 9 18 9 -18 9 18 9 -18 9 18 5 -9H288"/>
+<circle cx="80" cy="212" r="27"/><path d="M80 239V303m-13 0h26m-21 5h16m-12 5h8"/>
+<path d="M288 167h43l5 -9 9 18 9 -18 9 18 9 -18 9 18 5 -9H645"/>
+<path d="M501 72v11m-14 -11h28m-23 -6h18m-13 -6h8M501 83l26 33 -26 33 -26 -33zM501 149v18"/>
+<path d="M501 99v30m-6 -8 6 9 6 -9" stroke="#087768"/>
+<path d="M501 167v36l-9 5 18 9 -18 9 18 9 -18 9 18 9 -9 5v45m-13 0h26m-21 5h16m-12 5h8"/>
+<circle cx="651" cy="167" r="6" fill="white"/>
+</g>
+<g fill="#172d32" font-family="Arial,sans-serif" font-size="19">
+<text x="32" y="34" font-size="22" font-weight="bold">Emitter follower · small-signal hybrid-π model</text>
+<text x="141" y="142">R<tspan baseline-shift="sub" font-size="13">sig</tspan></text><text x="272" y="140">B</text><text x="345" y="139">r<tspan baseline-shift="sub" font-size="13">π</tspan></text>
+<text x="319" y="201">+</text><text x="348" y="201">v<tspan baseline-shift="sub" font-size="13">π</tspan></text><text x="389" y="201">−</text>
+<text x="536" y="121" fill="#087768">g<tspan baseline-shift="sub" font-size="13">m</tspan> v<tspan baseline-shift="sub" font-size="13">π</tspan></text>
+<text x="531" y="74">C · AC ground</text><text x="516" y="191">E</text><text x="525" y="236">R<tspan baseline-shift="sub" font-size="13">E</tspan></text>
+<text x="668" y="173">v<tspan baseline-shift="sub" font-size="13">o</tspan></text>
+<text x="24" y="219">v<tspan baseline-shift="sub" font-size="13">sig</tspan></text><text x="80" y="207" text-anchor="middle">+</text><text x="80" y="230" text-anchor="middle">−</text>
+</g><g fill="#172d32"><circle cx="288" cy="167" r="4"/><circle cx="501" cy="167" r="4"/></g></svg>

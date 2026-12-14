@@ -1,0 +1,328 @@
+{
+ "format": "circuit-studio",
+ "version": 1,
+ "savedWith": "Electronic Circuits module",
+ "name": "Module 5.7 · PMOS bias network",
+ "components": [
+  {
+   "id": "m1",
+   "type": "pmos",
+   "x": 300,
+   "y": 160,
+   "rotation": 180,
+   "mirror": true,
+   "ref": "M1",
+   "value": "PMOS",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   },
+   "deviceModel": {
+    "vth": 1,
+    "kn": 1,
+    "lambda": 0.0
+   }
+  },
+  {
+   "id": "vdd",
+   "type": "voltage",
+   "x": 480,
+   "y": 80,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VDD",
+   "value": "5 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g1",
+   "type": "ground",
+   "x": 480,
+   "y": 160,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G1",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "rg1",
+   "type": "resistor",
+   "x": 200,
+   "y": 80,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "RG1",
+   "value": "200 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "rg2",
+   "type": "resistor",
+   "x": 200,
+   "y": 220,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "RG2",
+   "value": "300 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "rd",
+   "type": "resistor",
+   "x": 320,
+   "y": 260,
+   "rotation": 90,
+   "mirror": false,
+   "ref": "RD",
+   "value": "6 kΩ",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g2",
+   "type": "ground",
+   "x": 200,
+   "y": 300,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G2",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g3",
+   "type": "ground",
+   "x": 320,
+   "y": 340,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G3",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "a": {
+    "c": "vdd",
+    "p": 1
+   },
+   "b": {
+    "c": "g1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w4",
+   "a": {
+    "c": "vdd",
+    "p": 0
+   },
+   "b": {
+    "j": "j2"
+   },
+   "vias": []
+  },
+  {
+   "id": "w5",
+   "a": {
+    "j": "j2"
+   },
+   "b": {
+    "c": "rg1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w6",
+   "a": {
+    "j": "j2"
+   },
+   "b": {
+    "c": "m1",
+    "p": 2
+   },
+   "vias": []
+  },
+  {
+   "id": "w7",
+   "a": {
+    "c": "rg1",
+    "p": 1
+   },
+   "b": {
+    "j": "j3"
+   },
+   "vias": []
+  },
+  {
+   "id": "w8",
+   "a": {
+    "j": "j3"
+   },
+   "b": {
+    "c": "rg2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w9",
+   "a": {
+    "c": "rg2",
+    "p": 1
+   },
+   "b": {
+    "c": "g2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w10",
+   "a": {
+    "j": "j3"
+   },
+   "b": {
+    "c": "m1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w11",
+   "a": {
+    "c": "m1",
+    "p": 1
+   },
+   "b": {
+    "c": "rd",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w12",
+   "a": {
+    "c": "rd",
+    "p": 1
+   },
+   "b": {
+    "c": "g3",
+    "p": 0
+   },
+   "vias": []
+  }
+ ],
+ "junctions": [
+  {
+   "id": "j2",
+   "x": 320,
+   "y": 40
+  },
+  {
+   "id": "j3",
+   "x": 200,
+   "y": 160
+  }
+ ],
+ "simulationProfiles": [
+  {
+   "version": 1,
+   "id": "electronic_circuits-m5-pmos-1",
+   "name": "DC operating point",
+   "mode": "op",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.005,
+   "step": 1e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vdd",
+   "sources": {
+    "vdd": {
+     "wave": "dc",
+     "dc": 5.0,
+     "amp": 5.0,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "v",
+     "plus": {
+      "c": "m1",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "m1",
+      "p": 1
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "i",
+     "component": "m1",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  }
+ ],
+ "experimentNotes": "Module 5.7 walkthrough: VDD = 5 V, Vtp = −1 V, kp'(W/L) = 1 mA/V², target ID = 0.5 mA, VD = 3 V. VSG = 2 V → VG = 3 V (RG1 = 200 kΩ, RG2 = 300 kΩ), RD = 6 kΩ.",
+ "activeSimulationProfile": "electronic_circuits-m5-pmos-1"
+}

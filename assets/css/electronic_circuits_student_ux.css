@@ -1,0 +1,292 @@
+/* Electronic Circuits — student UX layer (shared across modules).
+ * Uses each module's own tokens (--blue, --panel, --line …) with safe fallbacks.
+ */
+:root {
+  --sx-accent: var(--blue, #2166d1);
+  --sx-accent-soft: color-mix(in srgb, var(--sx-accent) 12%, transparent);
+  --sx-danger: var(--red, #d63f3f);
+  --sx-surface: var(--panel, #fff);
+  --sx-field-bg: var(--panel-2, var(--panel2, var(--bg, #f4f7fb)));
+  --sx-line: var(--line, #d5dfec);
+  --sx-ink: var(--ink, #142033);
+  --sx-muted: var(--muted, #5f6f86);
+  --sx-radius: 10px;
+  --sx-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- hidden source-of-truth elements ---------- */
+.sx-hidden-range,
+.sx-hidden-readout {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  clip-path: inset(50%) !important;
+}
+
+/* ---------- concise value-field panel ---------- */
+.sx-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  margin: 4px 0 12px;
+}
+.sx-field-grid > .sx-field-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.sx-field-group .control-head {
+  margin: 0 0 4px;
+  min-height: 0;
+}
+.sx-field-group .control-head label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sx-muted);
+  line-height: 1.3;
+}
+
+.sx-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--sx-line);
+  background: var(--sx-field-bg);
+  transition: border-color .15s var(--sx-ease), box-shadow .15s var(--sx-ease), background .15s var(--sx-ease);
+}
+.sx-field:hover { border-color: color-mix(in srgb, var(--sx-accent) 50%, var(--sx-line)); }
+.sx-field:focus-within {
+  border-color: var(--sx-accent);
+  background: var(--sx-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sx-accent) 22%, transparent);
+}
+.sx-field:has(.sx-input[aria-invalid="true"]) {
+  border-color: var(--sx-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sx-danger) 18%, transparent);
+}
+.sx-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--sx-ink);
+  font: 600 15px/1 var(--mono, ui-monospace, "IBM Plex Mono", monospace);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.sx-affix {
+  flex: none;
+  font: 500 13px/1 var(--mono, ui-monospace, "IBM Plex Mono", monospace);
+  color: var(--sx-muted);
+}
+
+.sx-hint {
+  height: 0;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--sx-muted);
+  transition: height .15s var(--sx-ease);
+}
+.sx-field-group:focus-within .sx-hint,
+.sx-hint.is-error { height: 16px; margin-top: 3px; }
+.sx-hint.is-error { color: var(--sx-danger); font-weight: 600; }
+
+/* ---------- "Try an experiment" ---------- */
+.sx-scenarios {
+  margin: 4px 0 14px;
+  padding: 12px;
+  border-radius: var(--sx-radius);
+  border: 1px solid color-mix(in srgb, var(--sx-accent) 30%, var(--sx-line));
+  background: linear-gradient(180deg, var(--sx-accent-soft), transparent);
+}
+.sx-scenarios-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--sx-accent);
+  margin-bottom: 8px;
+}
+.sx-scenario-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.sx-scenario {
+  font: inherit;
+  cursor: pointer;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--sx-ink);
+  background: var(--sx-surface);
+  border: 1px solid var(--sx-line);
+  transition: background .15s var(--sx-ease), border-color .15s var(--sx-ease), transform .1s var(--sx-ease);
+}
+.sx-scenario:hover { border-color: var(--sx-accent); background: var(--sx-accent-soft); }
+.sx-scenario:active { transform: scale(.96); }
+.sx-scenario:focus-visible { outline: 2px solid var(--sx-accent); outline-offset: 2px; }
+.sx-scenario.is-active { border-color: var(--sx-accent); background: var(--sx-accent); color: #fff; }
+.sx-scenario-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sx-muted);
+}
+.sx-scenario-note b { color: var(--sx-ink); }
+
+@media (max-width: 720px) {
+  .sx-field { height: 42px; }
+  .sx-input { font-size: 16px; } /* 16px prevents iOS zoom on focus */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-field, .sx-hint, .sx-scenario { transition: none; }
+  .sx-scenario:active { transform: none; }
+}
+
+/* ---------- course-wide rollout: other modules' control markup ---------- */
+/* our grid spans the full width when it lands inside a module's own grid/flex row */
+.sx-field-grid { grid-column: 1 / -1; width: 100%; }
+.sx-field-group { min-width: 0; }
+.sx-field-group > .sx-field,
+.sx-field-group > .sx-hint { width: 100%; }
+/* labels that wrapped a slider become a small stacked label + field */
+label.sx-field-group { display: flex !important; flex-direction: column; align-items: stretch; gap: 4px; }
+label.sx-field-group > span:first-child,
+.sx-field-group .m7-slider-head,
+.sx-field-group .m8s-sl-head,
+.sx-field-group .m8-sl-head,
+.sx-field-group [class*="ctrl-top"],
+.sx-field-group .m3x-sh {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sx-muted);
+  line-height: 1.3;
+}
+
+/* dropdown for fixed value lists */
+.sx-select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  text-align: left;
+  padding-right: 18px;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235f6f86' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat right 2px center;
+}
+.sx-select option { color: #142033; background: #fff; }
+
+/* disabled source slider (e.g. "no load" ticked) */
+.sx-field.is-disabled { opacity: .5; }
+.sx-field.is-disabled .sx-input { cursor: not-allowed; }
+
+/* custom-formula sliders keep their physical readout visible beside the field */
+.sx-readout-note {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--sx-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* keep fields aligned in a row even when one label wraps to two lines */
+.sx-field-grid > .sx-field-group { display: flex; flex-direction: column; }
+.sx-field-grid > .sx-field-group > .sx-field { margin-top: auto; }
+
+/* ---------- typed number fields (Module 5 "Change circuit values") ---------- */
+/* beats module rules such as `.m5-values input.m5-circuit-value { width: 8em }` */
+.sx-field > input.sx-input[type="number"] {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--sx-ink);
+  font: 600 15px/1 var(--mono, ui-monospace, "IBM Plex Mono", monospace);
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.sx-field > input.sx-input[type="number"]::-webkit-inner-spin-button,
+.sx-field > input.sx-input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+@media (max-width: 720px) {
+  .sx-field > input.sx-input[type="number"] { font-size: 16px; }
+}
+
+/* ---------- section notebook: progress toward the final PDF ---------- */
+.ece-nb-progress { align-self: center; margin-left: auto; padding: 0 6px; font: 600 12px/1.2 var(--mono, ui-monospace, monospace); color: var(--sx-muted); }
+.ece-nb-progress.done { color: var(--sx-accent); }
+
+/* Common module reading, keyboard and practice controls */
+.ec-skip{position:fixed;left:12px;top:-120px;z-index:2147483002;padding:12px 18px;background:#fff;color:#103952;border:2px solid #075d54;border-radius:6px}
+.ec-skip:focus{top:12px}
+:is(.ec-watch,.ec-return,.course-jump,.quiz-q,.quiz-item,.quizq) :focus-visible{outline:3px solid #b45100;outline-offset:3px}
+body .ec-route,body .ece-quiz-policy{max-width:82ch;margin:16px 0 22px;padding:12px 16px;border-left:3px solid #0b8175;background:#e6f4f1;color:#163c43;border-radius:0 8px 8px 0;font:400 16px/1.6 var(--body,"Source Serif 4",Georgia,serif)}
+.ec-route strong{font:700 15px/1.5 var(--display,"Space Grotesk",system-ui);margin-right:6px}
+.ec-route span{display:block;margin-top:4px}
+body .ec-return{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+body .ec-return button{min-height:36px}
+body .ec-watch{margin:16px 0;border:1px solid #b6cbd9;border-radius:12px;color:var(--ink,#142033);background:var(--panel,#fff);overflow:hidden}
+.ec-watch summary{cursor:pointer;font:650 16px/1.55 var(--display,"Space Grotesk",system-ui);padding:14px 18px;list-style:none}
+.ec-watch summary::-webkit-details-marker{display:none}
+.ec-watch .ec-watch-icon{background:#a71627;color:#fff;font-size:12px;border-radius:6px;padding:3px 10px;margin-right:6px}
+.ec-watch .ec-watch-time{white-space:nowrap;font-size:14px}
+.ec-watch-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:24px;align-items:center;padding:0 18px 18px}
+.ec-watch-copy p{font-size:16px;line-height:1.55;margin:10px 0}
+.ec-watch-copy a{color:#075e78;text-decoration:underline;font-weight:600}
+.ec-watch-body iframe.course-youtube{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px}
+.ec-math-steps{display:grid;gap:5px;min-width:0;max-width:100%;margin-block:6px}
+.ec-math-steps>div,.m8-steps .equation{min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:3px}
+.m8-theory,.m8-theory>*{min-width:0}
+body .sx-field>input.sx-input[type="number"]{min-height:30px}
+body button:is(.m4-eqd-term.t-avg,.m6-eqd-term.t-exp).active{color:white!important;background:#08687b!important}
+body button:is(.m8s-btn.is-on,.m8-pill.active,.m8s-tab[aria-selected=true],.m8-cs-btn,.m8s-tab.active,.m8s-tab.on),body a.m8-cs-btn{color:#fff!important;background-color:#08685f!important}
+:is(body.dark,html.dark,html[data-theme="dark"]) :is(.ec-route,.ece-quiz-policy){color:#e0f6f2;background:#123537;border-color:#57d5b9}
+:is(body.dark,html.dark,html[data-theme="dark"]) .ec-watch-copy a{color:#85deff}
+:is(body.dark,html.dark,html[data-theme="dark"]) .ec-watch{background:#111b2e;color:#edf3ff;border-color:#395476}
+:is(body.dark,html.dark,html[data-theme="dark"]) :is(.diff-value-badge,#diffV1CircuitValue,#diffV2CircuitValue){color:#b8dcff!important;background:#182e4a!important}
+:is(body.dark,html.dark,html[data-theme="dark"]) .m3x-slider.sx-field-group{color:#dce9ff!important}
+body.dark #m7CsDlBtn.m7-cs-btn.ghost{color:#b4f8e8!important;background:#153744!important;border-color:#70cbbb!important}
+:is(body.dark,html.dark,html[data-theme="dark"]) :is(.ec-watch,.ec-return,.course-jump,.quiz-q,.quiz-item,.quizq) :focus-visible{outline-color:#ffcc86}
+@media(max-width:760px){
+ .ec-watch-body{grid-template-columns:1fr;gap:12px;padding:0 12px 12px}
+ .ec-watch summary{padding:12px}
+ body .sx-field>input.sx-input[type="number"]{min-height:36px}
+ html{scroll-padding-bottom:72px}
+ body .module-files,body .eat-launch{bottom:calc(6px + env(safe-area-inset-bottom))!important;min-height:38px!important;padding:8px 12px!important;font-size:13px!important;box-shadow:0 1px 5px #14203333!important}
+ body .module-files{left:8px!important}body .eat-launch{right:8px!important}
+ body:has(.ece-nb-editor:focus) :is(.module-files,.eat-launch){visibility:hidden}
+ body main{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ body .m8-steps{padding-inline-start:1.2em}
+ .m8-steps>li,.m8-theory .equation,.m8-theory .m8-res>div{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .m8-theory .m8-res>div,.m8-steps mjx-container[display="true"]{overflow-x:auto;max-width:100%;padding-block:3px}
+ .ec-return button{flex:1 1 120px}
+}
+@media print{.ec-skip,.ec-return,.ec-watch iframe,.ec-watch-icon,.module-files,.eat-launch{display:none!important}.ec-watch-body{display:block}}
+
+
+html:not([data-theme="dark"]) body:not(.dark) .chapter .pan-hint{color:#455d73}
+body button.m8s-btn.m8s-go{background-color:#08685f!important;color:#fff!important}
+body:not(.dark) section.view li.is-on{color:#07645c!important}
+@media(max-width:1040px){
+ main#ec-lesson .topbar:has(.mobile-nav){position:static!important}
+ main#ec-lesson .topbar .mobile-nav{min-width:0}
+ main#ec-lesson .topbar .top-actions{flex-wrap:wrap}
+}
+@media(max-width:760px){
+ body .topbar{position:static!important}
+}

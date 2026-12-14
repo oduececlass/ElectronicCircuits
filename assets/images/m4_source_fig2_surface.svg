@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" role="img" aria-label="Enhancement nMOS and pMOS circuit symbols and MOSFET I_D versus V_DS output characteristics">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f9fbfe"/>
+      <stop offset="100%" stop-color="#f2f6fc"/>
+    </linearGradient>
+    <linearGradient id="triTint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2166d1" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#2166d1" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="satTint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#15966a" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#15966a" stop-opacity="0.12"/>
+    </linearGradient>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#142033"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2166d1"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b72b72"/>
+    </marker>
+    <style>
+      .title { font: 700 13px 'Inter', system-ui, -apple-system, sans-serif; letter-spacing: 0.04em; fill: #2166d1; }
+      .sub { font: 600 12px 'Inter', system-ui, sans-serif; fill: #4a5b73; }
+      .lbl { font: 700 13px 'Inter', system-ui, sans-serif; fill: #142033; }
+      .math { font: italic 700 13.5px 'Georgia', 'Times New Roman', serif; fill: #142033; }
+      .math-sm { font: italic 600 11.5px 'Georgia', 'Times New Roman', serif; fill: #33455e; }
+      .tag-tri { font: 700 11px 'Inter', system-ui, sans-serif; fill: #1d4ed8; letter-spacing: 0.05em; }
+      .tag-sat { font: 700 11px 'Inter', system-ui, sans-serif; fill: #0f766e; letter-spacing: 0.05em; }
+      .tag-cut { font: 700 11px 'Inter', system-ui, sans-serif; fill: #64748b; letter-spacing: 0.05em; }
+      @media (prefers-color-scheme:dark) {
+        .lbl,.math,.math-sm {fill:#edf2f7}
+        .sub,.tag-cut {fill:#b8c6da}
+        .title,.tag-tri {fill:#93c5fd}
+        .tag-sat {fill:#72dbc5}
+        [stroke="#142033"] {stroke:#edf2f7}
+        [fill="#142033"] {fill:#edf2f7}
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="0" y="0" width="980" height="420" rx="16" fill="none"/>
+
+  <!-- LEFT PANEL: ENHANCEMENT MOSFET CIRCUIT SYMBOLS -->
+  <rect x="18" y="18" width="334" height="384" rx="12" fill="none" stroke="#d5dfec" stroke-width="1.4"/>
+  <text x="34" y="42" class="title">1. ENHANCEMENT MOSFET SYMBOLS</text>
+
+  <!-- nMOS Symbol Card -->
+  <rect x="34" y="56" width="302" height="156" rx="10" fill="none" stroke="#dbe7f7" stroke-width="1.2"/>
+  <text x="48" y="77" class="lbl" fill="#1d4ed8">nMOS (Enhancement · V<tspan dy="3" font-size="10">t</tspan><tspan dy="-3"> &gt; 0)</tspan></text>
+  <text x="48" y="94" class="sub">Arrow on Source points OUT</text>
+
+  <!-- nMOS graphic centered around x=185, y=148 -->
+  <g stroke="#142033" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Gate lead & plate -->
+    <line x1="110" y1="168" x2="152" y2="168"/>
+    <line x1="152" y1="118" x2="152" y2="178"/>
+    <!-- Broken channel segments (enhancement) -->
+    <line x1="162" y1="116" x2="162" y2="132"/>
+    <line x1="162" y1="140" x2="162" y2="156"/>
+    <line x1="162" y1="164" x2="162" y2="180"/>
+    <!-- Drain lead -->
+    <polyline points="162,124 202,124 202,102"/>
+    <!-- Source lead -->
+    <polyline points="162,172 202,172 202,196"/>
+    <!-- Body tied to Source (dashed internal tie) -->
+    <polyline points="162,148 202,148 202,172" stroke-width="1.6" stroke="#64748b"/>
+    <!-- Outward arrow on Source -->
+    <polygon points="189,167 200,172 189,177" fill="#2166d1" stroke="none"/>
+  </g>
+  <!-- Current arrow I_D -->
+  <line x1="216" y1="104" x2="216" y2="128" stroke="#2166d1" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <text x="224" y="121" class="math" fill="#1d4ed8">I<tspan dy="3" font-size="10">D</tspan></text>
+  <text x="93" y="172" class="lbl">G</text>
+  <text x="208" y="106" class="lbl">D</text>
+  <text x="208" y="198" class="lbl">S</text>
+  <text x="242" y="154" class="math-sm">V<tspan dy="3" font-size="9">GS</tspan><tspan dy="-3"> &gt; V</tspan><tspan dy="3" font-size="9">t</tspan></text>
+  <text x="242" y="172" class="math-sm">i<tspan dy="3" font-size="9">G</tspan><tspan dy="-3"> = 0</tspan></text>
+
+  <!-- pMOS Symbol Card -->
+  <rect x="34" y="226" width="302" height="160" rx="10" fill="none" stroke="#f0d9e6" stroke-width="1.2"/>
+  <text x="48" y="247" class="lbl" fill="#b72b72">pMOS (Enhancement · V<tspan dy="3" font-size="10">t</tspan><tspan dy="-3"> &lt; 0)</tspan></text>
+  <text x="48" y="264" class="sub">Arrow on Source points IN</text>
+
+  <!-- pMOS graphic centered around x=185, y=318 -->
+  <g stroke="#142033" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Gate lead & plate -->
+    <line x1="110" y1="292" x2="152" y2="292"/>
+    <line x1="152" y1="286" x2="152" y2="346"/>
+    <!-- Broken channel segments -->
+    <line x1="162" y1="284" x2="162" y2="300"/>
+    <line x1="162" y1="308" x2="162" y2="324"/>
+    <line x1="162" y1="332" x2="162" y2="348"/>
+    <!-- Source lead (top) -->
+    <polyline points="162,292 202,292 202,272"/>
+    <!-- Drain lead (bottom) -->
+    <polyline points="162,340 202,340 202,366"/>
+    <!-- Body tied to Source -->
+    <polyline points="162,316 202,316 202,292" stroke-width="1.6" stroke="#64748b"/>
+    <!-- Inward arrow on Source -->
+    <polygon points="175,287 164,292 175,297" fill="#b72b72" stroke="none"/>
+  </g>
+  <!-- Current arrow I_D -->
+  <line x1="216" y1="342" x2="216" y2="366" stroke="#b72b72" stroke-width="2.2" marker-end="url(#arrRose)"/>
+  <text x="224" y="360" class="math" fill="#b72b72">I<tspan dy="3" font-size="10">D</tspan></text>
+  <text x="93" y="296" class="lbl">G</text>
+  <text x="208" y="278" class="lbl">S</text>
+  <text x="208" y="368" class="lbl">D</text>
+  <text x="242" y="322" class="math-sm">|V<tspan dy="3" font-size="9">GS</tspan><tspan dy="-3">| &gt; |V</tspan><tspan dy="3" font-size="9">t</tspan><tspan dy="-3">|</tspan></text>
+  <text x="242" y="340" class="math-sm">V<tspan dy="3" font-size="9">SG</tspan><tspan dy="-3"> &gt; |V</tspan><tspan dy="3" font-size="9">tp</tspan><tspan dy="-3">|</tspan></text>
+
+  <!-- RIGHT PANEL: OUTPUT CHARACTERISTICS I_D vs V_DS -->
+  <rect x="368" y="18" width="594" height="384" rx="12" fill="none" stroke="#d5dfec" stroke-width="1.4"/>
+  <text x="386" y="42" class="title" fill="#0f766e">2. SEDRA &amp; SMITH OUTPUT CHARACTERISTICS (I<tspan dy="3" font-size="10">D</tspan><tspan dy="-3"> vs. V</tspan><tspan dy="3" font-size="10">DS</tspan><tspan dy="-3">)</tspan></text>
+
+  <!-- Plot coordinates: x0=428, y0=344 (origin), xMax=926 (span 498 -> 5V), yMin=66 (span 278) -->
+  <!-- Triode shaded region under pinch-off parabola: V_DS = V_OV => I_D = 0.5*k_n*V_DS^2 -->
+  <!-- Map: V_DS in [0, 5] => x = 428 + 96*V; I_D in [0, 6mA] => y = 344 - 44*I -->
+  <!-- Pinch-off locus: k_n = 1.0 mA/V^2 => I_D = 0.5*V^2 => (0,0)->(428,344), (1,0.5)->(524,322), (2,2.0)->(620,256), (3,4.5)->(716,146), (3.4,5.78)->(754,90) -->
+  <path d="M 428 344 Q 560 330 752 84 L 428 84 Z" fill="url(#triTint)"/>
+  <path d="M 428 344 Q 560 330 752 84 L 928 84 L 928 344 Z" fill="url(#satTint)"/>
+
+  <!-- Subtle gridlines -->
+  <g stroke="#e6edf6" stroke-width="1">
+    <line x1="428" y1="296" x2="928" y2="296"/>
+    <line x1="428" y1="248" x2="928" y2="248"/>
+    <line x1="428" y1="200" x2="928" y2="200"/>
+    <line x1="428" y1="152" x2="928" y2="152"/>
+    <line x1="428" y1="104" x2="928" y2="104"/>
+    <line x1="524" y1="74" x2="524" y2="344"/>
+    <line x1="620" y1="74" x2="620" y2="344"/>
+    <line x1="716" y1="74" x2="716" y2="344"/>
+    <line x1="812" y1="74" x2="812" y2="344"/>
+  </g>
+
+  <!-- Axes -->
+  <line x1="428" y1="344" x2="936" y2="344" stroke="#142033" stroke-width="2" marker-end="url(#arrDark)"/>
+  <line x1="428" y1="344" x2="428" y2="66" stroke="#142033" stroke-width="2" marker-end="url(#arrDark)"/>
+  <text x="404" y="76" class="math">I<tspan dy="3" font-size="10">D</tspan></text>
+  <text x="908" y="366" class="math">V<tspan dy="3" font-size="10">DS</tspan></text>
+  <text x="415" y="359" class="sub">0</text>
+
+  <!-- Pinch-off boundary parabola: V_DS = V_OV -->
+  <path d="M 428 344 C 518 338, 636 250, 752 84" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <text x="646" y="79" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#b45309">Pinch-Off Locus: V<tspan dy="3" font-size="9">DS</tspan><tspan dy="-3"> = V</tspan><tspan dy="3" font-size="9">OV</tspan></text>
+
+  <!-- Family of I_D-V_DS curves (4 V_OV values + Cutoff) with gentle CLM slope 1/r_o -->
+  <!-- Cutoff: V_GS <= V_t -->
+  <line x1="428" y1="342" x2="914" y2="342" stroke="#64748b" stroke-width="2.6"/>
+  <text x="790" y="336" class="tag-cut">CUTOFF (V<tspan dy="2" font-size="9">GS</tspan><tspan dy="-2"> ≤ V</tspan><tspan dy="2" font-size="9">t</tspan><tspan dy="-2">, I</tspan><tspan dy="2" font-size="9">D</tspan><tspan dy="-2"> = 0)</tspan></text>
+
+  <!-- Curve 1: V_OV = 1.0 V -->
+  <path d="M 428 344 Q 474 322 524 316 L 916 306" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+  <circle cx="524" cy="316" r="4" fill="#d97706" stroke="#fff" stroke-width="1.3"/>
+  <text x="845" y="299" class="math-sm">V<tspan dy="2" font-size="9">OV1</tspan></text>
+
+  <!-- Curve 2: V_OV = 1.7 V -->
+  <path d="M 428 344 Q 504 282 592 264 L 916 244" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <circle cx="592" cy="264" r="4.2" fill="#d97706" stroke="#fff" stroke-width="1.3"/>
+  <text x="845" y="237" class="math-sm">V<tspan dy="2" font-size="9">OV2</tspan></text>
+
+  <!-- Curve 3: V_OV = 2.3 V -->
+  <path d="M 428 344 Q 534 226 652 198 L 916 170" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+  <circle cx="652" cy="198" r="4.4" fill="#d97706" stroke="#fff" stroke-width="1.3"/>
+  <text x="845" y="162" class="math-sm">V<tspan dy="2" font-size="9">OV3</tspan></text>
+
+  <!-- Curve 4: V_OV = 2.9 V -->
+  <path d="M 428 344 Q 566 158 716 122 L 916 90" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <circle cx="716" cy="122" r="4.6" fill="#d97706" stroke="#fff" stroke-width="1.3"/>
+  <text x="838" y="84" class="math-sm" fill="#0f766e">V<tspan dy="2" font-size="9">OV4</tspan><tspan dy="-2"> (highest)</tspan></text>
+
+  <!-- Slope 1/r_o callout on Curve 3 -->
+  <polyline points="754,187 824,187 824,179" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3,2"/>
+  <text x="748" y="203" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="#6d28d9">CLM slope = 1/r<tspan dy="2" font-size="9">o</tspan><tspan dy="-2"> ≈ λI</tspan><tspan dy="2" font-size="9">D</tspan></text>
+
+  <!-- Region labels -->
+  <text x="444" y="114" class="tag-tri">TRIODE REGION</text>
+  <text x="444" y="130" class="sub">V<tspan dy="2" font-size="9">DS</tspan><tspan dy="-2"> &lt; V</tspan><tspan dy="2" font-size="9">OV</tspan></text>
+  <text x="444" y="146" class="sub">(Voltage-tuned R<tspan dy="2" font-size="9">DS</tspan><tspan dy="-2">)</tspan></text>
+
+  <text x="734" y="266" class="tag-sat">SATURATION REGION</text>
+  <text x="734" y="282" class="sub">V<tspan dy="2" font-size="9">DS</tspan><tspan dy="-2"> ≥ V</tspan><tspan dy="2" font-size="9">OV</tspan><tspan dy="-2"> (Amplifier Current Source)</tspan></text>
+
+  <!-- Footer equation pill -->
+  <rect x="428" y="368" width="498" height="24" rx="6" fill="none" stroke="#dbe5f2"/>
+  <text x="440" y="384" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="600" fill="#33455e">
+    Triode: I<tspan dy="2" font-size="9">D</tspan><tspan dy="-2"> = k</tspan><tspan dy="2" font-size="9">n</tspan><tspan dy="-2">(V</tspan><tspan dy="2" font-size="9">OV</tspan><tspan dy="-2">V</tspan><tspan dy="2" font-size="9">DS</tspan><tspan dy="-2"> − ½V</tspan><tspan dy="2" font-size="9">DS</tspan><tspan dy="-4" font-size="9">2</tspan><tspan dy="2">)   ·   Saturation: I</tspan><tspan dy="2" font-size="9">D</tspan><tspan dy="-2"> = ½k</tspan><tspan dy="2" font-size="9">n</tspan><tspan dy="-2">V</tspan><tspan dy="2" font-size="9">OV</tspan><tspan dy="-4" font-size="9">2</tspan><tspan dy="2">(1 + λV</tspan><tspan dy="2" font-size="9">DS</tspan><tspan dy="-2">)</tspan>
+  </text>
+</svg>

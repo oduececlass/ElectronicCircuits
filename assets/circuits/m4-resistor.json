@@ -1,0 +1,339 @@
+{
+ "format": "circuit-studio",
+ "version": 1,
+ "savedWith": "Electronic Circuits module",
+ "name": "Module 4 · Walkthrough 3 · NMOS variable resistor",
+ "components": [
+  {
+   "id": "vgs",
+   "type": "voltage",
+   "x": 100,
+   "y": 240,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VGS",
+   "value": "1.8 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g1",
+   "type": "ground",
+   "x": 100,
+   "y": 320,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G1",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "m1",
+   "type": "nmos",
+   "x": 300,
+   "y": 200,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "M1",
+   "value": "NMOS",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   },
+   "deviceModel": {
+    "vth": 0.4,
+    "kn": 3.5714,
+    "lambda": 0.0
+   }
+  },
+  {
+   "id": "vds",
+   "type": "voltage",
+   "x": 440,
+   "y": 240,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "VDS",
+   "value": "0.01 V",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g2",
+   "type": "ground",
+   "x": 440,
+   "y": 320,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G2",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  {
+   "id": "g3",
+   "type": "ground",
+   "x": 320,
+   "y": 280,
+   "rotation": 0,
+   "mirror": false,
+   "ref": "G3",
+   "value": "",
+   "label": {
+    "dx": 0,
+    "dy": 0
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "a": {
+    "c": "vgs",
+    "p": 1
+   },
+   "b": {
+    "c": "g1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w2",
+   "a": {
+    "c": "vds",
+    "p": 1
+   },
+   "b": {
+    "c": "g2",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w3",
+   "a": {
+    "c": "vgs",
+    "p": 0
+   },
+   "b": {
+    "c": "m1",
+    "p": 0
+   },
+   "vias": []
+  },
+  {
+   "id": "w4",
+   "a": {
+    "c": "vds",
+    "p": 0
+   },
+   "b": {
+    "c": "m1",
+    "p": 1
+   },
+   "vias": [
+    {
+     "x": 440,
+     "y": 160
+    }
+   ]
+  },
+  {
+   "id": "w5",
+   "a": {
+    "c": "m1",
+    "p": 2
+   },
+   "b": {
+    "c": "g3",
+    "p": 0
+   },
+   "vias": []
+  }
+ ],
+ "junctions": [],
+ "simulationProfiles": [
+  {
+   "version": 1,
+   "id": "electronic_circuits-m4-resistor-1",
+   "name": "VGS = 1.8 V (minimum resistance)",
+   "mode": "op",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.005,
+   "step": 1e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vgs",
+   "sources": {
+    "vgs": {
+     "wave": "dc",
+     "dc": 1.8,
+     "amp": 1.8,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    },
+    "vds": {
+     "wave": "dc",
+     "dc": 0.01,
+     "amp": 0.01,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "i",
+     "component": "m1",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "vds",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  },
+  {
+   "version": 1,
+   "id": "electronic_circuits-m4-resistor-2",
+   "name": "VGS = 0.68 V (maximum resistance)",
+   "mode": "op",
+   "method": "trap",
+   "reltol": 1e-06,
+   "stop": 0.005,
+   "step": 1e-05,
+   "fmin": 10,
+   "fmax": 1000000.0,
+   "ppd": 40,
+   "start": 0,
+   "end": 5,
+   "points": 101,
+   "source": "vgs",
+   "sources": {
+    "vgs": {
+     "wave": "dc",
+     "dc": 0.68,
+     "amp": 1.8,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    },
+    "vds": {
+     "wave": "dc",
+     "dc": 0.01,
+     "amp": 0.01,
+     "freq": 1000,
+     "phase": 0,
+     "delay": 0,
+     "low": 0,
+     "high": 12,
+     "rise": 2e-08,
+     "fall": 2e-08,
+     "width": 2e-05,
+     "period": 5e-05,
+     "pwl": [
+      [
+       0,
+       0
+      ],
+      [
+       1e-06,
+       12
+      ]
+     ]
+    }
+   },
+   "probes": [
+    {
+     "kind": "i",
+     "component": "m1",
+     "coupling": "dc",
+     "scale": "auto"
+    },
+    {
+     "kind": "v",
+     "plus": {
+      "c": "vds",
+      "p": 0
+     },
+     "minus": "0",
+     "coupling": "dc",
+     "scale": "auto"
+    }
+   ]
+  }
+ ],
+ "experimentNotes": "Module 4 Walkthrough 3: kn' = 400 µA/V², Vt = 0.4 V, L = 0.18 µm. W/L = 8.93 (W = 1.61 µm), kn = 3.571 mA/V². With VDS = 10 mV, rDS = VDS/ID ≈ 200 Ω at VGS = 1.8 V and ≈ 1 kΩ at VGS = 0.68 V.",
+ "activeSimulationProfile": "electronic_circuits-m4-resistor-1"
+}

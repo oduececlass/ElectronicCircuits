@@ -1,0 +1,340 @@
+/* =====================================================================
+   Electronic Circuits UNIFIED COURSE-WIDE EDITORIAL DESIGN SYSTEM (MODULES 1–8)
+   Single Source of Truth matching the reviewed Module 2 / 4 / 6 standard:
+     - Fonts: Space Grotesk (display/UI), Source Serif 4 (body), IBM Plex Mono (telemetry/badges)
+     - Light palette: Warm Sage-Ivory (#eef1ee) + Forest-Teal (#0e6a5e) + Rose-Plum (#a31d64)
+     - Dark palette: Deep Slate-Teal (#101c29 / #162737 / #79c9b9 / #e99bc6)
+     - Unified type scale, card radii, sidebar/topbar chrome, and compact media sizing
+   ===================================================================== */
+
+:root {
+  /* Core Module 2/4/6 Light Tokens (mapped across all legacy aliases) */
+  --bg: #eef1ee;
+  --paper: #eef1ee;
+  --panel: #ffffff;
+  --surface: #ffffff;
+  --panel2: #f7f9f7;
+  --panel-2: #f7f9f7;
+  --panel3: #edf2ee;
+  --panel-3: #edf2ee;
+  --surface-2: #f7f9f7;
+  --wash: #f4f7f5;
+  --soft: #e2efeb;
+  --ink: #12181b;
+  --muted: #5a6670;
+  --line: #d8ded8;
+  --rule: #d8ded8;
+  --blue: #0e6a5e;
+  --blue2: #247f73;
+  --blue-2: #247f73;
+  --teal: #0e6a5e;
+  --trace: #0e6a5e;
+  --cyan: #147b81;
+  --green: #18765a;
+  --orange: #9a5b08;
+  --warn: #9a5b08;
+  --warnsoft: #fbf0dc;
+  --purple: #a31d64;
+  --pink: #a31d64;
+  --pinksoft: #fae9f2;
+  --red: #a33b4c;
+  --shadow: 0 1px 0 rgba(18, 24, 27, 0.04), 0 8px 24px -18px rgba(18, 24, 27, 0.48);
+  --radius: 14px;
+  --display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+body.dark,
+html[data-theme="dark"],
+[data-theme="dark"] {
+  --bg: #101c29;
+  --paper: #101c29;
+  --panel: #162737;
+  --surface: #162737;
+  --panel2: #1c3040;
+  --panel-2: #1c3040;
+  --panel3: #22384b;
+  --panel-3: #22384b;
+  --surface-2: #1c3040;
+  --wash: #1c3040;
+  --soft: #1b3640;
+  --ink: #e3edf6;
+  --muted: #b0c3d3;
+  --line: #3b5367;
+  --rule: #3b5367;
+  --blue: #79c9b9;
+  --blue2: #95dccc;
+  --blue-2: #95dccc;
+  --teal: #79c9b9;
+  --trace: #79c9b9;
+  --cyan: #89c9d5;
+  --green: #89d6bc;
+  --orange: #e6be81;
+  --warn: #e6be81;
+  --warnsoft: #2e291d;
+  --purple: #e99bc6;
+  --pink: #e99bc6;
+  --pinksoft: #311d2d;
+  --red: #efa1b1;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+/* 1. Unified Typography & Body Scale */
+body {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  font-family: var(--body) !important;
+  font-size: 17px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5,
+.brand, .btn, .nav-btn, .navbtn, .pill, .check, .topic-icon,
+.objective b, button, select, .control-head label, .meter strong,
+.walkthrough-badge, .course, .chapter-head h2, .topbar, .topbtn, .icon-btn,
+.sidebar nav a {
+  font-family: var(--display) !important;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.nav-label, .sidebar-note, .progress-row, .nav-num, .crumb, .kicker, .eyebrow,
+.stat span, .intro-kicker, .lesson-badge, .meter small, .value,
+.control-head .value, code, pre, .ece-sec-nb-kicker, .ece-poe-pill {
+  font-family: var(--mono) !important;
+}
+
+p, li, td, th, blockquote, .callout, .lede, .chapter-head p {
+  font-family: var(--body);
+}
+
+/* 2. Consistent Heading Hierarchy Across All 8 Modules */
+.hero h2, .hero h1 {
+  font-family: var(--display) !important;
+  font-size: clamp(30px, 3.6vw, 44px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.035em !important;
+  color: var(--ink) !important;
+}
+.hero p {
+  font-size: 19px !important;
+  line-height: 1.58 !important;
+  color: var(--ink);
+}
+.section-title h2, .chapter-head h2 {
+  font-size: clamp(24px, 2.5vw, 31px) !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.028em !important;
+  color: var(--ink) !important;
+}
+.section-title p, .chapter-head .lede {
+  font-size: 17.5px !important;
+  line-height: 1.56 !important;
+  color: var(--muted) !important;
+}
+.card h3, .panel h3, section h3 {
+  font-size: 19.5px !important;
+  line-height: 1.28 !important;
+}
+.card h4, .panel h4, section h4 {
+  font-size: 16.5px !important;
+  line-height: 1.32 !important;
+}
+
+/* 3. Unified Sidebar & Topbar Chrome (Modules 1–8 including Module 3 & 8) */
+.sidebar {
+  background: var(--bg) !important;
+  border-right: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+}
+.brand h1, .sidebar h1 { font-size: 18px !important; color: var(--ink) !important; }
+.brand p, .sidebar > p { color: var(--muted) !important; font-size: 12px; }
+.brand-badge {
+  background: var(--soft) !important;
+  color: var(--blue) !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+}
+.nav-btn, .navbtn, .sidebar nav a {
+  font-size: 13px !important;
+  color: var(--muted) !important;
+  border-radius: 10px !important;
+  transition: background .15s, color .15s;
+}
+.nav-btn:hover, .navbtn:hover, .sidebar nav a:hover {
+  background: var(--panel2) !important;
+  color: var(--ink) !important;
+}
+.nav-btn.active, .navbtn.active, .sidebar nav a.is-active, .sidebar nav a[aria-current="page"] {
+  background: var(--panel) !important;
+  color: var(--blue) !important;
+  outline: 1px solid var(--line) !important;
+  font-weight: 600 !important;
+}
+.nav-num, .sidebar nav a span {
+  background: var(--panel2) !important;
+  color: var(--blue) !important;
+  font-size: 10px !important;
+  border-radius: 6px;
+}
+
+.topbar {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  backdrop-filter: none !important;
+}
+.topbar .top-actions, .topbar .topactions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.topbar button, .icon-btn, .topbtn, .theme-toggle, .print {
+  font-family: var(--display) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--panel) !important;
+  color: var(--ink) !important;
+  white-space: nowrap !important;
+  padding: 7px 12px !important;
+  cursor: pointer;
+}
+.topbar button:hover, .icon-btn:hover, .topbtn:hover, .theme-toggle:hover, .print:hover {
+  border-color: var(--blue) !important;
+  color: var(--blue) !important;
+}
+.crumb { font-size: 11.5px !important; color: var(--muted) !important; }
+.crumb b { color: var(--ink) !important; }
+
+/* 4. Unified Cards, Callouts, Pills, Sliders & Buttons */
+.card, .hero-card, .stat, .callout, .lab, .figure, .m3-video,
+.ece-plate-card, .ece-ref-drawer, .ece-poe, .ece-sec-nb {
+  border-radius: var(--radius) !important;
+  border-color: var(--line) !important;
+}
+.card, .hero-card, .stat, .lab, .figure {
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.hero {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+}
+.kicker, .eyebrow {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: var(--blue) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.11em !important;
+  text-transform: uppercase !important;
+}
+.pill {
+  background: var(--soft) !important;
+  color: var(--blue) !important;
+  border: 1px solid color-mix(in srgb, var(--blue) 22%, transparent) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  border-radius: 999px !important;
+}
+input[type="range"] {
+  accent-color: var(--blue);
+}
+.btn.primary, button.primary {
+  background: var(--blue) !important;
+  border-color: var(--blue) !important;
+  color: #ffffff !important;
+}
+body.dark .btn.primary, body.dark button.primary,
+[data-theme="dark"] .btn.primary, [data-theme="dark"] button.primary {
+  background: #0e6a5e !important;
+  border-color: #0e6a5e !important;
+  color: #ffffff !important;
+}
+
+/* 5. Consistent Compact Display Size for Images, Figures, SVGs, Canvases & Iframes */
+.content img:not(.icon):not([width="16"]):not([width="20"]),
+main img:not(.icon):not([width="16"]):not([width="20"]),
+.ece-plate-img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  width: auto;
+  max-height: 275px !important;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.vector-host svg,
+.figure svg,
+.diagram svg,
+.svg-wrap svg,
+.canvas-wrap svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 360px;
+  height: auto;
+}
+
+.canvas-wrap canvas,
+.lab canvas {
+  border-radius: 10px;
+  max-width: 100%;
+}
+
+.content iframe,
+main iframe {
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  background: var(--panel);
+}
+
+/* Keep dark-mode readability high inside tables & equations */
+table th {
+  background: var(--panel2);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 13px;
+}
+table td, table th {
+  border-color: var(--line);
+}
+
+/* Module 3 dark mode compatibility for existing content */
+[data-theme="dark"] .chapter,
+[data-theme="dark"] .figure,
+[data-theme="dark"] .m3-video {
+  color: var(--ink);
+}
+[data-theme="dark"] .m3-video,
+[data-theme="dark"] .callout,
+[data-theme="dark"] .note {
+  background: var(--panel2) !important;
+  border-color: var(--line) !important;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,13 @@
+.m2-path-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0;scroll-margin-top:90px}
+.m2-path-tabs button,.m2-path-check button,.m2-path-next{padding:9px 15px;border:1px solid var(--line,#cbd5e1);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#18323b);font:600 14px system-ui;cursor:pointer}
+.m2-path-tabs button[aria-selected=true],.m2-path-next{background:#0e7166;color:#fff;border-color:#0e7166}
+.m2-path-tabs button:focus-visible{outline:3px solid #367cbe;outline-offset:2px}
+.m2-path-pane[hidden]{display:none!important}.m2-path-pane{padding:20px;border:1px solid var(--line,#d2dfdb);border-radius:12px;background:var(--surface,#fff)}
+.m2-path-pane>p,.m2-path-intro p{max-width:80ch;line-height:1.6}.m2-path-goal{font-weight:600;color:var(--accent,#0e7166)}
+.m2-path-math{overflow-x:auto;margin:14px 0;padding:10px;border-left:3px solid #0e7166;background:var(--surface-2,#f3f8f6)}
+.m2-path-reference{margin:18px 0;padding:12px;border:1px solid var(--line,#ced9d5);border-radius:8px}.m2-path-reference>summary{cursor:pointer;font:600 14px system-ui;padding:4px;color:var(--accent,#0e7166)}
+.m2-path-intro,.m2-path-transfer{padding:18px;margin:16px 0;background:var(--surface,#fff);border:1px solid var(--line,#ced9d5);border-radius:10px}
+.m2-path-check{padding:16px;margin:12px 0;border:1px solid var(--line,#ced9d5);border-radius:10px}.m2-path-check label{display:block;margin:12px 0}.m2-path-check input,.m2-path-pane textarea{padding:9px;border:1px solid #9eafac;border-radius:6px;font:16px system-ui;max-width:100%;box-sizing:border-box;background:var(--surface,#fff);color:var(--ink,#18323b)}.m2-path-pane textarea{width:100%}.m2-path-feedback{min-height:24px;font-size:14px}.m2-path-next{margin-top:18px}
+.m2-path-pane>.m2-concept .concept-art{max-height:420px;overflow:auto}.m2-path-pane>.ece-ref-drawer svg{max-height:420px;width:100%}
+@media(max-width:760px){.m2-path-pane{padding:12px}.m2-path-tabs{gap:5px}.m2-path-tabs button{padding:8px 10px}}
+@media print{.m2-path-tabs,.m2-path-next{display:none}.m2-path-pane[hidden]{display:block!important}}

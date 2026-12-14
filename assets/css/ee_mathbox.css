@@ -1,0 +1,223 @@
+
+.mathbox{
+  --mb-ink:#000000; --mb-muted:#697a8d; --mb-line:#d4dae4;
+  --mb-accent:#3d4ea8; --mb-accent-soft:#eaedf9; --mb-card:#fff; --mb-r:6px;
+  font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--mb-ink);font-size:15px;line-height:1.6;
+}
+.mathbox *{box-sizing:border-box}
+.mathbox .mb-tools{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.mathbox .mb-tools button{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;padding:4px 8px;color:var(--mb-ink);
+  background:#f3f5f9;border:1px solid var(--mb-line);border-radius:4px;cursor:pointer;
+}
+.mathbox .mb-tools button:hover{border-color:var(--mb-accent);color:var(--mb-accent)}
+.mathbox .mb-tools button.is-active{
+  background:var(--mb-accent);border-color:var(--mb-accent);color:#fff;
+  box-shadow:0 0 0 2px var(--mb-accent-soft);
+}
+.mathbox .mb-tools button.is-active:hover{background:var(--mb-accent);border-color:var(--mb-accent);color:#fff}
+.mathbox .mb-tools button.is-flash{animation:mb-tool-flash .42s ease}
+.mathbox .mb-tools button:disabled{opacity:.42;cursor:not-allowed;border-color:var(--mb-line);color:var(--mb-muted)}
+@keyframes mb-tool-flash{
+  0%,100%{background:#f3f5f9;border-color:var(--mb-line);color:var(--mb-ink)}
+  45%{background:var(--mb-accent);border-color:var(--mb-accent);color:#fff}
+}
+.mathbox .mb-recentbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-1px 0 8px;
+  padding:6px 8px;background:#f7f9fd;border:1px solid var(--mb-line);border-radius:var(--mb-r)}
+.mathbox .mb-recentbar[hidden]{display:none}
+.mathbox .mb-recentlabel{font-size:11px;color:var(--mb-muted);font-family:"IBM Plex Mono",monospace;
+  letter-spacing:.06em;text-transform:uppercase;margin-right:2px}
+.mathbox .mb-recentbar button{font-family:"IBM Plex Mono",monospace;font-size:11.5px;padding:3px 7px;
+  color:var(--mb-accent);background:var(--mb-card);border:1px solid var(--mb-line);border-radius:4px;cursor:pointer}
+.mathbox .mb-recentbar button:hover{border-color:var(--mb-accent);background:var(--mb-accent-soft)}
+.mathbox textarea{
+  width:100%;background:#fbfcfe;border:1px solid var(--mb-line);border-radius:var(--mb-r);
+  color:var(--mb-ink);padding:10px 12px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.7;resize:vertical;
+}
+.mathbox :is(textarea,input,select,button):focus-visible{outline:2px solid var(--mb-accent);outline-offset:1px}
+.mathbox .mb-preview{
+  margin-top:10px;border-left:3px solid var(--mb-accent);background:#f7f9fd;
+  border-radius:0 var(--mb-r) var(--mb-r) 0;padding:12px 16px;min-height:52px;overflow-x:auto;
+  white-space:pre-wrap;      /* keep the student's own spacing and line breaks */
+}
+.mathbox .mb-preview:empty::before{content:attr(data-empty);color:var(--mb-muted);font-size:13px}
+.mathbox .mb-auto{border-bottom:1px dotted var(--mb-muted);padding-bottom:1px}
+.mathbox .mb-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}
+.mathbox .mb-meta small{color:var(--mb-muted);font-family:"IBM Plex Mono",monospace;font-size:11.5px}
+.mathbox .mb-link{background:none;border:0;color:var(--mb-accent);font-size:12.5px;cursor:pointer;padding:0;text-decoration:underline}
+.mathbox pre.mb-tex{
+  display:none;margin:8px 0 0;background:#1b2430;color:#e6ebf2;border-radius:var(--mb-r);
+  padding:11px 13px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:pre-wrap;word-break:break-word;
+}
+.mathbox pre.mb-tex.on{display:block}
+.mathbox .mb-pins-inline{display:contents}
+.mathbox .mb-pins-block{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.mathbox .mb-pindiv{width:1px;align-self:stretch;background:var(--mb-line);margin:0 3px}
+.mathbox .mb-pinhint{color:var(--mb-muted);font-size:12px}
+.mathbox .mb-pin{display:inline-flex;align-items:stretch;align-self:center;overflow:hidden;
+  border:1px solid var(--mb-accent-soft);border-radius:20px;background:var(--mb-accent-soft)}
+.mathbox .mb-pin:hover{border-color:var(--mb-accent)}
+.mathbox .mb-pineq{border:0;background:none;cursor:pointer;padding:3px 3px 3px 11px;font-size:13.5px;color:var(--mb-ink)}
+.mathbox .mb-pinoff{border:0;background:none;cursor:pointer;padding:3px 9px 3px 5px;
+  color:var(--mb-muted);font-size:13px;line-height:1}
+.mathbox .mb-pinoff:hover{color:#b4552b}
+.mathbox .mb-frow{display:flex;align-items:stretch;gap:0;background:var(--mb-card);
+  border:1px solid var(--mb-line);border-radius:var(--mb-r);overflow:hidden}
+.mathbox .mb-frow:hover{border-color:var(--mb-accent)}
+.mathbox .mb-fmain{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;text-align:left;flex:1;cursor:pointer;
+  padding:9px 12px;background:none;border:0;color:var(--mb-ink);line-height:1.45;min-height:40px;
+}
+.mathbox .mb-fmain:hover{background:var(--mb-accent-soft)}
+.mathbox .mb-fstar{
+  border:0;border-left:1px solid var(--mb-line);background:none;cursor:pointer;
+  padding:0 12px;font-size:15px;color:var(--mb-muted);
+}
+.mathbox .mb-fstar:hover{color:var(--mb-accent);background:var(--mb-accent-soft)}
+.mathbox .mb-fstar.on{color:#c58a1a}
+.mathbox .mb-flist{display:flex;flex-direction:column;gap:5px;max-height:280px;overflow:auto}
+.mathbox .mb-flist > *{flex:0 0 auto}    /* never squash a row to fit the scroll box */
+.mathbox .mb-feq{font-size:15px;flex:0 0 auto;line-height:1.5;padding:2px 0}
+.mathbox .mb-fwhat{color:var(--mb-muted);font-size:12.5px;flex:1 1 160px}
+.mathbox .mb-keypad{
+  margin-top:10px;border:1px solid var(--mb-line);border-radius:var(--mb-r);
+  background:#f7f9fd;padding:10px 10px 12px;
+}
+.mathbox .mb-krow{display:flex;gap:6px;margin-top:6px}
+.mathbox .mb-key{
+  flex:1;min-height:46px;font-size:16px;cursor:pointer;color:var(--mb-ink);
+  background:var(--mb-card);border:1px solid var(--mb-line);border-radius:var(--mb-r);
+  font-family:"IBM Plex Sans",sans-serif;touch-action:manipulation;user-select:none;
+}
+.mathbox .mb-key:active{background:var(--mb-accent);border-color:var(--mb-accent);color:#fff}
+.mathbox .mb-kact{background:#eef1f6;color:var(--mb-muted);font-size:15px}
+.mathbox .mb-penwrap{
+  margin-top:10px;border:1px solid var(--mb-line);border-radius:var(--mb-r);
+  background:#f7f9fd;padding:12px 14px;
+}
+.mathbox .mb-penbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px;font-size:13px}
+.mathbox .mb-penopt{display:flex;align-items:center;gap:6px;color:var(--mb-muted);font-size:12.5px}
+.mathbox .mb-penopt input{width:auto}
+.mathbox .mb-penopt select{height:30px;min-width:170px;padding:0 8px;border:1px solid var(--mb-line);border-radius:4px;background:var(--mb-card);color:var(--mb-ink)}
+.mathbox .mb-penopt input[type="range"]{width:92px}
+.mathbox .mb-penopt input[type="color"]{width:34px;height:28px;padding:2px;border:1px solid var(--mb-line);border-radius:4px;background:var(--mb-card)}
+.mathbox .mb-penauth{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:0 0 10px;padding:10px;border:1px solid var(--mb-line);border-radius:var(--mb-r);background:var(--mb-card)}
+.mathbox .mb-penauth[hidden]{display:none}
+.mathbox .mb-penauth label{font-size:11px;color:var(--mb-muted);font-family:"IBM Plex Mono",monospace}
+.mathbox .mb-penauth input,.mathbox .mb-penauth select{width:100%;height:32px;margin-top:3px;padding:0 8px;border:1px solid var(--mb-line);border-radius:4px;background:var(--mb-card);color:var(--mb-ink)}
+.mathbox .mb-engine{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mb-accent);background:var(--mb-accent-soft);border-radius:3px;padding:2px 8px}
+.mathbox .mb-penstatus{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--mb-accent)}
+.mathbox .mb-penstatus.bad{color:#b4552b}
+.mathbox .mb-canvas{
+  width:100%;height:180px;display:block;background:var(--mb-card);
+  border:1px solid var(--mb-line);border-radius:var(--mb-r);touch-action:none;cursor:crosshair;
+}
+.mathbox .mb-penout{margin-top:10px;border-top:1px solid var(--mb-line);padding-top:10px}
+.mathbox .mb-penread{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.mathbox .mb-penrendered{font-size:18px}
+.mathbox .mb-penread code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--mb-accent);
+  background:var(--mb-accent-soft);border-radius:3px;padding:3px 7px}
+.mathbox .mb-hint{
+  margin:8px 0 0;padding:8px 11px;border-radius:var(--mb-r);font-size:12.5px;
+  background:#fdf3ea;border:1px solid #f0d9c2;color:#8a5220;
+}
+.mathbox .mb-hint strong{font-weight:600}
+.mathbox .mb-guide{display:grid;grid-template-columns:auto auto 1fr;gap:10px 14px;align-items:center;
+  max-height:280px;overflow:auto;align-content:start}
+.mathbox .mb-grow code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--mb-accent);
+  background:var(--mb-accent-soft);border-radius:3px;padding:2px 6px;white-space:nowrap}
+.mathbox .mb-gres{font-size:15px;min-width:20px}
+.mathbox .mb-gwhat{color:var(--mb-muted);font-size:12.5px}
+@media (max-width:600px){.mathbox .mb-guide{grid-template-columns:1fr}}
+.mathbox .mb-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.mathbox .mb-actions button{
+  font-family:"IBM Plex Sans",sans-serif;font-size:13px;padding:7px 13px;cursor:pointer;
+  background:var(--mb-card);border:1px solid var(--mb-line);border-radius:var(--mb-r);color:var(--mb-ink);
+}
+.mathbox .mb-actions button:hover{border-color:var(--mb-accent);color:var(--mb-accent)}
+.mathbox .mb-status{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--mb-accent)}
+.mathbox .mb-status.bad{color:#b4552b}
+.mathbox .mb-picker{
+  border:1px solid var(--mb-line);border-left:3px solid var(--mb-accent);border-radius:0 var(--mb-r) var(--mb-r) 0;
+  background:#f7f9fd;padding:12px 14px;margin-bottom:10px;
+}
+.mathbox .mb-cats{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.mathbox .mb-cats button{
+  font-size:12px;padding:4px 9px;border-radius:20px;cursor:pointer;
+  border:1px solid var(--mb-line);background:var(--mb-card);color:var(--mb-muted);
+}
+.mathbox .mb-cats button[aria-pressed=true]{background:var(--mb-accent);border-color:var(--mb-accent);color:#fff}
+.mathbox .mb-search{
+  width:100%;padding:7px 10px;margin-bottom:8px;border:1px solid var(--mb-line);border-radius:var(--mb-r);
+  background:var(--mb-card);color:var(--mb-ink);font-family:"IBM Plex Sans",sans-serif;font-size:13px;
+}
+.mathbox .mb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:5px;
+  max-height:200px;overflow:auto;align-content:start}
+.mathbox .mb-grid button{
+  padding:7px 3px;font-size:16px;line-height:1.2;cursor:pointer;color:var(--mb-ink);
+  background:var(--mb-card);border:1px solid var(--mb-line);border-radius:4px;
+}
+.mathbox .mb-grid button:hover{border-color:var(--mb-accent);background:var(--mb-accent-soft)}
+.mathbox .mb-none{color:var(--mb-muted);font-size:13px;margin:4px 2px;grid-column:1/-1}
+.mathbox .mb-symbtn{font-family:"IBM Plex Sans",sans-serif!important}
+.mathbox .mb-builder{
+  border:1px solid var(--mb-line);border-left:3px solid var(--mb-accent);border-radius:0 var(--mb-r) var(--mb-r) 0;
+  background:#f7f9fd;padding:14px 16px;margin-bottom:10px;
+}
+.mathbox .mb-builder h4{font-family:"Space Grotesk",sans-serif;font-size:13px;margin:0 0 10px}
+.mathbox .mb-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.mathbox .mb-fields label{display:block;font-size:11px;color:var(--mb-muted);font-family:"IBM Plex Mono",monospace;
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.mathbox .mb-fields :is(input,select){width:100%;font-family:"IBM Plex Mono",monospace;font-size:13px;
+  padding:6px 8px;border:1px solid var(--mb-line);border-radius:4px;background:var(--mb-card);color:var(--mb-ink)}
+.mathbox .mb-bpreview{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;min-height:34px}
+.mathbox .mb-bpreview code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--mb-accent);
+  background:var(--mb-accent-soft);border-radius:3px;padding:3px 7px}
+.mathbox .mb-bactions{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.mathbox .mb-bactions button{font-size:13px;padding:6px 14px;border-radius:var(--mb-r);cursor:pointer;
+  border:1px solid var(--mb-line);background:var(--mb-card);color:var(--mb-ink)}
+.mathbox .mb-bactions button.go{background:var(--mb-accent);border-color:var(--mb-accent);color:#fff}
+.mathbox .mb-bactions small{color:var(--mb-muted);font-size:12px}
+
+
+
+    /* Uploaded Math Answer Box integrated into the equation editor */
+    .equation-editor-modal {
+      width: min(980px, 96vw) !important;
+      max-height: 92vh;
+      overflow: auto;
+      padding: 18px 20px 16px;
+    }
+    .equation-editor-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:12px; }
+    .equation-editor-head h3 { margin:0 0 3px; }
+    .equation-editor-head p { margin:0; color:var(--muted); font-size:12.5px; }
+    #equationMathBox { margin-top: 4px; }
+    #equationMathBox .mb-preview { min-height:72px; font-size:18px; font-family:Georgia, "Times New Roman", serif; }
+    #equationMathBox .mb-tools { position:sticky; top:-18px; z-index:2; padding:8px 0; background:var(--panel); }
+    #equationMathBox textarea { min-height:112px; }
+    #equationMathBox textarea::placeholder { color: var(--muted); opacity: .72; font-style: italic; }
+    .equation-options { margin-top:12px; align-items:end; }
+    .equation-options > div { min-width:180px; }
+    .equation-editor-note { margin:10px 0 0; color:var(--muted); font-size:12px; line-height:1.55; }
+    .equation-editor-note code { background:var(--surface-2); border:1px solid var(--line); border-radius:4px; padding:1px 4px; }
+    html[data-theme="dark"] #equationMathBox {
+      --mb-ink:#eef2f7; --mb-muted:#a3adbd; --mb-line:#343b49;
+      --mb-accent:#a78bfa; --mb-accent-soft:#302650; --mb-card:#171b24;
+    }
+    html[data-theme="dark"] #equationMathBox textarea,
+    html[data-theme="dark"] #equationMathBox .mb-preview,
+    html[data-theme="dark"] #equationMathBox .mb-picker,
+    html[data-theme="dark"] #equationMathBox .mb-builder,
+    html[data-theme="dark"] #equationMathBox .mb-keypad,
+    html[data-theme="dark"] #equationMathBox .mb-penwrap,
+    html[data-theme="dark"] #equationMathBox .mb-recentbar { background:#1d222d; }
+    html[data-theme="dark"] #equationMathBox .mb-tools button,
+    html[data-theme="dark"] #equationMathBox .mb-key,
+    html[data-theme="dark"] #equationMathBox .mb-grid button,
+    html[data-theme="dark"] #equationMathBox .mb-actions button,
+    html[data-theme="dark"] #equationMathBox .mb-frow { background:#202632; color:#eef2f7; }
+    @media (max-width:700px) {
+      .equation-editor-modal { width:98vw !important; max-height:96vh; padding:12px; }
+      #equationMathBox .mb-tools { top:-12px; }
+    }
