@@ -1,0 +1,37 @@
+/* Course links stay in flow so they do not cover the editor or section controls. */
+.ec-links {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:0 8px;
+  padding:0 clamp(10px,3vw,28px);
+  background:#0b2635;
+  color:#fff;
+  font:600 14px/1.4 "Segoe UI",system-ui,sans-serif;
+}
+.ec-links a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 4px;
+  color:#eaf6ff;
+  text-decoration:none;
+  text-underline-offset:4px;
+}
+.ec-links a:last-child {color:#80efd1}
+.ec-links a:hover,.ec-links a:focus-visible {text-decoration:underline}
+.ec-links a:focus-visible {outline:2px solid currentColor;outline-offset:-2px}
+@media print { .ec-links {display:none!important} }
+@media (max-width:359px) { .ec-links {font-size:13px;gap:0 4px;padding-inline:6px} }
+@media (min-width:1101px) { .ec-links.for-lesson {display:none} }
+@media (min-width:1051px) { .ec-links.for-lesson.m1 {display:none} }
+@media (min-width:1041px) { .ec-links.for-lesson.m3 {display:none} }
+@media screen and (max-width:1120px) { .ec-links.for-lesson.m7 {display:flex} }
+/* Preserve the older selector until the full-width navigation is ready. */
+body:has(.review-nav #review-section option) .topbar #mobileNav {display:none!important}
+@media(max-width:760px){
+  body .topbar .mobile-nav {width:100%;max-width:100%}
+  body .topbar .crumb {min-width:0;white-space:normal}
+  body .topbar .top-actions,body .topbar .topactions,body .topbar:has(#mobileNav)>div {min-width:0;max-width:100%;flex-wrap:wrap}
+}

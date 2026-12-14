@@ -1,0 +1,1 @@
+MathJax 3.2.2 tex-mml-svg bundle, reused unchanged from the existing embedded Module 3 walkthrough renderer. Copyright MathJax, Inc. Licensed under Apache License 2.0; the original module includes its license notice. This local copy lets the parent module and submission PDF render equations without a CDN connection.

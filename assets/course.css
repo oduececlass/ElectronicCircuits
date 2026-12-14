@@ -1,0 +1,31 @@
+/* Assignment directory. The course header, typography and themes come from home.css. */
+.assignments .brief {margin:36px auto 0}
+.assignments h1 {font-size:clamp(34px,4vw,48px);letter-spacing:-.04em;line-height:1.15}
+.assignments .brief p {color:var(--sub);max-width:80ch;margin-top:10px}
+.assignments .heading,.actions,.assignments footer {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.assignments .heading {padding:28px 0 16px}
+.assignments h2 {font-size:26px;letter-spacing:-.03em}
+.assignments h3 {font-size:18px;line-height:1.35}
+.assignments :is(.heading,.actions,footer) a {display:inline-flex;align-items:center;min-height:44px;color:var(--brand);font-size:14px;font-weight:600;gap:8px}
+.assignments :is(.task-list,.heading,footer) a:hover {text-decoration:underline;text-underline-offset:4px}
+.assignments .task-list {list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:var(--shadow)}
+.task-list li {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:18px 22px}
+.task-list li+li {border-top:1px solid var(--line)}
+.task-list li:target {background:var(--brand-soft);box-shadow:inset 4px 0 var(--brand)}
+.task-list .num {display:grid;place-items:center;min-width:40px;min-height:40px;padding:4px;background:var(--brand-soft);color:var(--brand);font:600 15px/1.4 var(--mono);border-radius:10px}
+.task-list p {color:var(--sub);font-size:15px;margin-top:3px}
+.task-list .actions {max-width:40vw;gap:8px 20px}
+.task-list .primary {padding:8px 14px;border:1px solid var(--line-strong);border-radius:9px}
+.task-list .primary:hover {background:var(--brand-soft)}
+.assignments footer {margin-top:28px;border-top:1px solid var(--line);padding:16px 0 30px;font-size:14px;color:var(--sub)}
+@media(max-width:850px) {
+  .task-list li {align-items:start;padding:16px;gap:9px 12px}
+  .task-list .actions {grid-column:2/-1;max-width:none;gap:8px 12px}
+}
+@media(max-width:640px) {
+  .task-list li {grid-template-columns:auto minmax(0,1fr);padding:14px}
+  .task-list .actions {grid-column:1/-1}
+  .task-list .primary {padding:8px}
+  .assignments .heading {gap:4px 16px}
+  .assignments .heading a,.task-list .actions a {font-size:14px}
+}
