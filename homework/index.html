@@ -1,35 +1,66 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homework | Electronic Circuits</title>
+<meta name="theme-color" content="#07141f">
 <link rel="icon" type="image/svg+xml" href="../assets/course.svg">
-<link rel="stylesheet" href="../assets/course.css">
-
-</head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/home.css?v=261213b">
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('ec-theme');
+    if (saved === 'dark' || saved === 'light') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch (e) {}
+})();
+</script>
+<script defer src="../assets/course-nav.js?v=261213b"></script>
+<link rel="stylesheet" href="../assets/course.css?v=261213b">
+</head><body class="assignments">
 <a href="#topics" class="skip">Skip to homework</a>
-<header><div class="container"><a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="12" fill="#006859"/><path d="M6 24h7l5-13 7 22 5-13h8" stroke="#abffe4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Electronic Circuits</a>
-<nav aria-label="Course"><a href="../index.html#topics" >Modules</a><a href="../homework/index.html" aria-current="page">Homework</a>
-<a class="sim" href="../vectraspice/index.html">VectraSPICE <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<header class="site-header"><div class="container">
+ <a class="brand" href="../index.html" aria-label="Electronic Circuits home">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#006859"/><path d="M6 24h7l5-13 7 22 5-13h8" stroke="#abffe4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Electronic Circuits</span>
+ </a>
+ <nav class="site-nav" aria-label="Course">
+  <a href="../index.html#topics">Modules</a>
+  <a class="nav-labs" href="../index.html#labs">Labs</a>
+  <a href="index.html" aria-current="page">Homework</a>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+   <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+   <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+  <a class="nav-cta" href="../vectraspice/index.html">VectraSPICE <svg class="arrow" aria-hidden="true" width="16" height="16"><use href="#arrow"/></svg></a>
+ </nav>
+</div></header>
+
 <main class="container">
-<section class="brief"><h1>Homework</h1><p>Each assignment has seven problems and an interactive lab. Save a JSON file to resume later.</p>
- <details><summary>How to submit your work</summary><p>For each homework or module, choose <strong>Final submission (ZIP)</strong>, review your work and select <strong>Save submission ZIP</strong>. Upload the entire ZIP to the matching Canvas assignment. It contains your JSON and PDF. Saving alone does not submit your work.</p></details></section>
+<section class="brief"><h1>Homework</h1><p>Each assignment has seven problems and an interactive lab. Choose <strong>Save progress (JSON)</strong> to resume later. Upload the final <strong>ZIP</strong> to Canvas.</p>
+ <details class="guide"><summary>Resume an assignment or submit your work</summary><p>Use <strong>Open JSON / ZIP</strong> to restore a saved assignment. To finish, choose <strong>Final submission (ZIP)</strong>, review your work and select <strong>Save submission ZIP</strong>. Upload the entire ZIP to the matching Canvas assignment. It contains your JSON and PDF. Saving alone does not submit your work.</p></details></section>
 <section id="topics"><div class="heading"><h2>Assignments</h2>
 <a href="../vectraspice/index.html#videos">Simulator videos <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-<ol><li id="module-1"><span class="num">01</span>
-  <div class="topic"><h3><a href="../homework/hw1.html">Operational amplifiers</a></h3><p>Use feedback to set gain and check where an op-amp reaches its limits.</p></div>
+<ol class="task-list"><li id="module-1"><span class="num">01</span>
+  <div class="topic"><h3><a href="../homework/hw1.html">Operational amplifiers</a></h3><p>Predict gain and polarity, then check the supply limits.</p></div>
   <div class="actions"><a class="task" href="../modules/module1.html">Review module 1</a><a href="../homework/hw1.html" class="primary">Open homework 1<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></li><li id="module-2"><span class="num">02</span>
-  <div class="topic"><h3><a href="../homework/hw2.html">Semiconductor foundations</a></h3><p>Follow electrons and holes through silicon and across a pn junction.</p></div>
+  <div class="topic"><h3><a href="../homework/hw2.html">Semiconductor foundations</a></h3><p>Explain how drift balances diffusion at equilibrium.</p></div>
   <div class="actions"><a class="task" href="../modules/module2.html">Review module 2</a><a href="../homework/hw2.html" class="primary">Open homework 2<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></li><li id="module-3"><span class="num">03</span>
-  <div class="topic"><h3><a href="../homework/hw3.html">Diode circuits</a></h3><p>Choose a diode model and predict the output of rectifiers and limiters.</p></div>
+  <div class="topic"><h3><a href="../homework/hw3.html">Diode circuits</a></h3><p>Choose a diode model and verify which diodes conduct.</p></div>
   <div class="actions"><a class="task" href="../modules/module3.html">Review module 3</a><a href="../homework/hw3.html" class="primary">Open homework 3<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></li><li id="module-4"><span class="num">04</span>
-  <div class="topic"><h3><a href="../homework/hw4.html">MOSFET foundations</a></h3><p>Relate gate voltage to channel formation and drain current.</p></div>
+  <div class="topic"><h3><a href="../homework/hw4.html">MOSFET foundations</a></h3><p>Predict how gate voltage changes drain current at fixed drain voltage.</p></div>
   <div class="actions"><a class="task" href="../modules/module4.html">Review module 4</a><a href="../homework/hw4.html" class="primary">Open homework 4<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></li><li id="module-5"><span class="num">05</span>
-  <div class="topic"><h3><a href="../homework/hw5.html">MOSFET DC circuits</a></h3><p>Solve for the operating point and verify the region of operation.</p></div>
+  <div class="topic"><h3><a href="../homework/hw5.html">MOSFET DC circuits</a></h3><p>Find the bias point and verify the operating region.</p></div>
   <div class="actions"><a class="task" href="../modules/module5.html">Review module 5</a><a href="../homework/hw5.html" class="primary">Open homework 5<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></li><li id="module-6"><span class="num">06</span>
-  <div class="topic"><h3><a href="../homework/hw6.html">Bipolar junction transistors</a></h3><p>Use junction voltages to determine how a BJT conducts.</p></div>
+  <div class="topic"><h3><a href="../homework/hw6.html">Bipolar junction transistors</a></h3><p>Check junction bias before using current gain.</p></div>
   <div class="actions"><a class="task" href="../modules/module6.html">Review module 6</a><a href="../homework/hw6.html" class="primary">Open homework 6<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></li><li id="module-7"><span class="num">07</span>
-  <div class="topic"><h3><a href="../homework/hw7.html">Transistor amplifiers</a></h3><p>Find the small-signal gain and the largest undistorted output.</p></div>
+  <div class="topic"><h3><a href="../homework/hw7.html">Transistor amplifiers</a></h3><p>Calculate the gain and identify which peak clips first.</p></div>
   <div class="actions"><a class="task" href="../modules/module7.html">Review module 7</a><a href="../homework/hw7.html" class="primary">Open homework 7<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></li><li id="module-8"><span class="num">08</span>
-  <div class="topic"><h3><a href="../homework/hw8.html">Amplifier configurations</a></h3><p>Compare gain, input resistance and output resistance across stages.</p></div>
+  <div class="topic"><h3><a href="../homework/hw8.html">Amplifier configurations</a></h3><p>Calculate how the second stage loads the first.</p></div>
   <div class="actions"><a class="task" href="../modules/module8.html">Review module 8</a><a href="../homework/hw8.html" class="primary">Open homework 8<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></li></ol></section>
 <details class="guide"><summary>How to enter equations and sketches</summary>
 <p>Type <code>E_i</code>, <code>E^2</code> or <code>V_D = 0.70 V</code> alongside your reasoning. Choose <strong>Convert to equations</strong> or press Ctrl or Cmd + Shift + Enter. Highlight one expression and choose <strong>Selection</strong> to convert it separately. Use the pen to mark up the circuit.</p></details>
