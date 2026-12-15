@@ -9640,6 +9640,7 @@ function pointInPolygon(p, vs) {
         if(resume){beginStroke(e);return consume()}
         gesture=startTool(ptFromEvent(e),e.shiftKey);
         if(gesture){if(tool==='select')canvas.style.cursor=gesture.kind==='marquee'?'crosshair':cursors[gesture.corner]||'grabbing';if(gesture.kind==='cut')moveTool(gesture.last);return consume()}
+        if(!isDrawTool(tool))return consume();
       }
       if(owner!==null&&owner!==id)return consume();
       if(up&&owner===null)return consume();
@@ -9899,8 +9900,10 @@ function pointInPolygon(p, vs) {
       pointer(e);
       if(owner===e.pointerId&&!gesture)beginStroke(e);
     },true);
+    const INK_TOOLS = new Set(['pen', 'pencil', 'highlighter', 'eraser']);
+    function isDrawTool(t){ return INK_TOOLS.has(t) || SHAPE_TOOLS.has(t); }
     function beginStroke(e){
-      if(tool === 'type') return;
+      if(!isDrawTool(tool)) return;
       closeAllPops();
       e.preventDefault();
       predictedPts = [];
