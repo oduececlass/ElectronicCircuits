@@ -7966,10 +7966,10 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
     function setTool(newTool, newColor){
       readyToSelect=false;hoverFrame.hidden=true;
       // Keep native handwriting input away from the editable layer while inking.
-      if(drawing&&newTool!==tool)endContact();
+      if((drawing||gesture||owner!==null)&&newTool!==tool)endContact();
       const inking=['pen','pencil','highlighter','eraser'].includes(newTool);
       if((inking||newTool==='select')&&editor.contains(document.activeElement))document.activeElement.blur();
-      editor.inert=inking;
+      editor.inert=inking||newTool==='select';
       stage.classList.toggle('ee-inking',inking);
       tool = newTool;
       drawBar.querySelector('[data-tool="eraser"]')?.setAttribute('aria-pressed',String(tool==='eraser'));
@@ -8351,11 +8351,11 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
     }
 
 
-    // EE Canvas v3.4: keep one native stroke history per problem.
+    // EE Canvas v3.5: keep one native stroke history per problem.
     const bar=document.createElement('div');
     bar.className='ee-tools';
     bar.setAttribute('role','group');
-    bar.setAttribute('aria-label','EE Canvas v3.4');
+    bar.setAttribute('aria-label','EE Canvas v3.5');
     stageViewport.before(bar);
     const icons={
       pen:'M4 20l1-5L17 3l4 4L9 19zM14 6l4 4',
@@ -8730,7 +8730,7 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
         if(changed)s.pts=wirePath(a,b,s.bend);
       }
     }
-    const badge=document.createElement('small');badge.textContent='EE Canvas v3.4';bar.append(badge);
+    const badge=document.createElement('small');badge.textContent='EE Canvas v3.5';bar.append(badge);
 
 function drawRulerSnap(p, d) {
     const r = ruler;
@@ -9032,7 +9032,7 @@ function pointInPolygon(p, vs) {
     function drawMarquee(){
       const g=gesture?.kind==='marquee'?gesture:null;
       const count=g?.rect?new Set([...g.base.map(itemKey),...g.matches.map(m=>itemKey(m.o))]).size:picked?.items?.length;
-      badge.textContent=count?count+' selected':'EE Canvas v3.4';
+      badge.textContent=count?count+' selected':'EE Canvas v3.5';
       badge.classList.toggle('ee-count',!!count);
       if(!g?.rect&&!picked?.items)return;
       ctx.save();ctx.lineWidth=1;ctx.strokeStyle='#3479db';ctx.fillStyle='rgba(45,120,234,.09)';
@@ -9575,7 +9575,7 @@ function pointInPolygon(p, vs) {
       if(e.pointerType) lastPointerType = e.pointerType;
       if(e.type==='pointerdown'&&e.button===2&&tool==='select'){e.preventDefault();e.stopImmediatePropagation();return}
       const id=e.pointerId,up=e.type==='pointerup'||e.type==='pointercancel';
-      const penInk=e.pointerType==='pen'&&stage.classList.contains('ee-inking');
+      const penInk=e.pointerType==='pen'&&INK_TOOLS.has(tool);
       // A lost lift must not lock the next stroke out. Never ink a hover.
       const resume=penInk&&tool!=='eraser'&&e.type==='pointermove'&&(e.buttons&1)&&owner===null;
       const down=e.type==='pointerdown'||resume;
@@ -9651,6 +9651,11 @@ function pointInPolygon(p, vs) {
         if(gesture?.kind==='wire'&&e.type==='pointerup'){gesture.last=ptFromEvent(e);wireEnd=wirePoint(gesture.last)}
         if(gesture?.kind==='addLabel'){
           const g=gesture;gesture=null;if(e.type==='pointerup')imageText(g.im,g.p);return consume();
+        }
+        // A short Pencil drag can arrive as just a press and a lift.
+        if(gesture?.kind==='object'&&e.type==='pointerup'){
+          const p=ptFromEvent(e);
+          if(gesture.changed||Math.hypot(p.x-gesture.p.x,p.y-gesture.p.y)>2/zoom)dragObject(gesture,p);
         }
         if(gesture?.kind==='turn'&&e.type==='pointerup')turnPreview(gesture,ptFromEvent(e));
         if(gesture?.kind==='marquee'&&e.type==='pointerup')stretchMarquee(gesture,ptFromEvent(e));
@@ -11134,6 +11139,24 @@ function pointInPolygon(p, vs) {
     eraserButton.setAttribute('aria-pressed',String(tool==='eraser'));
     drawBar.insertBefore(buttons.lasso,drawMenu.trigger);
     drawBar.insertBefore(buttons.cut,drawMenu.trigger);
+    // Pencil contacts may end without a click. Activate the same controls immediately,
+    // then ignore the compatibility click for that press. Keyboard clicks still work.
+    for(const button of [buttons.select,typeBtn,buttons.pen,eraserButton,buttons.lasso,buttons.cut]){
+      let pencilPress=false;
+      button.addEventListener('pointerdown',e=>{
+        pencilPress=e.pointerType==='pen'&&e.button===0;
+        if(!pencilPress)return;
+        e.preventDefault();
+        try{button.setPointerCapture(e.pointerId)}catch{}
+        button.click();
+      });
+      button.addEventListener('click',e=>{
+        if(pencilPress&&e.isTrusted&&e.detail>0){
+          pencilPress=false;
+          e.preventDefault();e.stopImmediatePropagation();
+        }
+      },true);
+    }
     bar.prepend(ribbon);
     bar.append(gridToggle,zoomGroup,badge);
     typeBtn.textContent='Text';
