@@ -1736,6 +1736,8 @@ body .m8-theory mjx-container[jax=SVG],body .m8-two mjx-container[jax=SVG]{max-w
  @media print{.ec-pair-link{display:none!important}}
  </style><link rel="stylesheet" href="../assets/course-links.css">
 <style id="module1-notebook-paper">
+.ece-nb-editor .ece-nb-eq[data-latex]:not(:has(mjx-container,svg,math)){visibility:hidden}
+.ece-nb-editor .ece-nb-eq[data-latex]:not(:has(mjx-container,svg,math))::before{content:'…';visibility:visible}
 /* Ink is an overlay. Paper, editable text and images belong to the layers below. */
 html body .hw-stage-viewport .hw-page-stage > .ece-nb-editor[contenteditable] {color:#172b3c!important;caret-color:#1452ac!important}
 .hw-page-stage > canvas.hw-ink-layer {background:transparent!important}
@@ -7364,6 +7366,51 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
  }
  const getText=el=>[...el.childNodes].map(n=>clean(n,true)).join('').replace(/\n$/,'');
  const getHTML=el=>global.ElectronicCircuitsEval?.sanitizeRichHtml?.(el.innerHTML)??[...el.childNodes].map(n=>clean(n,false)).join('');
+ // Keep positioned text and equations in the same block, including at its edges.
+ function insertRich(range,html,selection){
+  const fragment=range.createContextualFragment(html),last=fragment.lastChild;
+  if(!last)return;
+  range.deleteContents();range.insertNode(fragment);
+  const caret=document.createRange();caret.setStartAfter(last);caret.collapse(true);
+  selection.removeAllRanges();selection.addRange(caret);
+ }
+ // Canvas history and imported work restore canonical equation tokens.
+ function watchEquations(editor){
+  const pending=new WeakSet();
+  const selector='.ece-nb-eq[data-latex]';
+  function queue(chip){
+   if(!chip||pending.has(chip)||chip.querySelector('mjx-container,math,svg'))return;
+   pending.add(chip);
+   requestAnimationFrame(async()=>{
+    try{
+     const mj=global.MathJax;
+     await mj?.startup?.promise;
+     if(!chip.isConnected||chip.querySelector('mjx-container,math,svg'))return;
+     const tex=chip.dataset.latex;
+     if(!tex)return;
+     if(mj?.tex2svgPromise){
+      const rendered=await mj.tex2svgPromise(tex,{display:false});
+      if(chip.isConnected&&chip.dataset.latex===tex&&!chip.querySelector('mjx-container')){
+       chip.replaceChildren(rendered);
+      }
+     }else if(mj?.typesetPromise)await mj.typesetPromise([chip]);
+    }catch(error){console.warn('Notebook equation rendering failed',error)}
+    finally{pending.delete(chip)}
+   });
+  }
+  function scan(node){
+   if(node.nodeType!==1)return;
+   if(node.matches(selector))queue(node);
+   else node.querySelectorAll(selector).forEach(queue);
+  }
+  new MutationObserver(changes=>{
+   for(const m of changes){
+    if(m.target.matches(selector))queue(m.target);
+    for(const node of m.addedNodes)scan(node);
+   }
+  }).observe(editor,{childList:true,subtree:true});
+  scan(editor);
+ }
  const histories=new WeakMap();
  function rememberConversion(el,before){const h=histories.get(el)||{undo:[],redo:[]};h.undo.push({before,after:getHTML(el)});h.undo=h.undo.slice(-5);h.redo=[];histories.set(el,h);}
  function hydrate(el,html,text){
@@ -7379,7 +7426,7 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
   if(global.ElectronicCircuitsHW2Math){
    const plan=global.ElectronicCircuitsHW2Math.plan(el,[],r.collapsed?null:r);
    if(plan.items.length){
-    for(const item of [...plan.items].sort((a,b)=>b.range.compareBoundaryPoints(Range.START_TO_START,a.range))){sel.removeAllRanges();sel.addRange(item.range);document.execCommand('insertHTML',false,chip(item.latex)+'&#160;');}
+    for(const item of [...plan.items].sort((a,b)=>b.range.compareBoundaryPoints(Range.START_TO_START,a.range))){insertRich(item.range,chip(item.latex)+'&#160;',sel);}
     rememberConversion(el,before);el.dispatchEvent(new Event('input',{bubbles:true}));typeset(el);return true;
    }
    // Keep explicit LaTeX editing supported; leave incomplete plain expressions untouched.
@@ -7395,11 +7442,11 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
   const segments=global.MathBox.segment(raw,{autodetect:true,quotes:true});
   if(!segments.some(s=>s.t!=='text'))return false;
   const html=segments.map(s=>s.t==='text'?esc(s.body):chip(segments.length===1&&s.auto?global.MathBox.toLatex(raw.trim()):s.t==='ascii'?global.MathBox.toLatex(s.body):s.body)).join('');
-  sel.removeAllRanges();sel.addRange(r);document.execCommand('insertHTML',false,html+'&#160;');
+  insertRich(r,html+'&#160;',sel);
   rememberConversion(el,before);el.dispatchEvent(new Event('input',{bubbles:true}));typeset(el);return true;
  }
  function attach(el,{onChange,editOnDoubleClick=true}={}){
-  if(el.dataset.equationInput)return;el.dataset.equationInput='true';
+  if(el.dataset.equationInput)return;el.dataset.equationInput='true';watchEquations(el);
   el.setAttribute('aria-keyshortcuts','Control+Shift+Enter Meta+Shift+Enter');
   el.addEventListener('keydown',e=>{
    if(!el.isContentEditable)return;
@@ -7421,7 +7468,7 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
    document.execCommand('insertText',false,'$'+eq.dataset.latex+'$');el.dispatchEvent(new Event('input',{bubbles:true}));
   });
  }
- global.ElectronicCircuitsEquationInput={attach,convert,hydrate,getText,getHTML};
+ global.ElectronicCircuitsEquationInput={attach,convert,hydrate,getText,getHTML,insertRich};
 })(window);
 
 </script>
@@ -7458,7 +7505,7 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
       if(!insert||!raw)return;
     const tex=raw.includes('\\')?raw:(global.ElectronicCircuitsHW2Math.parse(raw,0,true)?.latex||global.MathBox.toLatex(raw));
     const chip=document.createElement('span');chip.className='ece-nb-eq';chip.contentEditable='false';chip.dataset.latex=tex;chip.textContent='\\('+tex+'\\)';
-    document.execCommand('insertHTML',false,chip.outerHTML+'&#160;');editor.dispatchEvent(new Event('input',{bubbles:true}));global.MathJax?.typesetPromise?.([editor]).catch(()=>{});
+    if(selection?.rangeCount&&editor.contains(selection.anchorNode))global.ElectronicCircuitsEquationInput.insertRich(selection.getRangeAt(0),chip.outerHTML+'&#160;',selection);else editor.append(chip);editor.dispatchEvent(new Event('input',{bubbles:true}));global.MathJax?.typesetPromise?.([editor]).catch(()=>{});
     },{once:true});
     dialog.showModal();
   });
