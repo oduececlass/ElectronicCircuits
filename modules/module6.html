@@ -20202,10 +20202,10 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
     function setTool(newTool, newColor){
       readyToSelect=false;hoverFrame.hidden=true;
       // Keep native handwriting input away from the editable layer while inking.
-      if(drawing&&newTool!==tool)endContact();
+      if((drawing||gesture||owner!==null)&&newTool!==tool)endContact();
       const inking=['pen','pencil','highlighter','eraser'].includes(newTool);
       if((inking||newTool==='select')&&editor.contains(document.activeElement))document.activeElement.blur();
-      editor.inert=inking;
+      editor.inert=inking||newTool==='select';
       stage.classList.toggle('ee-inking',inking);
       tool = newTool;
       drawBar.querySelector('[data-tool="eraser"]')?.setAttribute('aria-pressed',String(tool==='eraser'));
@@ -20587,11 +20587,11 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
     }
 
 
-    // EE Canvas v3.4: keep one native stroke history per problem.
+    // EE Canvas v3.5: keep one native stroke history per problem.
     const bar=document.createElement('div');
     bar.className='ee-tools';
     bar.setAttribute('role','group');
-    bar.setAttribute('aria-label','EE Canvas v3.4');
+    bar.setAttribute('aria-label','EE Canvas v3.5');
     stageViewport.before(bar);
     const icons={
       pen:'M4 20l1-5L17 3l4 4L9 19zM14 6l4 4',
@@ -20966,7 +20966,7 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
         if(changed)s.pts=wirePath(a,b,s.bend);
       }
     }
-    const badge=document.createElement('small');badge.textContent='EE Canvas v3.4';bar.append(badge);
+    const badge=document.createElement('small');badge.textContent='EE Canvas v3.5';bar.append(badge);
 
 function drawRulerSnap(p, d) {
     const r = ruler;
@@ -21268,7 +21268,7 @@ function pointInPolygon(p, vs) {
     function drawMarquee(){
       const g=gesture?.kind==='marquee'?gesture:null;
       const count=g?.rect?new Set([...g.base.map(itemKey),...g.matches.map(m=>itemKey(m.o))]).size:picked?.items?.length;
-      badge.textContent=count?count+' selected':'EE Canvas v3.4';
+      badge.textContent=count?count+' selected':'EE Canvas v3.5';
       badge.classList.toggle('ee-count',!!count);
       if(!g?.rect&&!picked?.items)return;
       ctx.save();ctx.lineWidth=1;ctx.strokeStyle='#3479db';ctx.fillStyle='rgba(45,120,234,.09)';
@@ -21613,7 +21613,7 @@ function pointInPolygon(p, vs) {
       saveObject(g.o);
     }
     canvas.addEventListener('dblclick',e=>{
-      if(picked?.items)return;
+      if(picked?.items||lastPointerType==='pen')return;
       if(immovable()||picked?.image?.rot)return;
       if(tool==='select'&&picked?.image&&!picked.image.eeGroup){imageText(picked.image,ptFromEvent(e));return}
       if(tool!=='select'||!picked||picked.ink||picked.image)return;
@@ -21806,11 +21806,12 @@ function pointInPolygon(p, vs) {
       const [a,b]=touches.values(),r=stageViewport.getBoundingClientRect();
       return {x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1};
     }
-    let hoverFrames = 0;
+    let hoverFrames = 0, lastPointerType = '';
     function pointer(e){
+      if(e.pointerType) lastPointerType = e.pointerType;
       if(e.type==='pointerdown'&&e.button===2&&tool==='select'){e.preventDefault();e.stopImmediatePropagation();return}
       const id=e.pointerId,up=e.type==='pointerup'||e.type==='pointercancel';
-      const penInk=e.pointerType==='pen'&&stage.classList.contains('ee-inking');
+      const penInk=e.pointerType==='pen'&&INK_TOOLS.has(tool);
       // A lost lift must not lock the next stroke out. Never ink a hover.
       const resume=penInk&&tool!=='eraser'&&e.type==='pointermove'&&(e.buttons&1)&&owner===null;
       const down=e.type==='pointerdown'||resume;
@@ -21876,6 +21877,7 @@ function pointInPolygon(p, vs) {
         if(resume){beginStroke(e);return consume()}
         gesture=startTool(ptFromEvent(e),e.shiftKey);
         if(gesture){if(tool==='select')canvas.style.cursor=gesture.kind==='marquee'?'crosshair':cursors[gesture.corner]||'grabbing';if(gesture.kind==='cut')moveTool(gesture.last);return consume()}
+        if(!isDrawTool(tool))return consume();
       }
       if(owner!==null&&owner!==id)return consume();
       if(up&&owner===null)return consume();
@@ -21885,6 +21887,11 @@ function pointInPolygon(p, vs) {
         if(gesture?.kind==='wire'&&e.type==='pointerup'){gesture.last=ptFromEvent(e);wireEnd=wirePoint(gesture.last)}
         if(gesture?.kind==='addLabel'){
           const g=gesture;gesture=null;if(e.type==='pointerup')imageText(g.im,g.p);return consume();
+        }
+        // A short Pencil drag can arrive as just a press and a lift.
+        if(gesture?.kind==='object'&&e.type==='pointerup'){
+          const p=ptFromEvent(e);
+          if(gesture.changed||Math.hypot(p.x-gesture.p.x,p.y-gesture.p.y)>2/zoom)dragObject(gesture,p);
         }
         if(gesture?.kind==='turn'&&e.type==='pointerup')turnPreview(gesture,ptFromEvent(e));
         if(gesture?.kind==='marquee'&&e.type==='pointerup')stretchMarquee(gesture,ptFromEvent(e));
@@ -22135,53 +22142,10 @@ function pointInPolygon(p, vs) {
       pointer(e);
       if(owner===e.pointerId&&!gesture)beginStroke(e);
     },true);
+    const INK_TOOLS = new Set(['pen', 'pencil', 'highlighter', 'eraser']);
+    function isDrawTool(t){ return INK_TOOLS.has(t) || SHAPE_TOOLS.has(t); }
     function beginStroke(e){
-      if(tool === 'type') return;
-      closeAllPops();
-      e.preventDefault();
-      predictedPts = [];
-      const pt = constrain(ptFromEvent(e.getCoalescedEvents?.()?.[0]||e));
-      drawing = true;
-      if(tool === 'eraser'){
-        lastErase=null;
-        eraseSnapshot = strokes;
-        eraseDirty = false;
-        eraseAt(pt);
-        return;
-      }
-      current = { tool, color, size, pts: [pt] };
-      render();
-    }
-    function flushPen(){
-      if(stylus&&drawing)endContact();
-    }
-    listen(window,'blur',flushPen);
-    listen(window,'pagehide',flushPen);
-    listen(document,'visibilitychange',()=>{if(document.hidden)flushPen()});
-    listen(window,'pointerup',e=>{if(owner===e.pointerId)finishStroke(e)});
-    listen(window,'pointercancel',e=>{if(owner===e.pointerId)endContact()});
-    canvas.addEventListener('pointerdown',beginStroke);
-    // Prevent iOS Safari Scribble, tap delay, scroll, and callouts from stealing pen/touch input.
-    for(const tev of ['touchstart','touchmove']){
-      canvas.addEventListener(tev,e=>{
-        if(stage.classList.contains('ee-inking')||tool!=='type')e.preventDefault();
-      },{passive:false});
-    }
-    stage.addEventListener('touchstart',e=>{
-      if(tool==='type'&&e.touches?.length&&e.touches[0].touchType==='stylus')e.preventDefault();
-    },{passive:false,capture:true});
-
-    // A Pencil touching anywhere on blank paper or text starts an ink stroke even if typing was active.
-    stage.addEventListener('pointerdown',e=>{
-      if(e.pointerType!=='pen'||tool!=='type'||e.button!==0)return;
-      if(!editor.contains(e.target)||e.target.closest('button,input,select,textarea,a,[data-ee-box] input'))return;
-      e.preventDefault();e.stopImmediatePropagation();
-      setTool('pen');
-      pointer(e);
-      if(owner===e.pointerId&&!gesture)beginStroke(e);
-    },true);
-    function beginStroke(e){
-      if(tool === 'type') return;
+      if(!isDrawTool(tool)) return;
       closeAllPops();
       e.preventDefault();
       predictedPts = [];
@@ -22233,7 +22197,7 @@ function pointInPolygon(p, vs) {
         dot.style.top = pt.y + 'px';
         dot.classList.add('visible');
       }
-      if(!drawing) return;
+      if(!drawing||!isDrawTool(tool)) return;
       e.preventDefault();
       if(tool === 'eraser'){
         eraseAt(pt);
@@ -23411,6 +23375,24 @@ function pointInPolygon(p, vs) {
     eraserButton.setAttribute('aria-pressed',String(tool==='eraser'));
     drawBar.insertBefore(buttons.lasso,drawMenu.trigger);
     drawBar.insertBefore(buttons.cut,drawMenu.trigger);
+    // Pencil contacts may end without a click. Activate the same controls immediately,
+    // then ignore the compatibility click for that press. Keyboard clicks still work.
+    for(const button of [buttons.select,typeBtn,buttons.pen,eraserButton,buttons.lasso,buttons.cut]){
+      let pencilPress=false;
+      button.addEventListener('pointerdown',e=>{
+        pencilPress=e.pointerType==='pen'&&e.button===0;
+        if(!pencilPress)return;
+        e.preventDefault();
+        try{button.setPointerCapture(e.pointerId)}catch{}
+        button.click();
+      });
+      button.addEventListener('click',e=>{
+        if(pencilPress&&e.isTrusted&&e.detail>0){
+          pencilPress=false;
+          e.preventDefault();e.stopImmediatePropagation();
+        }
+      },true);
+    }
     bar.prepend(ribbon);
     bar.append(gridToggle,zoomGroup,badge);
     typeBtn.textContent='Text';
