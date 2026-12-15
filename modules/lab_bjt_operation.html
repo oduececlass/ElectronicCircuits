@@ -1,6 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="utf-8"><script id="course-canvas-input-v18">
+// ECE 314 student canvases. Install before editor libraries and their paste handlers.
+(()=>{
+ if(window.ECE314CanvasInput)return;
+ const surface=['.ece-nb-editor','.ece-nb-eq-inline','.ece-nb-eq-field','.module-hw-canvas','.module-poe-canvas','[data-work]','[data-nb-essay]','.hw-eq-review','.hw-dr-stage','.poe-editor','.poe-stage','.poe-textarea','.audit-textarea','[data-poe-input]','[data-poe-ref]','#input-explain','#input-predict','[id^=eceAudit]','[data-typed-equation]','math-field','#canvasViewport','.circuit-ee-inline','.circuit-ee-input','#inlineInput','#workingNotes','.te-rich-edit','.te-input','.te-editor','#teLatex','#teLatexSource','[data-canvas-text]','.hw-drawing-stage','.hw-page-stage','.poe-wrap','#teRich','.mb-wrap','.mb-editor','textarea[id^=ta_]'].join(',');
+ const inside=node=>node instanceof Element && !!node.closest(surface);
+ function onCanvas(e){
+   if(e.composedPath().some(inside)||inside(document.activeElement)&&[document,window,document.body].includes(e.target))return true;
+   return document.body?.classList.contains('writing-view')&&document.querySelector('#canvasViewport')?.getClientRects().length>0&&
+    !e.target.closest?.('input,textarea,dialog,select')&&!document.querySelector('dialog[open]');
+ }
+ let timer;
+ function notice(){
+   const host=document.querySelector('dialog[open]')||document.body;
+   if(!host)return;
+   let box=document.getElementById('course-input-message');
+   if(!box){
+     box=document.createElement('div');box.id='course-input-message';box.setAttribute('role','status');
+     box.style.cssText='position:fixed;z-index:2147483646;bottom:18px;left:50%;transform:translateX(-50%);background:#17364b;color:white;padding:10px 16px;border-radius:9px;font:500 14px/1.5 system-ui;max-width:85vw;pointer-events:none';
+     box.textContent='Type your work directly on the canvas. Pasting or dropping text and equations is disabled.';
+   }
+   host.append(box);clearTimeout(timer);timer=setTimeout(()=>box.remove(),3000);
+ }
+ function block(e){
+   if(!onCanvas(e))return;
+   if(e.type==='beforeinput'&&!/^insertFrom(?:Paste|Drop|Yank)/i.test(e.inputType||''))return;
+   if(e.type==='keydown'&&(!(e.ctrlKey||e.metaKey)||e.key.toLowerCase()!=='v')&&!(e.shiftKey&&e.key==='Insert'))return;
+   // Preserve Ctrl+V for actual image clipboard events, except in visual math fields.
+   if(e.type==='keydown'&&!e.composedPath().some(n=>n.localName==='math-field'))return;
+   const dt=e.clipboardData||e.dataTransfer;
+   if(dt){
+     const types=Array.from(dt.types||[]);
+     const images=Array.from(dt.items||[]).some(i=>i.kind==='file'&&i.type.startsWith('image/'));
+     if(images&&!types.some(t=>t.startsWith('text/')))return;
+   }
+   e.preventDefault();e.stopImmediatePropagation();
+   if(e.type==='dragover'){if(dt)dt.dropEffect='none';return;}
+   notice();
+ }
+ for(const type of ['paste','drop','dragover','beforeinput','keydown'])window.addEventListener(type,block,true);
+ // Remove MathLive's clipboard command even when it reads the clipboard directly.
+ function configure(mf){
+   if(!mf||mf.dataset.courseDirect)return;
+   if(Array.isArray(mf.menuItems)){
+     mf.menuItems=mf.menuItems.filter(item=>!/paste/i.test([item.id,item.command,item.label].join(' ')));
+     mf.dataset.courseDirect='1';
+   }
+ }
+ window.addEventListener('focusin',e=>{if(e.target.localName==='math-field')configure(e.target);},true);
+ window.ECE314CanvasInput={notice,version:'1.8'};
+})();
+
+</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BJT Carrier Injection, Operating Regions &amp; Early Effect Lab &amp; Socratic AI Tutor | Electronic Circuits</title>
@@ -15,7 +69,7 @@
 <style id="electronic_circuits-mobile-header-fix">@media (max-width:600px){.app-header .brand,.app-header .student-meta-bar,.app-header .nav-tabs{flex-wrap:wrap;min-width:0;max-width:100%}.app-header .student-meta-input{min-width:0;flex:1 1 120px}.app-header{position:static}}</style>
 <link rel="stylesheet" href="../assets/course-links.css">
 </head>
-<body><nav class="ec-links" aria-label="Course"><a href="../index.html#labs">← All labs</a><a href="module6.html">Module 6</a><a href="../homework/hw6.html">Homework 6 →</a></nav>
+<body><nav class="ec-links" aria-label="Course"><a href="../index.html#interactive-labs">← Interactive labs</a><a href="../labs/index.html">VectraSPICE Labs</a><a href="module6.html">Module 6</a><a href="../homework/hw6.html">Homework 6 →</a></nav>
   <!-- HEADER -->
   <header class="app-header">
     <div class="header-inner">
