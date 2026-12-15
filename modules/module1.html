@@ -1744,7 +1744,9 @@ html body .hw-stage-viewport .hw-page-stage > .ece-nb-editor[contenteditable] {c
 </style>
 <style id="ee-tablet-ink">
 .hw-dr-btn[data-ee="eraser"] svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
-.hw-page-stage.ee-inking,.hw-page-stage.ee-inking .hw-ink-layer{
+.hw-page-stage.ee-inking,.hw-page-stage.ee-inking .hw-ink-layer,
+.hw-page-stage.is-drawing,.hw-page-stage.is-drawing .hw-ink-layer,
+.mb-canvas{
  touch-action:none!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
 }
 .hw-page-stage.ee-inking .hw-ink-layer{pointer-events:auto!important;z-index:6!important}
@@ -6593,27 +6595,59 @@ function mount(host,opts){
       const sy = r.height ? cv.height/r.height : 1;
       return [ (e.clientX-r.left)*sx, (e.clientY-r.top)*sy ];
     };
-    cv.addEventListener("pointerdown",e=>{
-      if(penOnly && e.pointerType!=="pen") return;
-      e.preventDefault(); cv.setPointerCapture(e.pointerId);
-      drawing=true; const [x,y]=pos(e); strokes.push({x:[x],y:[y],t:[Date.now()]});
-      cx.beginPath(); cx.moveTo(x,y);
-    });
-    cv.addEventListener("pointermove",e=>{
-      if(!drawing) return;
-      if(penOnly && e.pointerType!=="pen") return;
-      const [x,y]=pos(e); const st=strokes[strokes.length-1];
-      st.x.push(x); st.y.push(y); st.t.push(Date.now());
-      cx.lineTo(x,y); cx.stroke();
-    });
-    ["pointerup","pointercancel","pointerleave"].forEach(ev=>cv.addEventListener(ev,()=>{ drawing=false; }));
-
     const redraw=()=>{
       cx.clearRect(0,0,cv.width,cv.height);
+      cx.lineCap="round"; cx.lineJoin="round";
       cx.lineWidth=penWidth; cx.strokeStyle=penInk;
-      strokes.forEach(st=>{ cx.beginPath(); cx.moveTo(st.x[0],st.y[0]);
-        for(let i=1;i<st.x.length;i++) cx.lineTo(st.x[i],st.y[i]); cx.stroke(); });
+      strokes.forEach(st=>{
+        if(!st.x.length) return;
+        if(st.x.length===1){
+          cx.fillStyle=penInk; cx.beginPath(); cx.arc(st.x[0],st.y[0],Math.max(1.5,penWidth/2),0,Math.PI*2); cx.fill(); return;
+        }
+        cx.beginPath(); cx.moveTo(st.x[0],st.y[0]);
+        for(let i=1;i<st.x.length-1;i++){
+          cx.quadraticCurveTo(st.x[i],st.y[i],(st.x[i]+st.x[i+1])/2,(st.y[i]+st.y[i+1])/2);
+        }
+        cx.lineTo(st.x[st.x.length-1],st.y[st.y.length-1]);
+        cx.stroke();
+      });
     };
+    let activePenId=null;
+    for(const tev of ["touchstart","touchmove"])cv.addEventListener(tev,e=>e.preventDefault(),{passive:false});
+    cv.addEventListener("pointerdown",e=>{
+      if(penOnly && e.pointerType!=="pen") return;
+      if(e.pointerType==="pen" && activePenId!==null) drawing=false;
+      e.preventDefault();
+      try{cv.setPointerCapture(e.pointerId);}catch{}
+      activePenId=e.pointerId;
+      drawing=true;
+      const firstEv=e.getCoalescedEvents?.()?.[0]||e;
+      const [x,y]=pos(firstEv);
+      strokes.push({x:[x],y:[y],t:[Date.now()]});
+      cx.fillStyle=penInk; cx.beginPath(); cx.arc(x,y,Math.max(1.5,penWidth/2),0,Math.PI*2); cx.fill();
+    });
+    cv.addEventListener("pointermove",e=>{
+      if(!drawing || (activePenId!==null && e.pointerId!==activePenId)) return;
+      if(penOnly && e.pointerType!=="pen") return;
+      e.preventDefault();
+      const st=strokes[strokes.length-1];
+      if(!st) return;
+      const evs=e.getCoalescedEvents?.();
+      const samples=evs && evs.length ? evs : [e];
+      for(const s of samples){
+        const [x,y]=pos(s);
+        const lx=st.x[st.x.length-1], ly=st.y[st.y.length-1];
+        if(Math.hypot(x-lx,y-ly)>=0.6){
+          st.x.push(x); st.y.push(y); st.t.push(Date.now());
+        }
+      }
+      redraw();
+    });
+    const endPen=e=>{
+      if(activePenId!==null && e.pointerId!==undefined && e.pointerId!==activePenId) return;
+      drawing=false; activePenId=null;
+    };
+    ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>cv.addEventListener(ev,endPen));
     pw.querySelector("[data-penonly]").onchange=e=>{ penOnly=e.target.checked; };
     engineSelect.onchange=e=>{ penEngine=e.target.value; updatePenEngineUI(); };
     pw.querySelector("[data-pencolor]").oninput=e=>{ penInk=e.target.value; cx.strokeStyle=penInk; redraw(); };
@@ -7858,6 +7892,9 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
     const canvas = document.createElement('canvas');
     canvas.className = 'hw-ink-layer';
     stage.appendChild(canvas);
+    const cacheCanvas = document.createElement('canvas');
+    const cacheCtx = cacheCanvas.getContext('2d');
+    let cacheDirty = true;
 
     const dot = document.createElement('div');
     dot.className = 'hw-dot-cursor';
@@ -7998,11 +8035,18 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
         const path=new Path2D(symbols[s.name]);
         if(s.name==='Junction'){ctx.fillStyle=s.color;ctx.fill(path)}else ctx.stroke(path);ctx.restore();return;
       }
+      const penWidthAt = p => {
+        const clamped = Math.max(0.05, Math.min(1, Number.isFinite(p) ? p : 0.5));
+        return Math.max(0.75, s.size * (0.55 + 0.85 * Math.pow(clamped, 0.75)));
+      };
       if(pts.length < 2){
         if(pts.length === 1){
           ctx.fillStyle = s.color;
+          const r = s.tool === 'pen' && Number.isFinite(pts[0].pressure)
+            ? penWidthAt(pts[0].pressure) / 2
+            : Math.max(1.5, s.size / 2);
           ctx.beginPath();
-          ctx.arc(pts[0].x, pts[0].y, Math.max(1.5, s.size / 2), 0, Math.PI * 2);
+          ctx.arc(pts[0].x, pts[0].y, r, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
@@ -8122,6 +8166,39 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
           ctx.lineTo(len, 0);
           ctx.stroke();
         }
+      } else if(s.tool === 'pen' && pts.some(p => Number.isFinite(p.pressure))){
+        // Pressure-sensitive variable-width quadratic ink for Apple Pencil / stylus
+        const smoothedP = new Array(pts.length);
+        let sp = Number.isFinite(pts[0].pressure) ? pts[0].pressure : 0.5;
+        smoothedP[0] = sp;
+        for(let i = 1; i < pts.length; i++){
+          const raw = Number.isFinite(pts[i].pressure) ? pts[i].pressure : sp;
+          sp = sp * 0.55 + raw * 0.45;
+          smoothedP[i] = sp;
+        }
+        let sx = pts[0].x, sy = pts[0].y, sw = penWidthAt(smoothedP[0]);
+        for(let i = 1; i < pts.length; i++){
+          const isLast = i === pts.length - 1;
+          const cx = pts[i].x, cy = pts[i].y;
+          const ex = isLast ? cx : (cx + pts[i + 1].x) / 2;
+          const ey = isLast ? cy : (cy + pts[i + 1].y) / 2;
+          const ew = penWidthAt(isLast ? smoothedP[i] : (smoothedP[i] + smoothedP[i + 1]) / 2);
+          const dist = Math.hypot(cx - sx, cy - sy) + Math.hypot(ex - cx, ey - cy);
+          const steps = Math.max(1, Math.min(8, Math.ceil(dist / 3.5)));
+          let px = sx, py = sy;
+          for(let k = 1; k <= steps; k++){
+            const t = k / steps, u = 1 - t;
+            const nx = u * u * sx + 2 * u * t * cx + t * t * ex;
+            const ny = u * u * sy + 2 * u * t * cy + t * t * ey;
+            ctx.lineWidth = sw + (ew - sw) * t;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(nx, ny);
+            ctx.stroke();
+            px = nx; py = ny;
+          }
+          sx = ex; sy = ey; sw = ew;
+        }
       } else {
         ctx.beginPath();
         ctx.moveTo(pts[0].x, pts[0].y);
@@ -8137,12 +8214,40 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
       ctx.restore();
     }
 
+    let predictedPts = [];
     function render(){
       const dpr = window.devicePixelRatio || 1;
+      if(!drawing) cacheDirty = true;
+      if(cacheDirty || cacheCanvas.width !== canvas.width || cacheCanvas.height !== canvas.height){
+        if(cacheCanvas.width !== canvas.width || cacheCanvas.height !== canvas.height){
+          cacheCanvas.width = canvas.width;
+          cacheCanvas.height = canvas.height;
+        }
+        if(cacheCanvas.width && cacheCanvas.height){
+          const prevCtx = ctx;
+          ctx = cacheCtx;
+          try {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, cacheCanvas.width / dpr, cacheCanvas.height / dpr);
+            strokes.forEach(drawOne);
+          } finally {
+            ctx = prevCtx;
+          }
+        }
+        cacheDirty = false;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
-      strokes.forEach(drawOne);
-      if(current) drawOne(current);
+      if(cacheCanvas.width && cacheCanvas.height){
+        ctx.drawImage(cacheCanvas, 0, 0, canvas.width / dpr, canvas.height / dpr);
+      }
+      if(current){
+        if(predictedPts.length && current.tool === 'pen' && !ruler.visible){
+          drawOne({ ...current, pts: current.pts.concat(predictedPts) });
+        } else {
+          drawOne(current);
+        }
+      }
       eeOverlay();
     }
 
@@ -8190,7 +8295,14 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
     }
 
     function ptFromEvent(e,r=canvas.getBoundingClientRect()){
-      return { x: Math.round((e.clientX - r.left) / zoom * 10) / 10, y: Math.round((e.clientY - r.top) / zoom * 10) / 10 };
+      const pt = {
+        x: Math.round((e.clientX - r.left) / zoom * 100) / 100,
+        y: Math.round((e.clientY - r.top) / zoom * 100) / 100
+      };
+      if(e.pointerType === 'pen' && Number.isFinite(e.pressure) && e.pressure > 0){
+        pt.pressure = Math.round(Math.min(1, e.pressure) * 100) / 100;
+      }
+      return pt;
     }
 
     function distToSeg(p, a, b){
@@ -8233,6 +8345,7 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
       });
       if(strokes.length !== before){
         eraseDirty = true;
+        cacheDirty = true;
         scheduleInkRender();
       }
     }
@@ -9457,6 +9570,7 @@ function pointInPolygon(p, vs) {
       const [a,b]=touches.values(),r=stageViewport.getBoundingClientRect();
       return {x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1};
     }
+    let hoverFrames = 0;
     function pointer(e){
       if(e.type==='pointerdown'&&e.button===2&&tool==='select'){e.preventDefault();e.stopImmediatePropagation();return}
       const id=e.pointerId,up=e.type==='pointerup'||e.type==='pointercancel';
@@ -9464,14 +9578,20 @@ function pointInPolygon(p, vs) {
       // A lost lift must not lock the next stroke out. Never ink a hover.
       const resume=penInk&&tool!=='eraser'&&e.type==='pointermove'&&(e.buttons&1)&&owner===null;
       const down=e.type==='pointerdown'||resume;
-      if(penInk&&down&&stylus&&owner!==null)endContact();
-      if(penInk&&owner===id&&e.type==='pointermove'&&!e.buttons&&!e.pressure){
-        endContact();return consume();
+      if(penInk&&down&&owner!==null)endContact();
+      if(penInk&&owner===id&&e.type==='pointermove'){
+        if(!e.buttons&&!e.pressure){
+          if(++hoverFrames>=3)endContact();
+          return consume();
+        }
+        hoverFrames=0;
+      }else if(down||up){
+        hoverFrames=0;
       }
       function consume(){e.preventDefault();e.stopImmediatePropagation()}
       if(down)try{canvas.setPointerCapture(id)}catch{}
-      if(penInk&&(down||owner===id)){
-        palmUntil=performance.now()+450;
+      if(penInk&&(down||owner===id||up)){
+        palmUntil=performance.now()+650;
         if(down){
           panOffset=null;
           if(!stylusPreferenceSet&&!penOnly){penOnly=true;refresh()}
@@ -9479,7 +9599,7 @@ function pointInPolygon(p, vs) {
       }
       if(e.pointerType==='pen'&&down&&touches.size){
         if(eraseSnapshot)strokes=eraseSnapshot;
-        drawing=false;current=eraseSnapshot=null;owner=null;finishTool(true);
+        drawing=false;current=eraseSnapshot=null;predictedPts=[];owner=null;finishTool(true);
         touches.clear();pinch=null;
       }
       if(gesture && e.type==='pointermove'){
@@ -9487,7 +9607,8 @@ function pointInPolygon(p, vs) {
         dot.style.left=q.x+'px';dot.style.top=q.y+'px';
       }
       if(e.pointerType==='touch'){
-        if(stylus||performance.now()<palmUntil){
+        const isPalm=(e.width&&e.width>28)||(e.height&&e.height>28);
+        if(stylus||performance.now()<palmUntil||(penInk&&isPalm)){
           if(up)touches.delete(id);
           return consume();
         }
@@ -9497,7 +9618,7 @@ function pointInPolygon(p, vs) {
           const q=touchPair();
           if(!pinch){
             if(eraseSnapshot)strokes=eraseSnapshot;
-            drawing=false;current=eraseSnapshot=null;owner=null;finishTool(true);
+            drawing=false;current=eraseSnapshot=null;predictedPts=[];owner=null;finishTool(true);
             panOffset=null;
             pinch={...q,z:zoom,x:(stageViewport.scrollLeft+q.x)/zoom,y:(stageViewport.scrollTop+q.y)/zoom};
           }
@@ -9516,7 +9637,7 @@ function pointInPolygon(p, vs) {
       if(down){
         if(owner!==null)return consume();
         owner=id;stylus=e.pointerType==='pen';edge={strokeWidth:size};
-        if(resume){beginStroke(e);return}
+        if(resume){beginStroke(e);return consume()}
         gesture=startTool(ptFromEvent(e),e.shiftKey);
         if(gesture){if(tool==='select')canvas.style.cursor=gesture.kind==='marquee'?'crosshair':cursors[gesture.corner]||'grabbing';if(gesture.kind==='cut')moveTool(gesture.last);return consume()}
       }
@@ -9759,9 +9880,20 @@ function pointInPolygon(p, vs) {
       e.preventDefault();e.stopImmediatePropagation();if(ev==='dblclick')editLabel(box,e);
     },true);
     magnify(1);refresh();
-    // A Pencil touching blank paper starts an ink stroke even if typing was active.
+    // Prevent iOS Safari Scribble, tap delay, scroll, and callouts from stealing pen/touch input.
+    for(const tev of ['touchstart','touchmove']){
+      canvas.addEventListener(tev,e=>{
+        if(stage.classList.contains('ee-inking')||tool!=='type')e.preventDefault();
+      },{passive:false});
+    }
+    stage.addEventListener('touchstart',e=>{
+      if(tool==='type'&&e.touches?.length&&e.touches[0].touchType==='stylus')e.preventDefault();
+    },{passive:false,capture:true});
+
+    // A Pencil touching anywhere on blank paper or text starts an ink stroke even if typing was active.
     stage.addEventListener('pointerdown',e=>{
-      if(e.pointerType!=='pen'||tool!=='type'||e.button!==0||e.target!==editor)return;
+      if(e.pointerType!=='pen'||tool!=='type'||e.button!==0)return;
+      if(!editor.contains(e.target)||e.target.closest('button,input,select,textarea,a,[data-ee-box] input'))return;
       e.preventDefault();e.stopImmediatePropagation();
       setTool('pen');
       pointer(e);
@@ -9771,6 +9903,7 @@ function pointInPolygon(p, vs) {
       if(tool === 'type') return;
       closeAllPops();
       e.preventDefault();
+      predictedPts = [];
       const pt = constrain(ptFromEvent(e.getCoalescedEvents?.()?.[0]||e));
       drawing = true;
       if(tool === 'eraser'){
@@ -9781,8 +9914,7 @@ function pointInPolygon(p, vs) {
         return;
       }
       current = { tool, color, size, pts: [pt] };
-      if(tool==='pen'&&!ruler.visible)drawOne(current);
-      else render();
+      render();
     }
     function flushPen(){
       if(stylus&&drawing)endContact();
@@ -9790,10 +9922,14 @@ function pointInPolygon(p, vs) {
     listen(window,'blur',flushPen);
     listen(window,'pagehide',flushPen);
     listen(document,'visibilitychange',()=>{if(document.hidden)flushPen()});
+    listen(window,'pointerup',e=>{if(owner===e.pointerId)finishStroke(e)});
+    listen(window,'pointercancel',e=>{if(owner===e.pointerId)endContact()});
     canvas.addEventListener('pointerdown',beginStroke);
-    function appendInkPoint(pt){
+    function appendInkPoint(pt,force){
       const pts=current.pts,last=pts[pts.length-1];
-      if(pt.x!==last.x||pt.y!==last.y)pts.push(pt);
+      if(pt.x===last.x&&pt.y===last.y)return;
+      if(!force&&Math.hypot(pt.x-last.x,pt.y-last.y)<0.55/zoom)return;
+      pts.push(pt);
     }
 
     let inkFrame=0;
@@ -9804,11 +9940,11 @@ function pointInPolygon(p, vs) {
       if(!drawing||(!current&&tool!=='eraser')||SHAPE_TOOLS.has(tool))return;
       for(const sample of e.getCoalescedEvents?.()||[]){
         const q=constrain(ptFromEvent(sample,r));
-        if(tool==='eraser')eraseAt(q);else appendInkPoint(q);
+        if(tool==='eraser')eraseAt(q);else appendInkPoint(q,false);
       }
     }
     canvas.addEventListener('pointermove', e => {
-      const r=canvas.getBoundingClientRect(), first=current?.pts.length;
+      const r=canvas.getBoundingClientRect();
       collectSamples(e,r);
       let pt = drawing?constrain(ptFromEvent(e,r)):ptFromEvent(e,r);
       if(tool !== 'type'){
@@ -9837,22 +9973,26 @@ function pointInPolygon(p, vs) {
           }
         }
         current.pts = [a, pt];
+        predictedPts = [];
       } else {
-        appendInkPoint(pt);
+        appendInkPoint(pt,false);
+        if(tool==='pen'&&!ruler.visible&&e.pointerType==='pen'&&e.getPredictedEvents){
+          predictedPts = e.getPredictedEvents().map(p=>constrain(ptFromEvent(p,r)));
+        }else{
+          predictedPts = [];
+        }
       }
-      // Preview only new pen segments. On lift, persist redraws the smooth path once.
-      if(tool==='pen'&&!ruler.visible&&first){
-        if(current.pts.length>first)drawOne({...current,pts:current.pts.slice(first-1)});
-      }else scheduleInkRender();
+      scheduleInkRender();
     });
 
     function finishStroke(e){
       if(!drawing)return;
+      predictedPts = [];
       if(e?.type==='pointerup'){
         const r=canvas.getBoundingClientRect();
         collectSamples(e,r);
         if(tool==='eraser')eraseAt(ptFromEvent(e,r));
-        else if(current&&!SHAPE_TOOLS.has(tool))appendInkPoint(constrain(ptFromEvent(e,r)));
+        else if(current&&!SHAPE_TOOLS.has(tool))appendInkPoint(constrain(ptFromEvent(e,r)),true);
       }
       drawing=false;
       if(inkFrame){cancelAnimationFrame(inkFrame);inkFrame=0}
@@ -9867,7 +10007,7 @@ function pointInPolygon(p, vs) {
       }
     }
     function endContact(){
-      owner=null;stylus=false;guide={};
+      owner=null;stylus=false;guide={};predictedPts=[];hoverFrames=0;
       if(gesture)finishTool(true);else finishStroke();
       dot.classList.remove('visible');
     }
