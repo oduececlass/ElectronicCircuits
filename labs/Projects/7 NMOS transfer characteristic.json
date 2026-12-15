@@ -1,0 +1,303 @@
+{
+  "format": "circuit-studio",
+  "version": 1,
+  "name": "7 · NMOS transfer characteristic",
+  "settings": {
+    "wireJumps": true,
+    "resistorStyle": "ansi",
+    "textStyle": {
+      "labels": 75
+    },
+    "labels": {
+      "nodes": false
+    },
+    "dcLow": -15,
+    "dcHigh": 15
+  },
+  "components": [
+    {
+      "id": "c1",
+      "type": "voltage",
+      "x": 0,
+      "y": 160,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "VG",
+      "value": "0 V"
+    },
+    {
+      "id": "c2",
+      "type": "voltage",
+      "x": 460,
+      "y": 80,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "VDD",
+      "value": "15 V"
+    },
+    {
+      "id": "c3",
+      "type": "resistor",
+      "x": 260,
+      "y": -40,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "RD",
+      "value": "1 kΩ"
+    },
+    {
+      "id": "c4",
+      "type": "nmos",
+      "x": 240,
+      "y": 120,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "M1",
+      "value": "NMOS",
+      "libModel": {
+        "kind": "subckt",
+        "name": "ZVN3310F",
+        "type": "nmos",
+        "text": ".subckt ZVN3310F D G S\n* Diodes Inc. / Zetex ZVN3310F v1.1: gate resistance, gate capacitances, leakage and body diode around a level-1 core\nM1 D GI S S MZVN3310 W=100u L=100u\nRG G GI 356\nRL D S 1e8\nCGS GI S 21.5p\nCGD D GI 2.5p\nDBODY S D DZVN3310\n.model MZVN3310 NMOS(VTO=1.736 RS=2.147 RD=1.682 IS=1E-15 KP=0.157 CBD=25.5P PB=1)\n.model DZVN3310 D(IS=6.12E-13 RS=.629)\n.ends ZVN3310F",
+        "part": "ZVN3310F",
+        "source": "Diodes Incorporated / Zetex SPICE model v1.1 (https://www.diodes.com/spice/download/2032/ZVN3310F.spice.txt)",
+        "pins": [
+          "D",
+          "G",
+          "S"
+        ]
+      }
+    },
+    {
+      "id": "c8",
+      "type": "ground",
+      "x": 0,
+      "y": 240,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G1",
+      "value": ""
+    },
+    {
+      "id": "c10",
+      "type": "ground",
+      "x": 460,
+      "y": 160,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G2",
+      "value": ""
+    },
+    {
+      "id": "c12",
+      "type": "ground",
+      "x": 260,
+      "y": 200,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G3",
+      "value": ""
+    }
+  ],
+  "junctions": [],
+  "wires": [
+    {
+      "id": "w5",
+      "a": {
+        "c": "c1",
+        "p": 0
+      },
+      "b": {
+        "c": "c4",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w6",
+      "a": {
+        "c": "c3",
+        "p": 1
+      },
+      "b": {
+        "c": "c4",
+        "p": 1
+      },
+      "vias": []
+    },
+    {
+      "id": "w7",
+      "a": {
+        "c": "c2",
+        "p": 0
+      },
+      "b": {
+        "c": "c3",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 260,
+          "y": 40
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "a": {
+        "c": "c1",
+        "p": 1
+      },
+      "b": {
+        "c": "c8",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w11",
+      "a": {
+        "c": "c2",
+        "p": 1
+      },
+      "b": {
+        "c": "c10",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w13",
+      "a": {
+        "c": "c4",
+        "p": 2
+      },
+      "b": {
+        "c": "c12",
+        "p": 0
+      },
+      "vias": []
+    }
+  ],
+  "simulationProfiles": [
+    {
+      "version": 1,
+      "id": "rw-lab-27",
+      "name": "7 · NMOS transfer characteristic",
+      "mode": "sweep",
+      "method": "trap",
+      "reltol": 1e-06,
+      "stop": 0.005,
+      "step": 5e-06,
+      "fmin": 10,
+      "fmax": 100000,
+      "ppd": 40,
+      "start": 0,
+      "end": 4,
+      "points": 201,
+      "source": "c1",
+      "sources": {
+        "c1": {
+          "wave": "dc",
+          "dc": 0,
+          "amp": 1,
+          "freq": 1000,
+          "phase": 0,
+          "delay": 0,
+          "low": 0,
+          "high": 12,
+          "rise": 2e-08,
+          "fall": 2e-08,
+          "width": 2e-05,
+          "period": 5e-05,
+          "pwl": [
+            [
+              0,
+              0
+            ],
+            [
+              1e-06,
+              12
+            ]
+          ]
+        },
+        "c2": {
+          "wave": "dc",
+          "dc": 15,
+          "amp": 15,
+          "freq": 1000,
+          "phase": 0,
+          "delay": 0,
+          "low": 0,
+          "high": 12,
+          "rise": 2e-08,
+          "fall": 2e-08,
+          "width": 2e-05,
+          "period": 5e-05,
+          "pwl": [
+            [
+              0,
+              0
+            ],
+            [
+              1e-06,
+              12
+            ]
+          ]
+        }
+      },
+      "probes": [
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c1",
+            "p": 0
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        },
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c4",
+            "p": 1
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        }
+      ]
+    }
+  ],
+  "activeSimulationProfile": "rw-lab-27",
+  "experimentNotes": "15 V and 1 kΩ. Calculate ID = (15 − VD)/1000. Use 2–5 mA points for extraction; analyze up to 10 mA."
+}

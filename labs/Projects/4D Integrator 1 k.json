@@ -1,0 +1,308 @@
+{
+  "format": "circuit-studio",
+  "version": 1,
+  "name": "4D · Integrator 1 kΩ",
+  "settings": {
+    "wireJumps": true,
+    "resistorStyle": "ansi",
+    "textStyle": {
+      "labels": 75
+    },
+    "labels": {
+      "nodes": false
+    },
+    "dcLow": -15,
+    "dcHigh": 15
+  },
+  "components": [
+    {
+      "id": "c1",
+      "type": "voltage",
+      "x": 0,
+      "y": 80,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "V1",
+      "value": "0 V"
+    },
+    {
+      "id": "c2",
+      "type": "opamp",
+      "x": 440,
+      "y": 60,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0,
+        "hide": [
+          "value"
+        ]
+      },
+      "ref": "U1",
+      "value": "Ideal op amp"
+    },
+    {
+      "id": "c3",
+      "type": "resistor",
+      "x": 160,
+      "y": 20,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "R1",
+      "value": "1 kΩ"
+    },
+    {
+      "id": "c4",
+      "type": "resistor",
+      "x": 440,
+      "y": -100,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "Rf",
+      "value": "100 kΩ"
+    },
+    {
+      "id": "c5",
+      "type": "capacitor",
+      "x": 440,
+      "y": -210,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "C1",
+      "value": "0.1 µF"
+    },
+    {
+      "id": "c12",
+      "type": "ground",
+      "x": 0,
+      "y": 160,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G1",
+      "value": ""
+    },
+    {
+      "id": "c14",
+      "type": "ground",
+      "x": 360,
+      "y": 100,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G2",
+      "value": ""
+    }
+  ],
+  "junctions": [],
+  "wires": [
+    {
+      "id": "w6",
+      "a": {
+        "c": "c3",
+        "p": 1
+      },
+      "b": {
+        "c": "c2",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 380,
+          "y": 20
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "a": {
+        "c": "c2",
+        "p": 0
+      },
+      "b": {
+        "c": "c4",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 380,
+          "y": -100
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "a": {
+        "c": "c4",
+        "p": 1
+      },
+      "b": {
+        "c": "c2",
+        "p": 2
+      },
+      "vias": [
+        {
+          "x": 500,
+          "y": -100
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "a": {
+        "c": "c1",
+        "p": 0
+      },
+      "b": {
+        "c": "c3",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 120,
+          "y": 40
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "a": {
+        "c": "c5",
+        "p": 0
+      },
+      "b": {
+        "c": "c4",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w11",
+      "a": {
+        "c": "c5",
+        "p": 1
+      },
+      "b": {
+        "c": "c4",
+        "p": 1
+      },
+      "vias": []
+    },
+    {
+      "id": "w13",
+      "a": {
+        "c": "c1",
+        "p": 1
+      },
+      "b": {
+        "c": "c12",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w15",
+      "a": {
+        "c": "c2",
+        "p": 1
+      },
+      "b": {
+        "c": "c14",
+        "p": 0
+      },
+      "vias": []
+    }
+  ],
+  "simulationProfiles": [
+    {
+      "version": 1,
+      "id": "rw-lab-17",
+      "name": "4D · Integrator 1 kΩ",
+      "mode": "tran",
+      "method": "trap",
+      "reltol": 1e-06,
+      "stop": 0.105,
+      "step": 1e-05,
+      "fmin": 10,
+      "fmax": 100000,
+      "ppd": 40,
+      "start": 0,
+      "end": 5,
+      "points": 101,
+      "source": "c1",
+      "sources": {
+        "c1": {
+          "wave": "pulse",
+          "dc": -1,
+          "amp": 1,
+          "freq": 1000,
+          "phase": 0,
+          "delay": 0,
+          "low": -1,
+          "high": 1,
+          "rise": 1e-07,
+          "fall": 1e-07,
+          "width": 0.0005,
+          "period": 0.001,
+          "pwl": [
+            [
+              0,
+              0
+            ],
+            [
+              1e-06,
+              12
+            ]
+          ]
+        }
+      },
+      "probes": [
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c1",
+            "p": 0
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        },
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c2",
+            "p": 2
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        }
+      ]
+    }
+  ],
+  "activeSimulationProfile": "rw-lab-17",
+  "experimentNotes": "Practical integrator: ±1 V square, 1 kHz, 100 kΩ parallel feedback. Inspect after 0.1 s. Ideal op-amp approximation."
+}

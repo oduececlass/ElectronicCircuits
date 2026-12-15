@@ -1,0 +1,162 @@
+{
+  "format": "circuit-studio",
+  "version": 1,
+  "name": "2C · 1 mA diode operating point",
+  "settings": {
+    "wireJumps": true,
+    "resistorStyle": "ansi",
+    "textStyle": {
+      "labels": 75
+    },
+    "labels": {
+      "nodes": false
+    },
+    "dcLow": -15,
+    "dcHigh": 15
+  },
+  "components": [
+    {
+      "id": "c1",
+      "type": "current",
+      "x": 0,
+      "y": 80,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "I1",
+      "value": "1 mA"
+    },
+    {
+      "id": "c2",
+      "type": "diode",
+      "x": 220,
+      "y": 80,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "D1",
+      "value": "Diode",
+      "libModel": {
+        "kind": "model",
+        "name": "D1N4148",
+        "type": "diode",
+        "text": ".model D1N4148 D(IS=2.52n RS=0.568 N=1.752 BV=100 IBV=100u CJO=4p M=0.333 VJ=0.5 TT=11.5n)",
+        "part": "1N4148",
+        "source": "Typical-value SPICE model; verify against the manufacturer’s model for design sign-off"
+      }
+    },
+    {
+      "id": "c4",
+      "type": "ground",
+      "x": 0,
+      "y": 160,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G1",
+      "value": ""
+    },
+    {
+      "id": "c6",
+      "type": "ground",
+      "x": 220,
+      "y": 160,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G2",
+      "value": ""
+    }
+  ],
+  "junctions": [],
+  "wires": [
+    {
+      "id": "w3",
+      "a": {
+        "c": "c1",
+        "p": 0
+      },
+      "b": {
+        "c": "c2",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w5",
+      "a": {
+        "c": "c1",
+        "p": 1
+      },
+      "b": {
+        "c": "c4",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w7",
+      "a": {
+        "c": "c2",
+        "p": 1
+      },
+      "b": {
+        "c": "c6",
+        "p": 0
+      },
+      "vias": []
+    }
+  ],
+  "simulationProfiles": [
+    {
+      "version": 1,
+      "id": "rw-lab-9",
+      "name": "2C · 1 mA diode operating point",
+      "mode": "op",
+      "method": "trap",
+      "reltol": 1e-06,
+      "stop": 0.005,
+      "step": 5e-06,
+      "fmin": 10,
+      "fmax": 100000,
+      "ppd": 40,
+      "start": 0,
+      "end": 0.01,
+      "points": 1001,
+      "source": "",
+      "sources": {},
+      "probes": [
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c2",
+            "p": 0
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        },
+        {
+          "kind": "i",
+          "component": "c1",
+          "coupling": "dc",
+          "scale": "auto"
+        }
+      ]
+    }
+  ],
+  "activeSimulationProfile": "rw-lab-9",
+  "experimentNotes": "Current-driven device. Silicon uses kit 1N4148; LED uses a blue/white teaching model; Zener uses nominal 3.3 V."
+}

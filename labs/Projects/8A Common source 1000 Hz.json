@@ -1,0 +1,436 @@
+{
+  "format": "circuit-studio",
+  "version": 1,
+  "name": "8A · Common source · 1000 Hz",
+  "settings": {
+    "wireJumps": true,
+    "resistorStyle": "ansi",
+    "textStyle": {
+      "labels": 75
+    },
+    "labels": {
+      "nodes": false
+    },
+    "dcLow": -15,
+    "dcHigh": 15
+  },
+  "components": [
+    {
+      "id": "c1",
+      "type": "voltage",
+      "x": 0,
+      "y": 160,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "VIN",
+      "value": "0 V"
+    },
+    {
+      "id": "c2",
+      "type": "voltage",
+      "x": 540,
+      "y": 0,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "VDD",
+      "value": "15 V"
+    },
+    {
+      "id": "c3",
+      "type": "voltage",
+      "x": 540,
+      "y": 400,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "VSS",
+      "value": "-15 V"
+    },
+    {
+      "id": "c4",
+      "type": "resistor",
+      "x": 260,
+      "y": -40,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "RD",
+      "value": "10 kΩ"
+    },
+    {
+      "id": "c5",
+      "type": "nmos",
+      "x": 240,
+      "y": 120,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "M1",
+      "value": "NMOS",
+      "libModel": {
+        "kind": "subckt",
+        "name": "ZVN3310F",
+        "type": "nmos",
+        "text": ".subckt ZVN3310F D G S\n* Diodes Inc. / Zetex ZVN3310F v1.1: gate resistance, gate capacitances, leakage and body diode around a level-1 core\nM1 D GI S S MZVN3310 W=100u L=100u\nRG G GI 356\nRL D S 1e8\nCGS GI S 21.5p\nCGD D GI 2.5p\nDBODY S D DZVN3310\n.model MZVN3310 NMOS(VTO=1.736 RS=2.147 RD=1.682 IS=1E-15 KP=0.157 CBD=25.5P PB=1)\n.model DZVN3310 D(IS=6.12E-13 RS=.629)\n.ends ZVN3310F",
+        "part": "ZVN3310F",
+        "source": "Diodes Incorporated / Zetex SPICE model v1.1 (https://www.diodes.com/spice/download/2032/ZVN3310F.spice.txt)",
+        "pins": [
+          "D",
+          "G",
+          "S"
+        ]
+      }
+    },
+    {
+      "id": "c6",
+      "type": "resistor",
+      "x": 260,
+      "y": 280,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "RS",
+      "value": "13.15 kΩ"
+    },
+    {
+      "id": "c7",
+      "type": "capacitor",
+      "x": 400,
+      "y": 280,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "CS",
+      "value": "1 µF"
+    },
+    {
+      "id": "c15",
+      "type": "ground",
+      "x": 0,
+      "y": 240,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G1",
+      "value": ""
+    },
+    {
+      "id": "c17",
+      "type": "ground",
+      "x": 540,
+      "y": 80,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G2",
+      "value": ""
+    },
+    {
+      "id": "c19",
+      "type": "ground",
+      "x": 540,
+      "y": 480,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G3",
+      "value": ""
+    },
+    {
+      "id": "gBypass",
+      "type": "ground",
+      "x": 400,
+      "y": 380,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G4",
+      "value": ""
+    }
+  ],
+  "junctions": [],
+  "wires": [
+    {
+      "id": "w8",
+      "a": {
+        "c": "c1",
+        "p": 0
+      },
+      "b": {
+        "c": "c5",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w9",
+      "a": {
+        "c": "c4",
+        "p": 1
+      },
+      "b": {
+        "c": "c5",
+        "p": 1
+      },
+      "vias": []
+    },
+    {
+      "id": "w10",
+      "a": {
+        "c": "c2",
+        "p": 0
+      },
+      "b": {
+        "c": "c4",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 260,
+          "y": -40
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "a": {
+        "c": "c5",
+        "p": 2
+      },
+      "b": {
+        "c": "c6",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w12",
+      "a": {
+        "c": "c6",
+        "p": 0
+      },
+      "b": {
+        "c": "c7",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w13",
+      "a": {
+        "c": "c7",
+        "p": 1
+      },
+      "b": {
+        "c": "gBypass",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w14",
+      "a": {
+        "c": "c6",
+        "p": 1
+      },
+      "b": {
+        "c": "c3",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 540,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "w16",
+      "a": {
+        "c": "c1",
+        "p": 1
+      },
+      "b": {
+        "c": "c15",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w18",
+      "a": {
+        "c": "c2",
+        "p": 1
+      },
+      "b": {
+        "c": "c17",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w20",
+      "a": {
+        "c": "c3",
+        "p": 1
+      },
+      "b": {
+        "c": "c19",
+        "p": 0
+      },
+      "vias": []
+    }
+  ],
+  "simulationProfiles": [
+    {
+      "version": 1,
+      "id": "rw-lab-28",
+      "name": "8A · Common source · 1000 Hz",
+      "mode": "tran",
+      "method": "trap",
+      "reltol": 1e-06,
+      "stop": 0.008,
+      "step": 5e-06,
+      "fmin": 10,
+      "fmax": 100000,
+      "ppd": 40,
+      "start": 0,
+      "end": 5,
+      "points": 101,
+      "source": "c1",
+      "sources": {
+        "c1": {
+          "wave": "sine",
+          "dc": 0,
+          "amp": 0.0341,
+          "freq": 1000,
+          "phase": 0,
+          "delay": 0,
+          "low": 0,
+          "high": 12,
+          "rise": 2e-08,
+          "fall": 2e-08,
+          "width": 2e-05,
+          "period": 5e-05,
+          "pwl": [
+            [
+              0,
+              0
+            ],
+            [
+              1e-06,
+              12
+            ]
+          ]
+        },
+        "c2": {
+          "wave": "dc",
+          "dc": 15,
+          "amp": 15,
+          "freq": 1000,
+          "phase": 0,
+          "delay": 0,
+          "low": 0,
+          "high": 12,
+          "rise": 2e-08,
+          "fall": 2e-08,
+          "width": 2e-05,
+          "period": 5e-05,
+          "pwl": [
+            [
+              0,
+              0
+            ],
+            [
+              1e-06,
+              12
+            ]
+          ]
+        },
+        "c3": {
+          "wave": "dc",
+          "dc": -15,
+          "amp": 15,
+          "freq": 1000,
+          "phase": 0,
+          "delay": 0,
+          "low": 0,
+          "high": 12,
+          "rise": 2e-08,
+          "fall": 2e-08,
+          "width": 2e-05,
+          "period": 5e-05,
+          "pwl": [
+            [
+              0,
+              0
+            ],
+            [
+              1e-06,
+              12
+            ]
+          ]
+        }
+      },
+      "probes": [
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c1",
+            "p": 0
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        },
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c5",
+            "p": 1
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        }
+      ]
+    }
+  ],
+  "activeSimulationProfile": "rw-lab-28",
+  "experimentNotes": "±15 V; designed for ID ≈ 1 mA and VD ≈ 5 V. ZVN3310F model, 1 µF source bypass. Source amplitude calibrated by simulation."
+}

@@ -1,0 +1,219 @@
+{
+  "format": "circuit-studio",
+  "version": 1,
+  "name": "1C · Voltage divider · 0–5 V pulse, 100 µs high, 1 kHz",
+  "settings": {
+    "wireJumps": true,
+    "resistorStyle": "ansi",
+    "textStyle": {
+      "labels": 75
+    },
+    "labels": {
+      "nodes": false
+    },
+    "dcLow": -15,
+    "dcHigh": 15
+  },
+  "components": [
+    {
+      "id": "c1",
+      "type": "voltage",
+      "x": 0,
+      "y": 100,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "V1",
+      "value": "5 V"
+    },
+    {
+      "id": "c2",
+      "type": "resistor",
+      "x": 140,
+      "y": 40,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "R1",
+      "value": "4.7 kΩ"
+    },
+    {
+      "id": "c3",
+      "type": "resistor",
+      "x": 280,
+      "y": 110,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "R2",
+      "value": "10 kΩ"
+    },
+    {
+      "id": "c6",
+      "type": "ground",
+      "x": 0,
+      "y": 180,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G1",
+      "value": ""
+    },
+    {
+      "id": "c8",
+      "type": "ground",
+      "x": 280,
+      "y": 190,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G2",
+      "value": ""
+    }
+  ],
+  "junctions": [],
+  "wires": [
+    {
+      "id": "w4",
+      "a": {
+        "c": "c1",
+        "p": 0
+      },
+      "b": {
+        "c": "c2",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 0,
+          "y": 40
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "a": {
+        "c": "c2",
+        "p": 1
+      },
+      "b": {
+        "c": "c3",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 280,
+          "y": 40
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "a": {
+        "c": "c1",
+        "p": 1
+      },
+      "b": {
+        "c": "c6",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w9",
+      "a": {
+        "c": "c3",
+        "p": 1
+      },
+      "b": {
+        "c": "c8",
+        "p": 0
+      },
+      "vias": []
+    }
+  ],
+  "simulationProfiles": [
+    {
+      "version": 1,
+      "id": "rw-lab-3",
+      "name": "1C · Voltage divider · 0–5 V pulse, 100 µs high, 1 kHz",
+      "mode": "tran",
+      "method": "trap",
+      "reltol": 1e-06,
+      "stop": 0.005,
+      "step": 5e-06,
+      "fmin": 10,
+      "fmax": 100000,
+      "ppd": 40,
+      "start": 0,
+      "end": 5,
+      "points": 101,
+      "source": "c1",
+      "sources": {
+        "c1": {
+          "wave": "pulse",
+          "dc": 0,
+          "amp": 5,
+          "freq": 1000,
+          "phase": 0,
+          "delay": 0,
+          "low": 0,
+          "high": 5,
+          "rise": 1e-07,
+          "fall": 1e-07,
+          "width": 0.0001,
+          "period": 0.001,
+          "pwl": [
+            [
+              0,
+              0
+            ],
+            [
+              1e-06,
+              12
+            ]
+          ]
+        }
+      },
+      "probes": [
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c1",
+            "p": 0
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        },
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c3",
+            "p": 0
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        }
+      ]
+    }
+  ],
+  "activeSimulationProfile": "rw-lab-3",
+  "experimentNotes": "4.7 kΩ series and 10 kΩ shunt. Probe input and output."
+}

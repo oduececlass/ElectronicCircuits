@@ -1,0 +1,272 @@
+{
+  "format": "circuit-studio",
+  "version": 1,
+  "name": "2D · Small-signal diode current sweep",
+  "settings": {
+    "wireJumps": true,
+    "resistorStyle": "ansi",
+    "textStyle": {
+      "labels": 75
+    },
+    "labels": {
+      "nodes": false
+    },
+    "dcLow": -15,
+    "dcHigh": 15
+  },
+  "components": [
+    {
+      "id": "c1",
+      "type": "voltage",
+      "x": 0,
+      "y": 100,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "VSET",
+      "value": "0 V"
+    },
+    {
+      "id": "c2",
+      "type": "resistor",
+      "x": 150,
+      "y": 40,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "Rs",
+      "value": "1 kΩ"
+    },
+    {
+      "id": "c3",
+      "type": "opamp",
+      "x": 420,
+      "y": 60,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0,
+        "hide": [
+          "value"
+        ]
+      },
+      "ref": "U1",
+      "value": "Ideal op amp"
+    },
+    {
+      "id": "c4",
+      "type": "diode",
+      "x": 420,
+      "y": -100,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "D1",
+      "value": "Diode",
+      "libModel": {
+        "kind": "model",
+        "name": "D1N4148",
+        "type": "diode",
+        "text": ".model D1N4148 D(IS=2.52n RS=0.568 N=1.752 BV=100 IBV=100u CJO=4p M=0.333 VJ=0.5 TT=11.5n)",
+        "part": "1N4148",
+        "source": "Typical-value SPICE model; verify against the manufacturer’s model for design sign-off"
+      }
+    },
+    {
+      "id": "c9",
+      "type": "ground",
+      "x": 0,
+      "y": 180,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G1",
+      "value": ""
+    },
+    {
+      "id": "c11",
+      "type": "ground",
+      "x": 340,
+      "y": 100,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G2",
+      "value": ""
+    }
+  ],
+  "junctions": [],
+  "wires": [
+    {
+      "id": "w5",
+      "a": {
+        "c": "c1",
+        "p": 0
+      },
+      "b": {
+        "c": "c2",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 110,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "a": {
+        "c": "c2",
+        "p": 1
+      },
+      "b": {
+        "c": "c3",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w7",
+      "a": {
+        "c": "c3",
+        "p": 0
+      },
+      "b": {
+        "c": "c4",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 360,
+          "y": -100
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "a": {
+        "c": "c4",
+        "p": 1
+      },
+      "b": {
+        "c": "c3",
+        "p": 2
+      },
+      "vias": [
+        {
+          "x": 480,
+          "y": -100
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "a": {
+        "c": "c1",
+        "p": 1
+      },
+      "b": {
+        "c": "c9",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w12",
+      "a": {
+        "c": "c3",
+        "p": 1
+      },
+      "b": {
+        "c": "c11",
+        "p": 0
+      },
+      "vias": []
+    }
+  ],
+  "simulationProfiles": [
+    {
+      "version": 1,
+      "id": "rw-lab-10",
+      "name": "2D · Small-signal diode current sweep",
+      "mode": "sweep",
+      "method": "trap",
+      "reltol": 1e-06,
+      "stop": 0.005,
+      "step": 5e-06,
+      "fmin": 10,
+      "fmax": 100000,
+      "ppd": 40,
+      "start": 0,
+      "end": 10,
+      "points": 1001,
+      "source": "c1",
+      "sources": {
+        "c1": {
+          "wave": "dc",
+          "dc": 0,
+          "amp": 1,
+          "freq": 1000,
+          "phase": 0,
+          "delay": 0,
+          "low": 0,
+          "high": 12,
+          "rise": 2e-08,
+          "fall": 2e-08,
+          "width": 2e-05,
+          "period": 5e-05,
+          "pwl": [
+            [
+              0,
+              0
+            ],
+            [
+              1e-06,
+              12
+            ]
+          ]
+        }
+      },
+      "probes": [
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c4",
+            "p": 0
+          },
+          "minus": {
+            "c": "c4",
+            "p": 1
+          },
+          "coupling": "dc",
+          "scale": "auto"
+        },
+        {
+          "kind": "i",
+          "component": "c4",
+          "coupling": "dc",
+          "scale": "auto"
+        }
+      ]
+    }
+  ],
+  "activeSimulationProfile": "rw-lab-10",
+  "experimentNotes": "Current-programmed sweep implemented with an op amp: I_D = VSET / 1 kΩ. CH1 measures anode minus cathode. Sweep VSET in volts to read current in mA."
+}

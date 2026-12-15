@@ -1,0 +1,279 @@
+{
+  "format": "circuit-studio",
+  "version": 1,
+  "name": "6 · Half-wave rectifier · 1000 Hz · 4.7 µF",
+  "settings": {
+    "wireJumps": true,
+    "resistorStyle": "ansi",
+    "textStyle": {
+      "labels": 75
+    },
+    "labels": {
+      "nodes": false
+    },
+    "dcLow": -15,
+    "dcHigh": 15
+  },
+  "components": [
+    {
+      "id": "c1",
+      "type": "voltage",
+      "x": 0,
+      "y": 100,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "V1",
+      "value": "0 V"
+    },
+    {
+      "id": "c2",
+      "type": "diode",
+      "x": 160,
+      "y": 40,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "D1",
+      "value": "Diode",
+      "libModel": {
+        "kind": "model",
+        "name": "D1N4148",
+        "type": "diode",
+        "text": ".model D1N4148 D(IS=2.52n RS=0.568 N=1.752 BV=100 IBV=100u CJO=4p M=0.333 VJ=0.5 TT=11.5n)",
+        "part": "1N4148",
+        "source": "Typical-value SPICE model; verify against the manufacturer’s model for design sign-off"
+      }
+    },
+    {
+      "id": "c3",
+      "type": "resistor",
+      "x": 300,
+      "y": 120,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "RL",
+      "value": "10 kΩ"
+    },
+    {
+      "id": "c4",
+      "type": "capacitor",
+      "x": 440,
+      "y": 120,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "C1",
+      "value": "4.7 µF"
+    },
+    {
+      "id": "c8",
+      "type": "ground",
+      "x": 0,
+      "y": 180,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G1",
+      "value": ""
+    },
+    {
+      "id": "c10",
+      "type": "ground",
+      "x": 300,
+      "y": 200,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G2",
+      "value": ""
+    },
+    {
+      "id": "c12",
+      "type": "ground",
+      "x": 440,
+      "y": 200,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G3",
+      "value": ""
+    }
+  ],
+  "junctions": [],
+  "wires": [
+    {
+      "id": "w5",
+      "a": {
+        "c": "c1",
+        "p": 0
+      },
+      "b": {
+        "c": "c2",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 120,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "a": {
+        "c": "c2",
+        "p": 1
+      },
+      "b": {
+        "c": "c3",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 300,
+          "y": 40
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "a": {
+        "c": "c3",
+        "p": 0
+      },
+      "b": {
+        "c": "c4",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w9",
+      "a": {
+        "c": "c1",
+        "p": 1
+      },
+      "b": {
+        "c": "c8",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w11",
+      "a": {
+        "c": "c3",
+        "p": 1
+      },
+      "b": {
+        "c": "c10",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w13",
+      "a": {
+        "c": "c4",
+        "p": 1
+      },
+      "b": {
+        "c": "c12",
+        "p": 0
+      },
+      "vias": []
+    }
+  ],
+  "simulationProfiles": [
+    {
+      "version": 1,
+      "id": "rw-lab-26",
+      "name": "6 · Half-wave rectifier · 1000 Hz · 4.7 µF",
+      "mode": "tran",
+      "method": "trap",
+      "reltol": 1e-06,
+      "stop": 0.012,
+      "step": 5e-06,
+      "fmin": 10,
+      "fmax": 100000,
+      "ppd": 40,
+      "start": 0,
+      "end": 5,
+      "points": 101,
+      "source": "c1",
+      "sources": {
+        "c1": {
+          "wave": "sine",
+          "dc": 0,
+          "amp": 5,
+          "freq": 1000,
+          "phase": 0,
+          "delay": 0,
+          "low": 0,
+          "high": 12,
+          "rise": 2e-08,
+          "fall": 2e-08,
+          "width": 2e-05,
+          "period": 5e-05,
+          "pwl": [
+            [
+              0,
+              0
+            ],
+            [
+              1e-06,
+              12
+            ]
+          ]
+        }
+      },
+      "probes": [
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c1",
+            "p": 0
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        },
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c3",
+            "p": 0
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        }
+      ]
+    }
+  ],
+  "activeSimulationProfile": "rw-lab-26",
+  "experimentNotes": "5 V peak into 10 kΩ. Compare steady-state ripple and mean. 4.7 µF is the design example for ripple under 0.5 V."
+}

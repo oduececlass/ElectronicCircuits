@@ -1,0 +1,625 @@
+{
+  "format": "circuit-studio",
+  "version": 1,
+  "name": "8B · Common emitter · 1000 Hz",
+  "settings": {
+    "wireJumps": true,
+    "resistorStyle": "ansi",
+    "textStyle": {
+      "labels": 75
+    },
+    "labels": {
+      "nodes": false
+    },
+    "dcLow": -15,
+    "dcHigh": 15
+  },
+  "components": [
+    {
+      "id": "c1",
+      "type": "voltage",
+      "x": 0,
+      "y": 200,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "VS",
+      "value": "0 V"
+    },
+    {
+      "id": "c2",
+      "type": "capacitor",
+      "x": 100,
+      "y": 120,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "C1",
+      "value": "1 µF"
+    },
+    {
+      "id": "c3",
+      "type": "npn",
+      "x": 280,
+      "y": 120,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "Q1",
+      "value": "NPN",
+      "libModel": {
+        "kind": "model",
+        "name": "Q2N3904",
+        "type": "npn",
+        "text": ".model Q2N3904 NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=416.4 NE=1.259 ISE=6.734f IKF=66.78m XTB=1.5 BR=0.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p MJC=0.3085 VJC=0.75 FC=0.5 CJE=4.493p MJE=0.2593 VJE=0.75 TR=239.5n TF=301.2p ITF=0.4 VTF=4 XTF=2 RB=10)",
+        "part": "2N3904",
+        "source": "Typical-value SPICE model; verify against the manufacturer’s model for design sign-off"
+      }
+    },
+    {
+      "id": "c4",
+      "type": "resistor",
+      "x": 200,
+      "y": 40,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "R1",
+      "value": "20 kΩ"
+    },
+    {
+      "id": "c5",
+      "type": "resistor",
+      "x": 200,
+      "y": 200,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "R2",
+      "value": "10 kΩ"
+    },
+    {
+      "id": "c6",
+      "type": "resistor",
+      "x": 300,
+      "y": 0,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "RC",
+      "value": "8 kΩ"
+    },
+    {
+      "id": "c7",
+      "type": "resistor",
+      "x": 300,
+      "y": 220,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "RE1",
+      "value": "800 Ω"
+    },
+    {
+      "id": "c8",
+      "type": "resistor",
+      "x": 300,
+      "y": 360,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "RE2",
+      "value": "3.4 kΩ"
+    },
+    {
+      "id": "c9",
+      "type": "polarized",
+      "x": 400,
+      "y": 360,
+      "rotation": 90,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "CE",
+      "value": "100 µF"
+    },
+    {
+      "id": "c10",
+      "type": "battery",
+      "x": 480,
+      "y": 0,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "VCC",
+      "value": "15 V"
+    },
+    {
+      "id": "c31",
+      "type": "netlabel",
+      "x": 360,
+      "y": 60,
+      "rotation": 180,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 56
+      },
+      "ref": "",
+      "value": "OUT"
+    },
+    {
+      "id": "c33",
+      "type": "ground",
+      "x": 0,
+      "y": 280,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G1",
+      "value": ""
+    },
+    {
+      "id": "c35",
+      "type": "ground",
+      "x": 200,
+      "y": 280,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G2",
+      "value": ""
+    },
+    {
+      "id": "c37",
+      "type": "ground",
+      "x": 300,
+      "y": 440,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G3",
+      "value": ""
+    },
+    {
+      "id": "c39",
+      "type": "ground",
+      "x": 400,
+      "y": 440,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G4",
+      "value": ""
+    },
+    {
+      "id": "c41",
+      "type": "ground",
+      "x": 480,
+      "y": 80,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G5",
+      "value": ""
+    }
+  ],
+  "junctions": [
+    {
+      "id": "j11",
+      "x": 200,
+      "y": 120
+    },
+    {
+      "id": "j12",
+      "x": 300,
+      "y": 60
+    },
+    {
+      "id": "j13",
+      "x": 300,
+      "y": 280
+    },
+    {
+      "id": "j14",
+      "x": 200,
+      "y": -80
+    },
+    {
+      "id": "j15",
+      "x": 300,
+      "y": -80
+    }
+  ],
+  "wires": [
+    {
+      "id": "w16",
+      "a": {
+        "c": "c1",
+        "p": 0
+      },
+      "b": {
+        "c": "c2",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 0,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "w17",
+      "a": {
+        "c": "c2",
+        "p": 1
+      },
+      "b": {
+        "j": "j11"
+      },
+      "vias": []
+    },
+    {
+      "id": "w18",
+      "a": {
+        "j": "j11"
+      },
+      "b": {
+        "c": "c3",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w19",
+      "a": {
+        "c": "c4",
+        "p": 1
+      },
+      "b": {
+        "j": "j11"
+      },
+      "vias": []
+    },
+    {
+      "id": "w20",
+      "a": {
+        "j": "j11"
+      },
+      "b": {
+        "c": "c5",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w21",
+      "a": {
+        "c": "c4",
+        "p": 0
+      },
+      "b": {
+        "j": "j14"
+      },
+      "vias": []
+    },
+    {
+      "id": "w22",
+      "a": {
+        "j": "j14"
+      },
+      "b": {
+        "j": "j15"
+      },
+      "vias": []
+    },
+    {
+      "id": "w23",
+      "a": {
+        "c": "c6",
+        "p": 0
+      },
+      "b": {
+        "j": "j15"
+      },
+      "vias": []
+    },
+    {
+      "id": "w24",
+      "a": {
+        "c": "c10",
+        "p": 0
+      },
+      "b": {
+        "j": "j15"
+      },
+      "vias": [
+        {
+          "x": 480,
+          "y": -80
+        }
+      ]
+    },
+    {
+      "id": "w25",
+      "a": {
+        "c": "c6",
+        "p": 1
+      },
+      "b": {
+        "j": "j12"
+      },
+      "vias": []
+    },
+    {
+      "id": "w26",
+      "a": {
+        "j": "j12"
+      },
+      "b": {
+        "c": "c3",
+        "p": 1
+      },
+      "vias": []
+    },
+    {
+      "id": "w27",
+      "a": {
+        "c": "c3",
+        "p": 2
+      },
+      "b": {
+        "c": "c7",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w28",
+      "a": {
+        "c": "c7",
+        "p": 1
+      },
+      "b": {
+        "j": "j13"
+      },
+      "vias": []
+    },
+    {
+      "id": "w29",
+      "a": {
+        "j": "j13"
+      },
+      "b": {
+        "c": "c8",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w30",
+      "a": {
+        "j": "j13"
+      },
+      "b": {
+        "c": "c9",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 400,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "w32",
+      "a": {
+        "j": "j12"
+      },
+      "b": {
+        "c": "c31",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w34",
+      "a": {
+        "c": "c1",
+        "p": 1
+      },
+      "b": {
+        "c": "c33",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w36",
+      "a": {
+        "c": "c5",
+        "p": 1
+      },
+      "b": {
+        "c": "c35",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w38",
+      "a": {
+        "c": "c8",
+        "p": 1
+      },
+      "b": {
+        "c": "c37",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w40",
+      "a": {
+        "c": "c9",
+        "p": 1
+      },
+      "b": {
+        "c": "c39",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w42",
+      "a": {
+        "c": "c10",
+        "p": 1
+      },
+      "b": {
+        "c": "c41",
+        "p": 0
+      },
+      "vias": []
+    }
+  ],
+  "simulationProfiles": [
+    {
+      "version": 1,
+      "id": "rw-lab-29",
+      "name": "8B · Common emitter · 1000 Hz",
+      "mode": "tran",
+      "method": "trap",
+      "reltol": 1e-06,
+      "stop": 0.008,
+      "step": 5e-06,
+      "fmin": 10,
+      "fmax": 100000,
+      "ppd": 40,
+      "start": 0,
+      "end": 5,
+      "points": 101,
+      "source": "c1",
+      "sources": {
+        "c1": {
+          "wave": "sine",
+          "dc": 0,
+          "amp": 0.209,
+          "freq": 1000,
+          "phase": 0,
+          "delay": 0,
+          "low": 0,
+          "high": 12,
+          "rise": 2e-08,
+          "fall": 2e-08,
+          "width": 2e-05,
+          "period": 5e-05,
+          "pwl": [
+            [
+              0,
+              0
+            ],
+            [
+              1e-06,
+              12
+            ]
+          ]
+        },
+        "c10": {
+          "wave": "dc",
+          "dc": 15,
+          "amp": 15,
+          "freq": 1000,
+          "phase": 0,
+          "delay": 0,
+          "low": 0,
+          "high": 12,
+          "rise": 2e-08,
+          "fall": 2e-08,
+          "width": 2e-05,
+          "period": 5e-05,
+          "pwl": [
+            [
+              0,
+              0
+            ],
+            [
+              1e-06,
+              12
+            ]
+          ]
+        }
+      },
+      "probes": [
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c1",
+            "p": 0
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        },
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c3",
+            "p": 1
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        }
+      ]
+    }
+  ],
+  "activeSimulationProfile": "rw-lab-29",
+  "experimentNotes": "15 V split-emitter design. Target 1 mA, VC ≈ 7 V, gain ≈ −10 and 4 Vpp output."
+}

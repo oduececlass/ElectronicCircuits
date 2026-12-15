@@ -1,0 +1,382 @@
+{
+  "format": "circuit-studio",
+  "version": 1,
+  "name": "4C · Weighted summer",
+  "settings": {
+    "wireJumps": true,
+    "resistorStyle": "ansi",
+    "textStyle": {
+      "labels": 75
+    },
+    "labels": {
+      "nodes": false
+    },
+    "dcLow": -15,
+    "dcHigh": 15
+  },
+  "components": [
+    {
+      "id": "c1",
+      "type": "voltage",
+      "x": 0,
+      "y": 80,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "V1",
+      "value": "0 V"
+    },
+    {
+      "id": "c2",
+      "type": "opamp",
+      "x": 440,
+      "y": 60,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0,
+        "hide": [
+          "value"
+        ]
+      },
+      "ref": "U1",
+      "value": "Ideal op amp"
+    },
+    {
+      "id": "c3",
+      "type": "resistor",
+      "x": 160,
+      "y": 20,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "R1",
+      "value": "20 kΩ"
+    },
+    {
+      "id": "c4",
+      "type": "resistor",
+      "x": 440,
+      "y": -100,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "Rf",
+      "value": "20 kΩ"
+    },
+    {
+      "id": "c5",
+      "type": "voltage",
+      "x": 0,
+      "y": 280,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "V2",
+      "value": "-1 V"
+    },
+    {
+      "id": "c6",
+      "type": "resistor",
+      "x": 160,
+      "y": 220,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "R2",
+      "value": "10 kΩ"
+    },
+    {
+      "id": "c13",
+      "type": "ground",
+      "x": 0,
+      "y": 160,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G1",
+      "value": ""
+    },
+    {
+      "id": "c15",
+      "type": "ground",
+      "x": 360,
+      "y": 100,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G2",
+      "value": ""
+    },
+    {
+      "id": "c17",
+      "type": "ground",
+      "x": 0,
+      "y": 360,
+      "rotation": 0,
+      "mirror": false,
+      "label": {
+        "dx": 0,
+        "dy": 0
+      },
+      "ref": "G3",
+      "value": ""
+    }
+  ],
+  "junctions": [],
+  "wires": [
+    {
+      "id": "w7",
+      "a": {
+        "c": "c3",
+        "p": 1
+      },
+      "b": {
+        "c": "c2",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 380,
+          "y": 20
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "a": {
+        "c": "c2",
+        "p": 0
+      },
+      "b": {
+        "c": "c4",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 380,
+          "y": -100
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "a": {
+        "c": "c4",
+        "p": 1
+      },
+      "b": {
+        "c": "c2",
+        "p": 2
+      },
+      "vias": [
+        {
+          "x": 500,
+          "y": -100
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "a": {
+        "c": "c1",
+        "p": 0
+      },
+      "b": {
+        "c": "c3",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 120,
+          "y": 40
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "a": {
+        "c": "c5",
+        "p": 0
+      },
+      "b": {
+        "c": "c6",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 120,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "w12",
+      "a": {
+        "c": "c6",
+        "p": 1
+      },
+      "b": {
+        "c": "c2",
+        "p": 0
+      },
+      "vias": [
+        {
+          "x": 380,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "w14",
+      "a": {
+        "c": "c1",
+        "p": 1
+      },
+      "b": {
+        "c": "c13",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w16",
+      "a": {
+        "c": "c2",
+        "p": 1
+      },
+      "b": {
+        "c": "c15",
+        "p": 0
+      },
+      "vias": []
+    },
+    {
+      "id": "w18",
+      "a": {
+        "c": "c5",
+        "p": 1
+      },
+      "b": {
+        "c": "c17",
+        "p": 0
+      },
+      "vias": []
+    }
+  ],
+  "simulationProfiles": [
+    {
+      "version": 1,
+      "id": "rw-lab-16",
+      "name": "4C · Weighted summer",
+      "mode": "tran",
+      "method": "trap",
+      "reltol": 1e-06,
+      "stop": 0.005,
+      "step": 5e-06,
+      "fmin": 10,
+      "fmax": 100000,
+      "ppd": 40,
+      "start": 0,
+      "end": 5,
+      "points": 101,
+      "source": "c1",
+      "sources": {
+        "c1": {
+          "wave": "sine",
+          "dc": 0,
+          "amp": 2,
+          "freq": 1000,
+          "phase": 0,
+          "delay": 0,
+          "low": 0,
+          "high": 12,
+          "rise": 2e-08,
+          "fall": 2e-08,
+          "width": 2e-05,
+          "period": 5e-05,
+          "pwl": [
+            [
+              0,
+              0
+            ],
+            [
+              1e-06,
+              12
+            ]
+          ]
+        },
+        "c5": {
+          "wave": "dc",
+          "dc": -1,
+          "amp": 1,
+          "freq": 1000,
+          "phase": 0,
+          "delay": 0,
+          "low": 0,
+          "high": 12,
+          "rise": 2e-08,
+          "fall": 2e-08,
+          "width": 2e-05,
+          "period": 5e-05,
+          "pwl": [
+            [
+              0,
+              0
+            ],
+            [
+              1e-06,
+              12
+            ]
+          ]
+        }
+      },
+      "probes": [
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c1",
+            "p": 0
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        },
+        {
+          "kind": "v",
+          "plus": {
+            "c": "c2",
+            "p": 2
+          },
+          "minus": "0",
+          "coupling": "dc",
+          "scale": "auto"
+        }
+      ]
+    }
+  ],
+  "activeSimulationProfile": "rw-lab-16",
+  "experimentNotes": "Ideal op-amp approximation; 1 kHz. Compare CH1 with CH2 at the output."
+}
