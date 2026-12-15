@@ -30,6 +30,40 @@
 #labs article.lab:hover{transform:none}
 #interactive-labs{margin-top:52px}
 @media(max-width:600px){.hero-stats{display:grid;grid-template-columns:1fr 1fr}#labs .lab-resources{display:grid}#labs .lab-preview svg{max-height:95px}}
+
+#tutorials{padding-top:42px}
+.tutorial-intro,.practice-link p{color:var(--sub);margin-top:6px}
+.series-title{font-size:19px;margin-top:20px}
+.series-title+.tutorial-list{margin-top:8px}
+.practice-link{display:flex;align-items:center;gap:18px 32px;justify-content:space-between;flex-wrap:wrap;margin-top:22px;padding:22px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--radius)}
+.practice-link>div{flex:1 1 450px}
+.practice-link h3{margin-top:7px;font-size:22px;line-height:1.25}
+.practice-link p{max-width:72ch;font-size:15px}
+.tutorial-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:22px 0 0;padding:0}
+.tutorial-list a{display:flex;height:100%;align-items:center;gap:15px;padding:20px 18px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);background:var(--paper);color:var(--ink)}
+.tutorial-list a:is(:hover,:focus-visible){border-color:var(--brand);box-shadow:var(--shadow-hover)}
+.tutorial-list .play{color:var(--brand);background:var(--brand-soft);width:46px;height:46px}
+.tutorial-list a:is(:hover,:focus-visible) .play{background:var(--brand);color:var(--paper)}
+.tutorial-list small{display:block;font:600 12px/1.4 var(--mono);color:var(--brand);letter-spacing:.05em;margin-bottom:6px}
+.tutorial-list strong{display:block;font:700 18px/1.28 var(--display);letter-spacing:-.02em}
+#tutorial-player{padding:0;width:min(96vw,1080px);max-height:96vh;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:0 18px 80px #0006}
+#tutorial-player::backdrop{background:rgba(3,14,24,.82)}
+#tutorial-player .player-head{display:flex;align-items:center;gap:12px;padding:9px 12px 9px 20px}
+#tutorial-player h3{font-size:18px;line-height:1.25;margin-right:auto}
+#tutorial-player button{display:grid;place-items:center;padding:0;flex:none;width:44px;height:44px;cursor:pointer;border-radius:50%;background:var(--brand-soft);border:0;color:var(--brand)}
+#tutorial-player video{width:100%;aspect-ratio:16/9;max-height:calc(96vh - 130px);display:block;background:#000}
+#tutorial-player .text-link{margin:4px 20px}
+@media(max-width:890px){.tutorial-list{grid-template-columns:1fr;gap:10px}.tutorial-list a{padding:14px 16px}}
+@media(max-width:550px){
+ .site-header .container{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding-block:5px}
+ .site-header .brand{display:flex;grid-column:1/3;grid-row:1;font-size:14px;gap:6px}
+ .site-header .brand span{display:inline;line-height:1.12}
+ .site-header .site-nav{display:contents}
+ .site-nav a:not(.nav-cta){grid-row:2;justify-content:center;padding-inline:2px}
+ .site-nav .theme-toggle{grid-area:1/3/2/5;justify-self:end;margin-right:119px}
+ .site-nav .nav-cta{grid-area:1/3/2/5;justify-self:end;justify-content:center;width:112px;font-size:13px}
+ html{scroll-padding-top:108px}
+}
 </style>
 </head><body>
 <main class="home-gate" id="home-gate" aria-labelledby="access-title">
@@ -71,6 +105,7 @@
   <a href="#topics">Modules</a>
   <a class="nav-labs" href="#labs">Labs</a>
   <a href="homework/index.html">Homework</a>
+  <a href="#tutorials" class="nav-tutorials">Videos</a>
   <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -138,6 +173,83 @@
   </div>
  </div>
 </div></section>
+
+<section id="tutorials" class="section container" aria-labelledby="tutorials-title">
+ <div class="kicker">Getting started</div>
+ <h2 id="tutorials-title">Course tutorials</h2>
+ <p class="tutorial-intro">Watch all six videos (34 minutes), then mark them as watched in the pre-homework.</p>
+ <h3 class="series-title">EE Canvas</h3>
+ <ol class="tutorial-list" aria-label="EE Canvas tutorials">
+  <li><a href="modules/tutorial-video/Electronic_Circuits_tutorial_Part1_EE_Canvas.mp4" aria-label="Play EE Canvas Part 1, Using EE Canvas, 3:18">
+   <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2.5v13L16 9Z" fill="currentColor"/></svg></span>
+   <span><small>PART 01 &nbsp;&middot;&nbsp; 3:18</small><strong>Using EE Canvas</strong></span>
+  </a></li>
+  <li><a href="modules/tutorial-video/Electronic_Circuits_tutorial_Part2_Save_Load_Submit.mp4" aria-label="Play EE Canvas Part 2, Save, load and submit, 1:52">
+   <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2.5v13L16 9Z" fill="currentColor"/></svg></span>
+   <span><small>PART 02 &nbsp;&middot;&nbsp; 1:52</small><strong>Save, load and submit</strong></span>
+  </a></li>
+  <li><a href="modules/tutorial-video/Electronic_Circuits_tutorial_Part3_AI_Tutor_and_Homework.mp4" aria-label="Play EE Canvas Part 3, AI Tutor and homework, 3:16">
+   <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2.5v13L16 9Z" fill="currentColor"/></svg></span>
+   <span><small>PART 03 &nbsp;&middot;&nbsp; 3:16</small><strong>AI Tutor and homework</strong></span>
+  </a></li>
+ </ol>
+ <h3 class="series-title">VectraSPICE</h3>
+ <ol class="tutorial-list" aria-label="VectraSPICE tutorials">
+  <li><a href="vectraspice/videos/VectraSPICE0.18-RC-Filter-Circuit-Build.mp4" aria-label="Play VectraSPICE Part 1, Build an RC filter, 7:00">
+   <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2.5v13L16 9Z" fill="currentColor"/></svg></span>
+   <span><small>PART 01 &nbsp;&middot;&nbsp; 7:00</small><strong>Build an RC filter</strong></span>
+  </a></li>
+  <li><a href="vectraspice/videos/VectraSPICE0.18-VOLT-Visual-Aids.mp4" aria-label="Play VectraSPICE Part 2, VOLT visual aids, 7:24">
+   <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2.5v13L16 9Z" fill="currentColor"/></svg></span>
+   <span><small>PART 02 &nbsp;&middot;&nbsp; 7:24</small><strong>VOLT visual aids</strong></span>
+  </a></li>
+  <li><a href="vectraspice/videos/VectraSPICE0.18-Results-Plots-SPICE-Lab-Analyzer.mp4" aria-label="Play VectraSPICE Part 3, Read results and plots, 11:10">
+   <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2.5v13L16 9Z" fill="currentColor"/></svg></span>
+   <span><small>PART 03 &nbsp;&middot;&nbsp; 11:10</small><strong>Read results and plots</strong></span>
+  </a></li>
+ </ol>
+ <div class="practice-link">
+  <div><div class="kicker">Pre-homework · v1.2</div>
+   <h3>Loaded divider and RC filter</h3>
+   <p>Solve the divider in EE Canvas, then simulate an RC low-pass filter in VectraSPICE. The RC panel includes cutoff and output-voltage equations and five hints.</p>
+  </div>
+  <a class="btn btn-primary" href="homework/prehomework.html">Start pre-homework <svg class="arrow" aria-hidden="true" width="17" height="17"><use href="#arrow"/></svg></a>
+ </div>
+ <dialog id="tutorial-player" aria-labelledby="tutorial-name">
+  <div class="player-head">
+   <h3 id="tutorial-name">Course tutorial</h3>
+   <button type="button" aria-label="Close video" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <video controls playsinline preload="none" aria-labelledby="tutorial-name"></video>
+  <a class="text-link" target="_blank" rel="noopener">Open MP4 in a new tab <span aria-hidden="true">&nearr;</span></a>
+ </dialog>
+</section>
+<script>
+(() => {
+ const dialog = document.getElementById('tutorial-player');
+ if (!dialog.showModal) return;
+ const video = dialog.querySelector('video');
+ const title = dialog.querySelector('h3');
+ for (const link of document.querySelectorAll('.tutorial-list a')) {
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click', event => {
+   if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button) return;
+   event.preventDefault();
+   title.textContent = link.querySelector('strong').textContent;
+   dialog.querySelector('a').href = link.href;
+   video.src = link.href;
+   dialog.showModal();
+   video.play().catch(() => { /* Native controls allow manual playback. */ });
+  });
+ }
+ dialog.querySelector('button').addEventListener('click', () => dialog.close());
+ dialog.addEventListener('close', () => {
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+ });
+})();
+</script>
 
 <section id="topics" class="section container" aria-labelledby="modules-title">
  <div class="section-head">
@@ -303,7 +415,7 @@
  <div class="section-head">
   <div>
    <div class="kicker">Laboratory sequence</div>
-   <h2 id="labs-title">VectraSPICE Labs</h2>
+   <h2 id="labs-title">ECE 313 Electronic Circuits Labs</h2>
    <p>Build each circuit from a blank schematic. Use your own simulation traces and bench measurements in your reports.</p>
   </div>
   <div class="section-actions">
@@ -471,7 +583,7 @@
    <a class="brand" href="index.html" aria-label="Electronic Circuits home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#006859"/><path d="M6 24h7l5-13 7 22 5-13h8" stroke="#abffe4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Electronic Circuits</span></a>
    <p>An interactive course on op-amps, semiconductors, diodes, MOSFETs and BJTs.</p>
   </div>
-  <div><h4>Course</h4><ul><li><a href="index.html#topics">Modules</a></li><li><a href="index.html#interactive-labs">Interactive Labs</a></li><li><a href="labs/index.html">VectraSPICE Labs</a></li><li><a href="homework/index.html">Homework</a></li></ul></div>
+  <div><h4>Course</h4><ul><li><a href="#tutorials">Course tutorials</a></li><li><a href="index.html#topics">Modules</a></li><li><a href="index.html#interactive-labs">Interactive Labs</a></li><li><a href="labs/index.html">ECE 313 Electronic Circuits Labs</a></li><li><a href="homework/index.html">Homework</a></li></ul></div>
   <div><h4>Simulator</h4><ul><li><a href="vectraspice/index.html">VectraSPICE</a></li><li><a href="vectraspice/index.html#videos">Walkthrough Videos</a></li><li><a href="vectraspice/docs/VectraSPICE-Student-Tutorial.docx">Student Tutorial (Word)</a></li></ul></div>
  </div>
  <div class="footer-bottom">
