@@ -1743,12 +1743,13 @@ html body .hw-stage-viewport .hw-page-stage > .ece-nb-editor[contenteditable] {c
 .hw-page-stage > canvas.hw-ink-layer {background:transparent!important}
 </style>
 <style id="ee-tablet-ink">
+.hw-dr-btn[data-ee="eraser"] svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
 .hw-page-stage.ee-inking,.hw-page-stage.ee-inking .hw-ink-layer{
  touch-action:none!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
 }
 .hw-page-stage.ee-inking .hw-ink-layer{pointer-events:auto!important;z-index:6!important}
 @media(any-pointer:coarse){
- .hw-compact-toolbar button,.hw-draw-bar button,.hw-dr-btn{min-height:40px!important;min-width:40px!important;touch-action:manipulation}
+ .hw-compact-toolbar button,.hw-draw-bar button,.hw-dr-btn{min-height:44px!important;min-width:44px!important;touch-action:manipulation}
  .hw-page-stage .ece-nb-editor{font-size:16px}
 }
 </style></head>
@@ -7893,7 +7894,7 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
         dot.classList.remove('visible');
         return;
       }
-      const d = tool === 'highlighter' ? Math.max(18, size * 5) : (tool === 'eraser' ? 18 : Math.max(7, size * 2.2));
+      const d = tool === 'highlighter' ? Math.max(18, size * 5) : (tool === 'eraser' ? 20 : Math.max(7, size * 2.2));
       dot.style.width = d + 'px';
       dot.style.height = d + 'px';
       if(tool === 'eraser'){
@@ -7928,11 +7929,13 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
     function setTool(newTool, newColor){
       readyToSelect=false;hoverFrame.hidden=true;
       // Keep native handwriting input away from the editable layer while inking.
+      if(drawing&&newTool!==tool)endContact();
       const inking=['pen','pencil','highlighter','eraser'].includes(newTool);
       if((inking||newTool==='select')&&editor.contains(document.activeElement))document.activeElement.blur();
       editor.inert=inking;
       stage.classList.toggle('ee-inking',inking);
       tool = newTool;
+      drawBar.querySelector('[data-tool="eraser"]')?.setAttribute('aria-pressed',String(tool==='eraser'));
       refresh();
       if(newColor) color = newColor;
       stage.classList.toggle('is-drawing', tool !== 'type');
@@ -8186,8 +8189,7 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
       updateSizeBadge();
     }
 
-    function ptFromEvent(e){
-      const r = canvas.getBoundingClientRect();
+    function ptFromEvent(e,r=canvas.getBoundingClientRect()){
       return { x: Math.round((e.clientX - r.left) / zoom * 10) / 10, y: Math.round((e.clientY - r.top) / zoom * 10) / 10 };
     }
 
@@ -8199,54 +8201,54 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
       return Math.hypot(p.x - (a.x + t * vx), p.y - (a.y + t * vy));
     }
 
+    let lastErase=null;
     function eraseAt(pt){
-      const hitR = 14;
+      const hitR=10, from=lastErase||pt;
+      lastErase=pt;
+      // Test the entire swipe, including the span between two sparse Pencil samples.
+      const side=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+      function swept(a,b){
+        if(Math.max(a.x,b.x)<Math.min(from.x,pt.x)-hitR||Math.min(a.x,b.x)>Math.max(from.x,pt.x)+hitR||
+           Math.max(a.y,b.y)<Math.min(from.y,pt.y)-hitR||Math.min(a.y,b.y)>Math.max(from.y,pt.y)+hitR)return false;
+        return (side(a,b,from)*side(a,b,pt)<0&&side(from,pt,a)*side(from,pt,b)<0)||
+          distToSeg(pt,a,b)<=hitR||distToSeg(from,a,b)<=hitR||
+          distToSeg(a,from,pt)<=hitR||distToSeg(b,from,pt)<=hitR;
+      }
       const before = strokes.length;
       strokes = strokes.filter(s => {
         if(s.eePinned||s.eeSet||s.eeGroup)return true;
-        if(s.tool==='wire')return !s.pts.some((q,i)=>i&&distToSeg(pt,s.pts[i-1],q)<=hitR);
+        if(s.tool==='wire')return !s.pts.some((q,i)=>i&&swept(s.pts[i-1],q));
         const pts = s.pts || [];
         if(pts.length >= 2 && SHAPE_TOOLS.has(s.tool)){
           const a = pts[0], b = pts[pts.length - 1];
-          const minX = Math.min(a.x, b.x) - hitR, maxX = Math.max(a.x, b.x) + hitR;
-          const minY = Math.min(a.y, b.y) - hitR, maxY = Math.max(a.y, b.y) + hitR;
-          if(pt.x < minX || pt.x > maxX || pt.y < minY || pt.y > maxY) return true;
-          if(s.tool.startsWith('line') || s.tool.startsWith('arrow') || s.tool === 'diode' || s.tool === 'resistor'){
-            return distToSeg(pt, a, b) > hitR;
-          }
-          // Box / ellipse / triangle / axes: hit anywhere near border or inside shaded box
-          if(s.tool === 'rect-fill') return false;
-          const onEdge =
-            Math.abs(pt.x - Math.min(a.x, b.x)) <= hitR ||
-            Math.abs(pt.x - Math.max(a.x, b.x)) <= hitR ||
-            Math.abs(pt.y - Math.min(a.y, b.y)) <= hitR ||
-            Math.abs(pt.y - Math.max(a.y, b.y)) <= hitR;
-          return !onEdge;
+          if(s.tool.startsWith('line')||s.tool.startsWith('arrow')||['diode','resistor'].includes(s.tool))return !swept(a,b);
+          if(s.tool==='rect-fill'&&pt.x>=Math.min(a.x,b.x)&&pt.x<=Math.max(a.x,b.x)&&pt.y>=Math.min(a.y,b.y)&&pt.y<=Math.max(a.y,b.y))return false;
+          const c={x:b.x,y:a.y},d={x:a.x,y:b.y};
+          return !(swept(a,c)||swept(c,b)||swept(b,d)||swept(d,a));
         }
-        for(let i = 0; i < pts.length; i++){
-          const dx = pts[i].x - pt.x, dy = pts[i].y - pt.y;
-          if(dx * dx + dy * dy <= hitR * hitR) return false;
-        }
+        if(s.tool==='symbol')return true;
+        if(pts.length===1)return distToSeg(pts[0],from,pt)>hitR;
+        for(let i=1;i<pts.length;i++)if(swept(pts[i-1],pts[i]))return false;
         return true;
       });
       if(strokes.length !== before){
         eraseDirty = true;
-        render();
-        persist();
+        scheduleInkRender();
       }
     }
 
 
-    // EE Canvas v3.3: keep one native stroke history per problem.
+    // EE Canvas v3.4: keep one native stroke history per problem.
     const bar=document.createElement('div');
     bar.className='ee-tools';
     bar.setAttribute('role','group');
-    bar.setAttribute('aria-label','EE Canvas v3.3');
+    bar.setAttribute('aria-label','EE Canvas v3.4');
     stageViewport.before(bar);
     const icons={
       pen:'M4 20l1-5L17 3l4 4L9 19zM14 6l4 4',
       lasso:'M7 16C-2 11 5 3 13 3s13 12 0 14M7 16c-3 4 4 6 5 1s-7-4-5 1q1 4 9 3',
-      cut:'M3 14L14 3l7 7-10 11H9zM8 9l7 7M11 21h10',
+      eraser:'M3 14L14 3l7 7-10 11H9zM8 9l7 7M11 21h10',
+      cut:'M8 6a3 3 0 1 0-6 0 3 3 0 0 0 6 0ZM8 18a3 3 0 1 0-6 0 3 3 0 0 0 6 0ZM7 8l14 13M7 16L21 3',
       ruler:'M2 15L15 2l7 7L9 22zM6 11l3 3m0-6 2 2m1-5 3 3',
       snap:'M4 3v18M20 3v18M1 12h22M8 8l-4 4 4 4m8-8 4 4-4 4',
       label:'M3 8V4h14v4M10 4v16M6 20h8m1-6h8m-4-4v8',
@@ -8615,7 +8617,7 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
         if(changed)s.pts=wirePath(a,b,s.bend);
       }
     }
-    const badge=document.createElement('small');badge.textContent='EE Canvas v3.3';bar.append(badge);
+    const badge=document.createElement('small');badge.textContent='EE Canvas v3.4';bar.append(badge);
 
 function drawRulerSnap(p, d) {
     const r = ruler;
@@ -8917,7 +8919,7 @@ function pointInPolygon(p, vs) {
     function drawMarquee(){
       const g=gesture?.kind==='marquee'?gesture:null;
       const count=g?.rect?new Set([...g.base.map(itemKey),...g.matches.map(m=>itemKey(m.o))]).size:picked?.items?.length;
-      badge.textContent=count?count+' selected':'EE Canvas v3.3';
+      badge.textContent=count?count+' selected':'EE Canvas v3.4';
       badge.classList.toggle('ee-count',!!count);
       if(!g?.rect&&!picked?.items)return;
       ctx.save();ctx.lineWidth=1;ctx.strokeStyle='#3479db';ctx.fillStyle='rgba(45,120,234,.09)';
@@ -9457,10 +9459,18 @@ function pointInPolygon(p, vs) {
     }
     function pointer(e){
       if(e.type==='pointerdown'&&e.button===2&&tool==='select'){e.preventDefault();e.stopImmediatePropagation();return}
-      const down=e.type==='pointerdown',up=['pointerup','pointercancel'].includes(e.type),id=e.pointerId;
+      const id=e.pointerId,up=e.type==='pointerup'||e.type==='pointercancel';
+      const penInk=e.pointerType==='pen'&&stage.classList.contains('ee-inking');
+      // A lost lift must not lock the next stroke out. Never ink a hover.
+      const resume=penInk&&tool!=='eraser'&&e.type==='pointermove'&&(e.buttons&1)&&owner===null;
+      const down=e.type==='pointerdown'||resume;
+      if(penInk&&down&&stylus&&owner!==null)endContact();
+      if(penInk&&owner===id&&e.type==='pointermove'&&!e.buttons&&!e.pressure){
+        endContact();return consume();
+      }
       function consume(){e.preventDefault();e.stopImmediatePropagation()}
       if(down)try{canvas.setPointerCapture(id)}catch{}
-      if(e.pointerType==='pen'&&stage.classList.contains('ee-inking')){
+      if(penInk&&(down||owner===id)){
         palmUntil=performance.now()+450;
         if(down){
           panOffset=null;
@@ -9506,10 +9516,12 @@ function pointInPolygon(p, vs) {
       if(down){
         if(owner!==null)return consume();
         owner=id;stylus=e.pointerType==='pen';edge={strokeWidth:size};
+        if(resume){beginStroke(e);return}
         gesture=startTool(ptFromEvent(e),e.shiftKey);
         if(gesture){if(tool==='select')canvas.style.cursor=gesture.kind==='marquee'?'crosshair':cursors[gesture.corner]||'grabbing';if(gesture.kind==='cut')moveTool(gesture.last);return consume()}
       }
       if(owner!==null&&owner!==id)return consume();
+      if(up&&owner===null)return consume();
       if(up){
         owner=null;stylus=false;guide={};
         if(gesture?.kind==='component'&&e.type==='pointerup')placeComponent(ptFromEvent(e),gesture.name);
@@ -9759,28 +9771,46 @@ function pointInPolygon(p, vs) {
       if(tool === 'type') return;
       closeAllPops();
       e.preventDefault();
-      const pt = constrain(ptFromEvent(e));
+      const pt = constrain(ptFromEvent(e.getCoalescedEvents?.()?.[0]||e));
       drawing = true;
       if(tool === 'eraser'){
-        eraseSnapshot = cloneStrokes(strokes);
+        lastErase=null;
+        eraseSnapshot = strokes;
         eraseDirty = false;
         eraseAt(pt);
         return;
       }
       current = { tool, color, size, pts: [pt] };
-      render();
+      if(tool==='pen'&&!ruler.visible)drawOne(current);
+      else render();
     }
+    function flushPen(){
+      if(stylus&&drawing)endContact();
+    }
+    listen(window,'blur',flushPen);
+    listen(window,'pagehide',flushPen);
+    listen(document,'visibilitychange',()=>{if(document.hidden)flushPen()});
     canvas.addEventListener('pointerdown',beginStroke);
     function appendInkPoint(pt){
       const pts=current.pts,last=pts[pts.length-1];
       if(pt.x!==last.x||pt.y!==last.y)pts.push(pt);
     }
 
-    canvas.addEventListener('pointermove', e => {
-      if(drawing&&current&&!SHAPE_TOOLS.has(tool)&&e.pointerType==='pen'){
-        for(const sample of e.getCoalescedEvents?.()||[])appendInkPoint(constrain(ptFromEvent(sample)));
+    let inkFrame=0;
+    function scheduleInkRender(){
+      if(!inkFrame)inkFrame=requestAnimationFrame(()=>{inkFrame=0;if(drawing)render()});
+    }
+    function collectSamples(e,r){
+      if(!drawing||(!current&&tool!=='eraser')||SHAPE_TOOLS.has(tool))return;
+      for(const sample of e.getCoalescedEvents?.()||[]){
+        const q=constrain(ptFromEvent(sample,r));
+        if(tool==='eraser')eraseAt(q);else appendInkPoint(q);
       }
-      let pt = drawing?constrain(ptFromEvent(e)):ptFromEvent(e);
+    }
+    canvas.addEventListener('pointermove', e => {
+      const r=canvas.getBoundingClientRect(), first=current?.pts.length;
+      collectSamples(e,r);
+      let pt = drawing?constrain(ptFromEvent(e,r)):ptFromEvent(e,r);
       if(tool !== 'type'){
         dot.style.left = pt.x + 'px';
         dot.style.top = pt.y + 'px';
@@ -9810,26 +9840,36 @@ function pointInPolygon(p, vs) {
       } else {
         appendInkPoint(pt);
       }
-      render();
+      // Preview only new pen segments. On lift, persist redraws the smooth path once.
+      if(tool==='pen'&&!ruler.visible&&first){
+        if(current.pts.length>first)drawOne({...current,pts:current.pts.slice(first-1)});
+      }else scheduleInkRender();
     });
 
     function finishStroke(e){
-      if(!drawing) return;
-      if(current&&e?.type==='pointerup'&&!SHAPE_TOOLS.has(tool))appendInkPoint(constrain(ptFromEvent(e)));
-      drawing = false;
-      if(tool === 'eraser'){
-        
-        eraseSnapshot = null;
-        eraseDirty = false;
-        return;
+      if(!drawing)return;
+      if(e?.type==='pointerup'){
+        const r=canvas.getBoundingClientRect();
+        collectSamples(e,r);
+        if(tool==='eraser')eraseAt(ptFromEvent(e,r));
+        else if(current&&!SHAPE_TOOLS.has(tool))appendInkPoint(constrain(ptFromEvent(e,r)));
       }
-      if(current){
-        
+      drawing=false;
+      if(inkFrame){cancelAnimationFrame(inkFrame);inkFrame=0}
+      if(tool==='eraser'){
+        lastErase=eraseSnapshot=null;
+        if(eraseDirty)persist();
+        eraseDirty=false;
+      }else if(current){
         strokes.push(current);
-        current = null;
-        render();
+        current=null;
         persist();
       }
+    }
+    function endContact(){
+      owner=null;stylus=false;guide={};
+      if(gesture)finishTool(true);else finishStroke();
+      dot.classList.remove('visible');
     }
     canvas.addEventListener('pointerup', finishStroke);
     canvas.addEventListener('pointercancel', finishStroke);
@@ -9837,11 +9877,12 @@ function pointInPolygon(p, vs) {
       touches.delete(e.pointerId);
       if(!touches.size)pinch=null;
       if(owner!==e.pointerId)return;
-      owner=null;stylus=false;guide={};
-      if(gesture)finishTool(true);
-      else finishStroke();
+      endContact();
     });
-    canvas.addEventListener('pointerleave', () => dot.classList.remove('visible'));
+    canvas.addEventListener('pointerleave',e=>{
+      dot.classList.remove('visible');
+      if(owner===e.pointerId&&drawing&&!canvas.hasPointerCapture(e.pointerId))endContact();
+    });
 
     // Ribbon controls + Shape/Line/Arrow Popovers (with viewport clamping)
     drawBar.querySelectorAll('[data-tool]').forEach(btn => {
@@ -10810,7 +10851,7 @@ function pointInPolygon(p, vs) {
         copy.width = Math.ceil(right); copy.height = Math.ceil(bottom);
         const original = ctx;
         try { ctx = copy.getContext('2d'); strokes.forEach(drawOne); inkPng = copy.toDataURL(); }
-        finally { ctx = original; }
+        finally { ctx = original; copy.width=copy.height=0; }
       }
       return {diagramRevision:'module-ee32',width,height,bg:(stage.dataset.bg || 'grid'),strokes,images:imgItems,tables:tblGeoStore[pid] || [],inkPng};
     }
@@ -10940,6 +10981,13 @@ function pointInPolygon(p, vs) {
     drawBar.insertBefore(buttons.pen,drawMenu.trigger);
     buttons.pen.append('Pen');
     buttons.pen.title='Draw freehand';
+    const eraserButton=drawBar.querySelector('[data-tool="eraser"]');
+    eraserButton.dataset.ee='eraser';
+    eraserButton.title='Erase entire strokes. Use Trim for part of a stroke.';
+    eraserButton.setAttribute('aria-label','Eraser');
+    eraserButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons.eraser+'"/></svg>Eraser';
+    drawBar.insertBefore(eraserButton,drawMenu.trigger);
+    eraserButton.setAttribute('aria-pressed',String(tool==='eraser'));
     drawBar.insertBefore(buttons.lasso,drawMenu.trigger);
     drawBar.insertBefore(buttons.cut,drawMenu.trigger);
     bar.prepend(ribbon);
