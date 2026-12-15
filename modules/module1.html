@@ -9377,7 +9377,7 @@ function pointInPolygon(p, vs) {
       saveObject(g.o);
     }
     canvas.addEventListener('dblclick',e=>{
-      if(picked?.items)return;
+      if(picked?.items||lastPointerType==='pen')return;
       if(immovable()||picked?.image?.rot)return;
       if(tool==='select'&&picked?.image&&!picked.image.eeGroup){imageText(picked.image,ptFromEvent(e));return}
       if(tool!=='select'||!picked||picked.ink||picked.image)return;
@@ -9570,8 +9570,9 @@ function pointInPolygon(p, vs) {
       const [a,b]=touches.values(),r=stageViewport.getBoundingClientRect();
       return {x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1};
     }
-    let hoverFrames = 0;
+    let hoverFrames = 0, lastPointerType = '';
     function pointer(e){
+      if(e.pointerType) lastPointerType = e.pointerType;
       if(e.type==='pointerdown'&&e.button===2&&tool==='select'){e.preventDefault();e.stopImmediatePropagation();return}
       const id=e.pointerId,up=e.type==='pointerup'||e.type==='pointercancel';
       const penInk=e.pointerType==='pen'&&stage.classList.contains('ee-inking');
@@ -9955,7 +9956,7 @@ function pointInPolygon(p, vs) {
         dot.style.top = pt.y + 'px';
         dot.classList.add('visible');
       }
-      if(!drawing) return;
+      if(!drawing||!isDrawTool(tool)) return;
       e.preventDefault();
       if(tool === 'eraser'){
         eraseAt(pt);
