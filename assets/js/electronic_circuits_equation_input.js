@@ -14,7 +14,7 @@
   return tag?'<'+tag+'>'+text+'</'+tag+'>':text;
  }
  const getText=el=>[...el.childNodes].map(n=>clean(n,true)).join('').replace(/\n$/,'');
- const getHTML=el=>[...el.childNodes].map(n=>clean(n,false)).join('');
+ const getHTML=el=>global.ElectronicCircuitsEval?.sanitizeRichHtml?.(el.innerHTML)??[...el.childNodes].map(n=>clean(n,false)).join('');
  const histories=new WeakMap();
  function rememberConversion(el,before){const h=histories.get(el)||{undo:[],redo:[]};h.undo.push({before,after:getHTML(el)});h.undo=h.undo.slice(-5);h.redo=[];histories.set(el,h);}
  function hydrate(el,html,text){

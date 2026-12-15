@@ -1496,6 +1496,10 @@ function mount(host,opts){
       </div>
       <div class="mb-penout" data-penout hidden></div>`;
     const cv=pw.querySelector("canvas"), cx=cv.getContext("2d");
+    cv.style.touchAction="none";
+    cv.style.webkitTouchCallout="none";
+    cv.style.webkitUserSelect="none";
+    cv.style.userSelect="none";
     const engineSelect=pw.querySelector("[data-penengine]");
     engineSelect.value=penEngine;
     cx.lineWidth=penWidth; cx.lineCap="round"; cx.lineJoin="round"; cx.strokeStyle=penInk;
@@ -1507,27 +1511,59 @@ function mount(host,opts){
       const sy = r.height ? cv.height/r.height : 1;
       return [ (e.clientX-r.left)*sx, (e.clientY-r.top)*sy ];
     };
-    cv.addEventListener("pointerdown",e=>{
-      if(penOnly && e.pointerType!=="pen") return;
-      e.preventDefault(); cv.setPointerCapture(e.pointerId);
-      drawing=true; const [x,y]=pos(e); strokes.push({x:[x],y:[y],t:[Date.now()]});
-      cx.beginPath(); cx.moveTo(x,y);
-    });
-    cv.addEventListener("pointermove",e=>{
-      if(!drawing) return;
-      if(penOnly && e.pointerType!=="pen") return;
-      const [x,y]=pos(e); const st=strokes[strokes.length-1];
-      st.x.push(x); st.y.push(y); st.t.push(Date.now());
-      cx.lineTo(x,y); cx.stroke();
-    });
-    ["pointerup","pointercancel","pointerleave"].forEach(ev=>cv.addEventListener(ev,()=>{ drawing=false; }));
-
     const redraw=()=>{
       cx.clearRect(0,0,cv.width,cv.height);
+      cx.lineCap="round"; cx.lineJoin="round";
       cx.lineWidth=penWidth; cx.strokeStyle=penInk;
-      strokes.forEach(st=>{ cx.beginPath(); cx.moveTo(st.x[0],st.y[0]);
-        for(let i=1;i<st.x.length;i++) cx.lineTo(st.x[i],st.y[i]); cx.stroke(); });
+      strokes.forEach(st=>{
+        if(!st.x.length) return;
+        if(st.x.length===1){
+          cx.fillStyle=penInk; cx.beginPath(); cx.arc(st.x[0],st.y[0],Math.max(1.5,penWidth/2),0,Math.PI*2); cx.fill(); return;
+        }
+        cx.beginPath(); cx.moveTo(st.x[0],st.y[0]);
+        for(let i=1;i<st.x.length-1;i++){
+          cx.quadraticCurveTo(st.x[i],st.y[i],(st.x[i]+st.x[i+1])/2,(st.y[i]+st.y[i+1])/2);
+        }
+        cx.lineTo(st.x[st.x.length-1],st.y[st.y.length-1]);
+        cx.stroke();
+      });
     };
+    let activePenId=null;
+    for(const tev of ["touchstart","touchmove"])cv.addEventListener(tev,e=>e.preventDefault(),{passive:false});
+    cv.addEventListener("pointerdown",e=>{
+      if(penOnly && e.pointerType!=="pen") return;
+      if(e.pointerType==="pen" && activePenId!==null) drawing=false;
+      e.preventDefault();
+      try{cv.setPointerCapture(e.pointerId);}catch{}
+      activePenId=e.pointerId;
+      drawing=true;
+      const firstEv=e.getCoalescedEvents?.()?.[0]||e;
+      const [x,y]=pos(firstEv);
+      strokes.push({x:[x],y:[y],t:[Date.now()]});
+      cx.fillStyle=penInk; cx.beginPath(); cx.arc(x,y,Math.max(1.5,penWidth/2),0,Math.PI*2); cx.fill();
+    });
+    cv.addEventListener("pointermove",e=>{
+      if(!drawing || (activePenId!==null && e.pointerId!==activePenId)) return;
+      if(penOnly && e.pointerType!=="pen") return;
+      e.preventDefault();
+      const st=strokes[strokes.length-1];
+      if(!st) return;
+      const evs=e.getCoalescedEvents?.();
+      const samples=evs && evs.length ? evs : [e];
+      for(const s of samples){
+        const [x,y]=pos(s);
+        const lx=st.x[st.x.length-1], ly=st.y[st.y.length-1];
+        if(Math.hypot(x-lx,y-ly)>=0.6){
+          st.x.push(x); st.y.push(y); st.t.push(Date.now());
+        }
+      }
+      redraw();
+    });
+    const endPen=e=>{
+      if(activePenId!==null && e.pointerId!==undefined && e.pointerId!==activePenId) return;
+      drawing=false; activePenId=null;
+    };
+    ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>cv.addEventListener(ev,endPen));
     pw.querySelector("[data-penonly]").onchange=e=>{ penOnly=e.target.checked; };
     engineSelect.onchange=e=>{ penEngine=e.target.value; updatePenEngineUI(); };
     pw.querySelector("[data-pencolor]").oninput=e=>{ penInk=e.target.value; cx.strokeStyle=penInk; redraw(); };

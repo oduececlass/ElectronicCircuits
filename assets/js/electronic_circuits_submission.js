@@ -17,6 +17,31 @@
       (payload.sectionSubmission ? payload.sectionSubmission.sectionId : 'FULL') + '_' +
       (student.id || student.name || 'student') + '_SUBMIT');
   }
+
+  async function verifyPackage(bytes,signed,pdf,name){
+    // Check the actual archive in memory before requesting a writable stream.
+    let zip;
+    try{zip=await root.JSZip.loadAsync(bytes,{checkCRC32:true})}
+    catch{throw Error('The ZIP failed its integrity check. Reopen the preview and try again.')}
+    const stem=baseName(name);
+    const jsonFile=zip.file(stem+'.json'),pdfFile=zip.file(stem+'.pdf');
+    if(!jsonFile||!pdfFile||Object.keys(zip.files).length!==2)throw Error('The ZIP must contain one answer file and one PDF.');
+    const raw=await jsonFile.async('string'),copy=JSON.parse(raw);
+    if(copy.integrityChecksum!==signed.integrityChecksum||!copy.integrityChecksum||
+       !(await root.ElectronicCircuitsEval.verifySignedPayload(copy)).valid)
+      throw Error('The answer file failed its checksum check. Reopen the preview and try again.');
+    const ids=entries(copy).map(a=>a.sectionId);
+    const expected=entries(signed).map(a=>a.sectionId);
+    if(!ids.length||ids.length!==expected.length||expected.some((id,i)=>ids[i]!==id))
+      throw Error('The answer file is missing a section record. Reopen the preview.');
+    const data=await pdfFile.async('uint8array');
+    const original=pdf instanceof Blob?new Uint8Array(await pdf.arrayBuffer()):new Uint8Array(pdf);
+    if(data.length<10||String.fromCharCode(...data.slice(0,5))!=='%PDF-'||
+       !String.fromCharCode(...data.slice(-128)).includes('%%EOF')||
+       original.length!==data.length||!data.every((v,i)=>v===original[i]))
+      throw Error('The PDF did not pass the export check. Reopen the preview and try again.');
+  }
+
   async function packageFiles(payload, pdf, name, Zip = root.JSZip) {
     const zip = new Zip(), stem = baseName(name);
     zip.file(stem + '.json', JSON.stringify(payload, null, 2));
@@ -93,6 +118,16 @@
     .hw-submission-sheet[data-bg=lines]{background-image:linear-gradient(#e4edf5 1px,transparent 1px);background-size:100% 28px}
     .hw-submission-sheet[data-bg=dots]{background-image:radial-gradient(#d3dfec 1px,transparent 1px);background-size:24px 24px}
     .hw-submission-text{position:relative;z-index:2;min-height:0!important;padding:16px 18px;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 Georgia,'Times New Roman',serif;color:#162b3c}
+    .ece-nb-editor font[size="1"],.hw-submission-text font[size="1"]{font-size:12px}.ece-nb-editor font[size="2"],.hw-submission-text font[size="2"]{font-size:14px}.ece-nb-editor font[size="3"],.hw-submission-text font[size="3"]{font-size:16px}.ece-nb-editor font[size="4"],.hw-submission-text font[size="4"]{font-size:18px}.ece-nb-editor font[size="5"],.hw-submission-text font[size="5"]{font-size:20px}.ece-nb-editor font[size="6"],.hw-submission-text font[size="6"]{font-size:24px}.ece-nb-editor font[size="7"],.hw-submission-text font[size="7"]{font-size:32px}
+.ee-checks{display:grid;gap:9px;padding:14px;margin:12px 0;background:#f2f7fa;color:#182f42;border:1px solid #cbdce4;border-radius:10px}
+.ee-check-summary,.ee-id-warning{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;font:14px system-ui}
+.ee-id-warning{background:#fff1d9;color:#7a400a;padding:10px;border-radius:6px}
+.ee-checks small{color:#40576a;font:13px/1.45 system-ui}
+.ee-problems{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+dialog.hw-submission .ee-checks button{padding:7px 5px;background:#fff;color:#154d49;border:1px solid #98c4bb;border-radius:6px;font:13px/1.4 system-ui;min-height:44px}
+dialog.hw-submission .ee-checks button[data-empty=true]{background:#fff9ed;color:#814109;border-color:#d6af6c}
+.ee-problems button span,.ee-problems button strong{display:block}
+dialog.hw-submission .ee-checks button:hover{box-shadow:inset 0 0 0 1px currentColor}
     .hw-submission-text p{margin:0 0 .7em}.hw-submission-text table{border-collapse:collapse;white-space:normal}
     .hw-submission-text td,.hw-submission-text th{border:1px solid #879eaa;padding:6px;min-width:30px}
     .hw-submission-text .ece-nb-eq{display:inline-block;white-space:normal;padding:2px 4px;color:#162b3c}
@@ -206,6 +241,10 @@
       const ink = element(doc,'img','hw-submission-ink'); ink.src = page.inkPng; ink.alt = 'Handwritten work'; sheet.append(ink);
     }
     let bottom = 280, right = width;
+    for(const box of text.querySelectorAll('[data-ee-box],[data-ee-text]')){
+      bottom=Math.max(bottom,box.offsetTop+box.offsetHeight*(Number(box.dataset.eeScale)||1)+20);right=Math.max(right,box.offsetLeft+box.offsetWidth*(Number(box.dataset.eeScale)||1)+20);
+    }
+
     for (const rec of page.images || []) {
       const angle = (Number(rec.rot)||0)*Math.PI/180, w=Number(rec.w)||0, h=Number(rec.h)||0;
       const rotatedW=Math.abs(w*Math.cos(angle))+Math.abs(h*Math.sin(angle));
@@ -241,6 +280,7 @@
     for (const answer of entries(payload)) {
       const title=element(container.ownerDocument,'h3','',answer.title || answer.sectionId);
       const viewport=element(container.ownerDocument,'div','hw-submission-viewport');
+      title.tabIndex=-1;title.dataset.eeAnswer=String(container.querySelectorAll('[data-ee-answer]').length);
       const page=payload.portableState?.pages?.[answer.sectionId] || {};
       const sheet=makeSheet(container.ownerDocument,answer,page,sanitize);
       viewport.append(sheet); container.append(title,viewport); records.push({answer,sheet});
@@ -421,6 +461,26 @@
     const status=element(doc,'p','hw-submission-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');modal.append(status);
     const contents=element(doc,'div');modal.append(contents);doc.body.append(modal);modal.showModal();
     let records=renderAnswers(contents,payload,sanitize);
+    const checks=element(doc,'nav','ee-checks');
+    checks.setAttribute('aria-label','Review answers');
+    const list=element(doc,'div','ee-problem-grid');
+    list.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:6px';
+    let started=0;
+    entries(payload).forEach((answer,i)=>{
+      const page=payload.portableState?.pages?.[answer.sectionId]||{};
+      const filled=Boolean(answer.essay?.trim()||page.strokes?.length||page.images?.length||answer.simulationSnapshot);
+      if(filled)started++;
+      const b=element(doc,'button','',(i+1)+' · '+(filled?'Started':'Blank'));
+      b.type='button';b.dataset.empty=String(!filled);b.title=answer.title||answer.sectionId||'Section '+(i+1);
+      b.setAttribute('aria-label',b.title+', '+(filled?'started':'blank'));
+      b.onclick=()=>{const target=contents.querySelectorAll('[data-ee-answer]')[i];target?.focus();target?.scrollIntoView({block:'center'})};
+      list.append(b);
+    });
+    if(list.childElementCount){
+      checks.append(element(doc,'strong','',started+' of '+list.childElementCount+' sections started'),list,element(doc,'small','','Choose a section to review it below. Return to the module to edit your work.'));
+      modal.insertBefore(checks,actions);
+    }
+    heading.firstChild.tabIndex=-1;heading.firstChild.focus({preventScroll:true});
     const ready=typeset(contents).then(()=>records.forEach(r=>sizeSheet(r.sheet)));
     ready.catch(error=>{status.textContent='Preview: '+error.message;});
     modal.addEventListener('cancel',event=>{if(busy)event.preventDefault();});
@@ -437,6 +497,7 @@
           const pdf=await createPdf(signed,records,message=>{status.textContent=message;});
           status.textContent='Packaging JSON and PDF…';
           const bytes=await packageFiles(signed,pdf,name);
+          await verifyPackage(bytes,signed,pdf,name);
           return new Blob([bytes],{type:'application/zip'});
         }});
         if(result.mode==='cancelled')status.textContent='Save cancelled. Your work is unchanged.';

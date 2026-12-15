@@ -16,7 +16,7 @@
   let equationTools;
   function loadEquationTools(){
     if(!equationTools)equationTools=(async()=>{
-      for(const [name,ready] of [['ee_mathbox.js',()=>global.MathBox],['electronic_circuits_hw2_math.js',()=>global.ElectronicCircuitsHW2Math],['electronic_circuits_equation_input.js',()=>global.ElectronicCircuitsEquationInput],['electronic_circuits_hw2_canvas.js?v=dk1',()=>global.ElectronicCircuitsHW2Canvas]]){
+      for(const [name,ready] of [['ee_mathbox.js',()=>global.MathBox],['electronic_circuits_hw2_math.js',()=>global.ElectronicCircuitsHW2Math],['electronic_circuits_equation_input.js?v=ee32',()=>global.ElectronicCircuitsEquationInput],['electronic_circuits_hw2_canvas.js?v=ee32',()=>global.ElectronicCircuitsHW2Canvas]]){
         if(ready())continue;
         await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL(name,equationAssetBase).href;script.onload=resolve;script.onerror=reject;document.head.append(script);});
       }
@@ -60,11 +60,13 @@
     return s.trim();
   }
 
+  const textFonts=['Arial','Calibri','Cambria','Georgia','Times New Roman','Verdana','Courier New','Consolas'];
+  const textSizes=[12,14,16,18,20,24,32];
   function sanitizeRichHtml(rawHtml) {
     const html = String(rawHtml || '');
     if (!html.trim()) return '';
     if (typeof document === 'undefined') return escapeHtml(html);
-    const allowedTags = new Set([
+    const allowedTags = new Set(['FONT','S','STRIKE',
       'P', 'DIV', 'BR', 'B', 'STRONG', 'I', 'EM', 'U', 'SUB', 'SUP',
       'UL', 'OL', 'LI', 'H1', 'H2', 'H3', 'SPAN', 'TABLE', 'THEAD',
       'TBODY', 'TR', 'TH', 'TD', 'CODE'
@@ -104,6 +106,47 @@
         return frag;
       }
       const el = document.createElement(tag.toLowerCase());
+
+      if(tag==='DIV' && node.hasAttribute('data-ee-text')){
+        if(!node.textContent&&!node.querySelector('.ece-nb-eq,table,img'))return document.createDocumentFragment();
+        el.dataset.eeText='';
+        const px=v=>Math.min(12000,Math.max(0,parseFloat(v)||0));
+        const left=px(node.style.left);
+        Object.assign(el.style,{position:'absolute',left:left+'px',top:px(node.style.top)+'px',width:'max-content',maxWidth:'calc(100% - '+(left+4)+'px)',whiteSpace:'pre-wrap'});
+      }
+      if(tag==='DIV' && node.hasAttribute('data-ee-box')){
+        if(!node.textContent&&!node.querySelector('.ece-nb-eq'))return document.createDocumentFragment();
+        el.dataset.eeBox='';
+        el.contentEditable='false';
+        const px=v=>Math.min(12000,Math.max(0,parseFloat(v)||0))+'px';
+        Object.assign(el.style,{position:'absolute',left:px(node.style.left),top:px(node.style.top),width:'max-content',maxWidth:'95%',whiteSpace:'pre-wrap',zIndex:'3'});
+      }
+
+      if(el.matches('[data-ee-text],[data-ee-box]')&&/^group-[a-f0-9-]{36}$/.test(node.dataset.eeGroup||''))el.dataset.eeGroup=node.dataset.eeGroup;
+      if(el.matches('[data-ee-text],[data-ee-box]')){
+        if(/^set-[a-f0-9-]{36}$/.test(node.dataset.eeSet||''))el.dataset.eeSet=node.dataset.eeSet;
+        if(node.dataset.eePinned==='yes')el.dataset.eePinned='yes';
+      }
+      if(el.matches('[data-ee-text],[data-ee-box]')&&/^rgb\([0-9, ]+\)$/.test(node.style.color))el.style.color=node.style.color;
+      if(tag==='DIV'&&el.matches('[data-ee-text],[data-ee-box]')&&node.dataset.eeScale){
+        const scale=Math.max(.2,Math.min(6,Number(node.dataset.eeScale)||1));
+        el.dataset.eeScale=String(scale);
+        Object.assign(el.style,{transformOrigin:'0 0',transform:'scale('+scale+')',maxWidth:'calc((100% - '+el.style.left+') / '+scale+')'});
+      }
+
+      // Retain only supported inline formatting in drafts, restored work and PDF previews.
+      if(tag==='FONT'||tag==='SPAN'){
+        const face=(node.getAttribute('face')||node.style.fontFamily||'').replace(/["']/g,'');
+        const family=textFonts.find(f=>f.toLowerCase()===face.toLowerCase());
+        if(family)el.style.fontFamily=family;
+        const size=textSizes[Number(node.getAttribute('size'))-1];
+        if(size)el.setAttribute('size',node.getAttribute('size'));
+        else if(textSizes.some(n=>node.style.fontSize===n+'px'))el.style.fontSize=node.style.fontSize;
+        for(const key of ['color','backgroundColor']){
+          const v=node.style[key]||(key==='color'?node.getAttribute('color'):'');
+          if(v&&/^(#[0-9a-f]{6}|rgba?\([\d.,\s]+\)|transparent)$/i.test(v))el.style[key]=v;
+        }
+      }
       const align = (node.style && node.style.textAlign || node.getAttribute('align') || '').toLowerCase();
       if (align === 'left' || align === 'center' || align === 'right') {
         el.style.textAlign = align;
@@ -2943,7 +2986,7 @@ ${chatList.length ? `<h2>Socratic AI Tutor Excerpt</h2>${chatRows}` : ''}
     updateLauncherPill();
   }
 
-  global.ElectronicCircuitsEval = {
+  global.ElectronicCircuitsEval = {sanitizeRichHtml,
     version: '2.1-ElectronicCircuits',
     VALID_MODELS,
     escapeHtml, formatTutorFeedbackHtml,
