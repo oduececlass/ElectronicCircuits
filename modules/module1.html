@@ -1742,7 +1742,16 @@ body .m8-theory mjx-container[jax=SVG],body .m8-two mjx-container[jax=SVG]{max-w
 html body .hw-stage-viewport .hw-page-stage > .ece-nb-editor[contenteditable] {color:#172b3c!important;caret-color:#1452ac!important}
 .hw-page-stage > canvas.hw-ink-layer {background:transparent!important}
 </style>
-</head>
+<style id="ee-tablet-ink">
+.hw-page-stage.ee-inking,.hw-page-stage.ee-inking .hw-ink-layer{
+ touch-action:none!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+}
+.hw-page-stage.ee-inking .hw-ink-layer{pointer-events:auto!important;z-index:6!important}
+@media(any-pointer:coarse){
+ .hw-compact-toolbar button,.hw-draw-bar button,.hw-dr-btn{min-height:40px!important;min-width:40px!important;touch-action:manipulation}
+ .hw-page-stage .ece-nb-editor{font-size:16px}
+}
+</style></head>
 <body><a class="ec-skip" href="#ec-lesson">Skip to lesson</a>
 <div class="app">
 <aside class="sidebar" id="sidebar">
@@ -7918,7 +7927,11 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
 
     function setTool(newTool, newColor){
       readyToSelect=false;hoverFrame.hidden=true;
-      if(newTool==='select'&&document.activeElement===editor)editor.blur();
+      // Keep native handwriting input away from the editable layer while inking.
+      const inking=['pen','pencil','highlighter','eraser'].includes(newTool);
+      if((inking||newTool==='select')&&editor.contains(document.activeElement))document.activeElement.blur();
+      editor.inert=inking;
+      stage.classList.toggle('ee-inking',inking);
       tool = newTool;
       refresh();
       if(newColor) color = newColor;
@@ -8224,11 +8237,11 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
     }
 
 
-    // EE Canvas v3.2: keep one native stroke history per problem.
+    // EE Canvas v3.3: keep one native stroke history per problem.
     const bar=document.createElement('div');
     bar.className='ee-tools';
     bar.setAttribute('role','group');
-    bar.setAttribute('aria-label','EE Canvas v3.2');
+    bar.setAttribute('aria-label','EE Canvas v3.3');
     stageViewport.before(bar);
     const icons={
       pen:'M4 20l1-5L17 3l4 4L9 19zM14 6l4 4',
@@ -8479,8 +8492,9 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
       refresh();
     });
     let snapping=false,penOnly=false,zoom=1;
+    let stylusPreferenceSet=false, palmUntil=0;
     action('snap','Snap','Align to nearby endpoints or the 24 px grid',()=>{snapping=!snapping;refresh()});
-    action('palm','Stylus','Stylus draws, one finger pans, two fingers zoom',()=>{penOnly=!penOnly;refresh()});
+    action('palm','Stylus','Stylus draws, one finger pans, two fingers zoom',()=>{stylusPreferenceSet=true;penOnly=!penOnly;refresh()});
     action('minus','','Zoom out',()=>magnify(zoom-.25));
     action('zoom','100%','Reset drawing zoom',()=>magnify(1));
     action('plus','','Zoom in',()=>magnify(zoom+.25));
@@ -8601,7 +8615,7 @@ global.ElectronicCircuitsHW2Math=Object.assign(homeworkMathEngine([]),{plan:plan
         if(changed)s.pts=wirePath(a,b,s.bend);
       }
     }
-    const badge=document.createElement('small');badge.textContent='EE Canvas v3.2';bar.append(badge);
+    const badge=document.createElement('small');badge.textContent='EE Canvas v3.3';bar.append(badge);
 
 function drawRulerSnap(p, d) {
     const r = ruler;
@@ -8903,7 +8917,7 @@ function pointInPolygon(p, vs) {
     function drawMarquee(){
       const g=gesture?.kind==='marquee'?gesture:null;
       const count=g?.rect?new Set([...g.base.map(itemKey),...g.matches.map(m=>itemKey(m.o))]).size:picked?.items?.length;
-      badge.textContent=count?count+' selected':'EE Canvas v3.2';
+      badge.textContent=count?count+' selected':'EE Canvas v3.3';
       badge.classList.toggle('ee-count',!!count);
       if(!g?.rect&&!picked?.items)return;
       ctx.save();ctx.lineWidth=1;ctx.strokeStyle='#3479db';ctx.fillStyle='rgba(45,120,234,.09)';
@@ -9445,7 +9459,14 @@ function pointInPolygon(p, vs) {
       if(e.type==='pointerdown'&&e.button===2&&tool==='select'){e.preventDefault();e.stopImmediatePropagation();return}
       const down=e.type==='pointerdown',up=['pointerup','pointercancel'].includes(e.type),id=e.pointerId;
       function consume(){e.preventDefault();e.stopImmediatePropagation()}
-      if(down)canvas.setPointerCapture(id);
+      if(down)try{canvas.setPointerCapture(id)}catch{}
+      if(e.pointerType==='pen'&&stage.classList.contains('ee-inking')){
+        palmUntil=performance.now()+450;
+        if(down){
+          panOffset=null;
+          if(!stylusPreferenceSet&&!penOnly){penOnly=true;refresh()}
+        }
+      }
       if(e.pointerType==='pen'&&down&&touches.size){
         if(eraseSnapshot)strokes=eraseSnapshot;
         drawing=false;current=eraseSnapshot=null;owner=null;finishTool(true);
@@ -9456,7 +9477,11 @@ function pointInPolygon(p, vs) {
         dot.style.left=q.x+'px';dot.style.top=q.y+'px';
       }
       if(e.pointerType==='touch'){
-        if(stylus)return consume();
+        if(stylus||performance.now()<palmUntil){
+          if(up)touches.delete(id);
+          return consume();
+        }
+        if(!down&&!touches.has(id))return consume();
         if(down||touches.has(id))touches.set(id,e);
         if(touches.size>=2){
           const q=touchPair();
@@ -9722,11 +9747,18 @@ function pointInPolygon(p, vs) {
       e.preventDefault();e.stopImmediatePropagation();if(ev==='dblclick')editLabel(box,e);
     },true);
     magnify(1);refresh();
-    canvas.addEventListener('pointerdown', e => {
+    // A Pencil touching blank paper starts an ink stroke even if typing was active.
+    stage.addEventListener('pointerdown',e=>{
+      if(e.pointerType!=='pen'||tool!=='type'||e.button!==0||e.target!==editor)return;
+      e.preventDefault();e.stopImmediatePropagation();
+      setTool('pen');
+      pointer(e);
+      if(owner===e.pointerId&&!gesture)beginStroke(e);
+    },true);
+    function beginStroke(e){
       if(tool === 'type') return;
       closeAllPops();
       e.preventDefault();
-      canvas.setPointerCapture(e.pointerId);
       const pt = constrain(ptFromEvent(e));
       drawing = true;
       if(tool === 'eraser'){
@@ -9737,9 +9769,17 @@ function pointInPolygon(p, vs) {
       }
       current = { tool, color, size, pts: [pt] };
       render();
-    });
+    }
+    canvas.addEventListener('pointerdown',beginStroke);
+    function appendInkPoint(pt){
+      const pts=current.pts,last=pts[pts.length-1];
+      if(pt.x!==last.x||pt.y!==last.y)pts.push(pt);
+    }
 
     canvas.addEventListener('pointermove', e => {
+      if(drawing&&current&&!SHAPE_TOOLS.has(tool)&&e.pointerType==='pen'){
+        for(const sample of e.getCoalescedEvents?.()||[])appendInkPoint(constrain(ptFromEvent(sample)));
+      }
       let pt = drawing?constrain(ptFromEvent(e)):ptFromEvent(e);
       if(tool !== 'type'){
         dot.style.left = pt.x + 'px';
@@ -9768,13 +9808,14 @@ function pointInPolygon(p, vs) {
         }
         current.pts = [a, pt];
       } else {
-        current.pts.push(pt);
+        appendInkPoint(pt);
       }
       render();
     });
 
-    function finishStroke(){
+    function finishStroke(e){
       if(!drawing) return;
+      if(current&&e?.type==='pointerup'&&!SHAPE_TOOLS.has(tool))appendInkPoint(constrain(ptFromEvent(e)));
       drawing = false;
       if(tool === 'eraser'){
         
@@ -9792,6 +9833,14 @@ function pointInPolygon(p, vs) {
     }
     canvas.addEventListener('pointerup', finishStroke);
     canvas.addEventListener('pointercancel', finishStroke);
+    canvas.addEventListener('lostpointercapture',e=>{
+      touches.delete(e.pointerId);
+      if(!touches.size)pinch=null;
+      if(owner!==e.pointerId)return;
+      owner=null;stylus=false;guide={};
+      if(gesture)finishTool(true);
+      else finishStroke();
+    });
     canvas.addEventListener('pointerleave', () => dot.classList.remove('visible'));
 
     // Ribbon controls + Shape/Line/Arrow Popovers (with viewport clamping)
